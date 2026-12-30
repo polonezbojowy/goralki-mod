@@ -1,0 +1,23 @@
+{
+  "parent": "goralki:slingshot",
+  "display": {
+    "icon": {
+      "item": "goralki:goralki_chocolate"
+    },
+    "title": {
+      "translate": "advancement.goralki.forced_feeding.title"
+    },
+    "description": {
+      "translate": "advancement.goralki.forced_feeding.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

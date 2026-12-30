@@ -1,0 +1,160 @@
+{
+  "parent": "goralki:enter_dream",
+  "display": {
+    "icon": {
+      "item": "goralki:sugarite_sword"
+    },
+    "title": {
+      "translate": "advancement.goralki.dream_hunter.title"
+    },
+    "description": {
+      "translate": "advancement.goralki.dream_hunter.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "wafer_bunny": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "goralki:wafer_bunny"
+            }
+          }
+        ]
+      }
+    },
+    "milk_cow": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "goralki:milk_cow"
+            }
+          }
+        ]
+      }
+    },
+    "jelly_blob": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "goralki:jelly_blob"
+            }
+          }
+        ]
+      }
+    },
+    "wafer_golem": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "goralki:wafer_golem"
+            }
+          }
+        ]
+      }
+    },
+    "sugar_bomber": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "goralki:sugar_bomber"
+            }
+          }
+        ]
+      }
+    },
+    "chocolate_moth": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "goralki:chocolate_moth"
+            }
+          }
+        ]
+      }
+    },
+    "candy_guard": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "goralki:candy_guard"
+            }
+          }
+        ]
+      }
+    },
+    "mini_baron": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "goralki:mini_baron"
+            }
+          }
+        ]
+      }
+    },
+    "cocoa_crawler": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "goralki:cocoa_crawler"
+            }
+          }
+        ]
+      }
+    },
+    "bitter_knight": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "goralki:bitter_knight"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

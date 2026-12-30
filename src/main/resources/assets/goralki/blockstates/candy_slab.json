@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "goralki:block/candy_slab"
+    },
+    "type=top": {
+      "model": "goralki:block/candy_slab_top"
+    },
+    "type=double": {
+      "model": "goralki:block/candy_planks"
+    }
+  }
+}

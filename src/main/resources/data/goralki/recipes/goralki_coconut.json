@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PWP",
+    "RFR",
+    "PWP"
+  ],
+  "key": {
+    "P": {
+      "item": "minecraft:paper"
+    },
+    "W": {
+      "item": "goralki:wafer"
+    },
+    "R": {
+      "item": "minecraft:red_dye"
+    },
+    "F": {
+      "item": "goralki:coconut"
+    }
+  },
+  "result": {
+    "item": "goralki:goralki_coconut",
+    "count": 8
+  }
+}

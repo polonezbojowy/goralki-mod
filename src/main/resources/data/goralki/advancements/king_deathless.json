@@ -1,0 +1,23 @@
+{
+  "parent": "goralki:king_down",
+  "display": {
+    "icon": {
+      "item": "goralki:bitter_trophy"
+    },
+    "title": {
+      "translate": "advancement.goralki.king_deathless.title"
+    },
+    "description": {
+      "translate": "advancement.goralki.king_deathless.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

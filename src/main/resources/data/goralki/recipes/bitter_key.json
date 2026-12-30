@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "SGS",
+    " S "
+  ],
+  "key": {
+    "S": {
+      "item": "goralki:bitter_shard"
+    },
+    "G": {
+      "item": "goralki:golden_wrapper"
+    }
+  },
+  "result": {
+    "item": "goralki:bitter_key",
+    "count": 1
+  }
+}

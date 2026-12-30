@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "goralki:wafer_stone",
+    "goralki:caramel_stone",
+    "goralki:bitter_stone",
+    "goralki:cream_block"
+  ]
+}

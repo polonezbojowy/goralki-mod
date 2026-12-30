@@ -1,0 +1,23 @@
+{
+  "parent": "goralki:find_bank",
+  "display": {
+    "icon": {
+      "item": "minecraft:chest"
+    },
+    "title": {
+      "translate": "advancement.goralki.bank_heist.title"
+    },
+    "description": {
+      "translate": "advancement.goralki.bank_heist.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

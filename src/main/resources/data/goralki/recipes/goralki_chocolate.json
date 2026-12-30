@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": ["PWP", "RFR", "PWP"],
+  "key": {
+    "P": { "item": "minecraft:paper" },
+    "W": { "item": "goralki:wafer" },
+    "R": { "item": "minecraft:red_dye" },
+    "F": { "item": "minecraft:cocoa_beans" }
+  },
+  "result": { "item": "goralki:goralki_chocolate", "count": 8 }
+}

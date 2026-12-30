@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "goralki:block/sugar_crystal"
+    },
+    "facing=down": {
+      "model": "goralki:block/sugar_crystal",
+      "x": 180
+    },
+    "facing=north": {
+      "model": "goralki:block/sugar_crystal",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "goralki:block/sugar_crystal",
+      "x": 90,
+      "y": 180
+    },
+    "facing=east": {
+      "model": "goralki:block/sugar_crystal",
+      "x": 90,
+      "y": 90
+    },
+    "facing=west": {
+      "model": "goralki:block/sugar_crystal",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

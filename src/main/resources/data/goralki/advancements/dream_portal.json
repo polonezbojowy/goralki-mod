@@ -1,0 +1,23 @@
+{
+  "parent": "goralki:enter_dream",
+  "display": {
+    "icon": {
+      "item": "goralki:chocolate_bricks"
+    },
+    "title": {
+      "translate": "advancement.goralki.dream_portal.title"
+    },
+    "description": {
+      "translate": "advancement.goralki.dream_portal.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

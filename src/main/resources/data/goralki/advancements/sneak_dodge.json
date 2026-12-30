@@ -1,0 +1,23 @@
+{
+  "parent": "goralki:forced_feeding",
+  "display": {
+    "icon": {
+      "item": "minecraft:leather_boots"
+    },
+    "title": {
+      "translate": "advancement.goralki.sneak_dodge.title"
+    },
+    "description": {
+      "translate": "advancement.goralki.sneak_dodge.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

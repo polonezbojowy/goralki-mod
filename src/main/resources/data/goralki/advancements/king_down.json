@@ -1,0 +1,23 @@
+{
+  "parent": "goralki:summon_king",
+  "display": {
+    "icon": {
+      "item": "goralki:bitter_core"
+    },
+    "title": {
+      "translate": "advancement.goralki.king_down.title"
+    },
+    "description": {
+      "translate": "advancement.goralki.king_down.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "parent": "goralki:first_bite",
+  "display": {
+    "icon": {
+      "item": "goralki:box_milk"
+    },
+    "title": {
+      "translate": "advancement.goralki.box.title"
+    },
+    "description": {
+      "translate": "advancement.goralki.box.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "get": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "goralki:box_milk",
+              "goralki:box_chocolate",
+              "goralki:box_nut",
+              "goralki:box_coconut"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

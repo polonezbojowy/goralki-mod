@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "goralki:biscuit_log"
+    }
+  ],
+  "result": {
+    "item": "goralki:biscuit_planks",
+    "count": 4
+  }
+}

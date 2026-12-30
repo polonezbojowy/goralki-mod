@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "JJJ",
+    "JJJ",
+    "JJJ"
+  ],
+  "key": {
+    "J": {
+      "item": "goralki:jelly"
+    }
+  },
+  "result": {
+    "item": "goralki:jelly_block",
+    "count": 1
+  }
+}

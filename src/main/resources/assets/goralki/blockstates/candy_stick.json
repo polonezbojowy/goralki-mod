@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "goralki:block/candy_stick"
+    },
+    "axis=x": {
+      "model": "goralki:block/candy_stick",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z": {
+      "model": "goralki:block/candy_stick",
+      "x": 90
+    }
+  }
+}

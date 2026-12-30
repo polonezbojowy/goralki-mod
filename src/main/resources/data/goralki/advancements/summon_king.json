@@ -1,0 +1,23 @@
+{
+  "parent": "goralki:bitter_vault",
+  "display": {
+    "icon": {
+      "item": "goralki:bitter_key"
+    },
+    "title": {
+      "translate": "advancement.goralki.summon_king.title"
+    },
+    "description": {
+      "translate": "advancement.goralki.summon_king.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

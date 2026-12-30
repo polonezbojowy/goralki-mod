@@ -1,0 +1,36 @@
+{
+  "parent": "goralki:sugar_mine",
+  "display": {
+    "icon": {
+      "item": "goralki:bitter_bricks"
+    },
+    "title": {
+      "translate": "advancement.goralki.bitter_crypt.title"
+    },
+    "description": {
+      "translate": "advancement.goralki.bitter_crypt.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "find": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structure": "goralki:bitter_crypt"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

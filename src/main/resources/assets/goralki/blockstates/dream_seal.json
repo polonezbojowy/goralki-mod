@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "open=true": {
+      "model": "goralki:block/dream_seal_open"
+    },
+    "open=false": {
+      "model": "goralki:block/dream_seal"
+    }
+  }
+}

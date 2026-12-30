@@ -1,0 +1,23 @@
+{
+  "parent": "goralki:find_bank",
+  "display": {
+    "icon": {
+      "item": "goralki:goralki_milk"
+    },
+    "title": {
+      "translate": "advancement.goralki.dealer_markup.title"
+    },
+    "description": {
+      "translate": "advancement.goralki.dealer_markup.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

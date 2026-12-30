@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "goralki:biscuit_planks"
+    }
+  },
+  "result": {
+    "item": "goralki:biscuit_stairs",
+    "count": 4
+  }
+}

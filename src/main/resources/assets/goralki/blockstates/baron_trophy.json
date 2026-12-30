@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "goralki:block/baron_trophy"
+    },
+    "facing=east": {
+      "model": "goralki:block/baron_trophy",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "goralki:block/baron_trophy",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "goralki:block/baron_trophy",
+      "y": 270
+    }
+  }
+}

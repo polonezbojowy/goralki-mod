@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "goralki:block/bitter_altar_top",
+    "bottom": "goralki:block/bitter_bricks",
+    "side": "goralki:block/bitter_altar"
+  }
+}

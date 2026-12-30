@@ -1,0 +1,23 @@
+{
+  "parent": "goralki:plant_hazelnut",
+  "display": {
+    "icon": {
+      "item": "goralki:hazelnut"
+    },
+    "title": {
+      "translate": "advancement.goralki.harvest_hazelnut.title"
+    },
+    "description": {
+      "translate": "advancement.goralki.harvest_hazelnut.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

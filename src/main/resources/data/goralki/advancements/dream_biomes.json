@@ -1,0 +1,148 @@
+{
+  "parent": "goralki:enter_dream",
+  "display": {
+    "icon": {
+      "item": "goralki:red_lollipop"
+    },
+    "title": {
+      "translate": "advancement.goralki.dream_biomes.title"
+    },
+    "description": {
+      "translate": "advancement.goralki.dream_biomes.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "wafel_plains": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biome": "goralki:wafel_plains"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "chocolate_forest": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biome": "goralki:chocolate_forest"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "caramel_canyons": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biome": "goralki:caramel_canyons"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "cotton_candy_grove": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biome": "goralki:cotton_candy_grove"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "jelly_marsh": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biome": "goralki:jelly_marsh"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "milk_sea": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biome": "goralki:milk_sea"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "cream_caverns": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biome": "goralki:cream_caverns"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "bitter_depths": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biome": "goralki:bitter_depths"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

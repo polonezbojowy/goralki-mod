@@ -1,0 +1,55 @@
+{
+  "parent": "goralki:wrapper_armor",
+  "display": {
+    "icon": {
+      "item": "goralki:wrapper_chestplate"
+    },
+    "title": {
+      "translate": "advancement.goralki.full_wrapper_armor.title"
+    },
+    "description": {
+      "translate": "advancement.goralki.full_wrapper_armor.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "worn": {
+      "trigger": "minecraft:tick",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "equipment": {
+                "head": {
+                  "items": [
+                    "goralki:wrapper_helmet"
+                  ]
+                },
+                "chest": {
+                  "items": [
+                    "goralki:wrapper_chestplate"
+                  ]
+                },
+                "legs": {
+                  "items": [
+                    "goralki:wrapper_leggings"
+                  ]
+                },
+                "feet": {
+                  "items": [
+                    "goralki:wrapper_boots"
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

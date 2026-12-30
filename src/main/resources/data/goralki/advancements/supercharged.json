@@ -1,0 +1,23 @@
+{
+  "parent": "goralki:craft_super",
+  "display": {
+    "icon": {
+      "item": "goralki:goralki_super"
+    },
+    "title": {
+      "translate": "advancement.goralki.supercharged.title"
+    },
+    "description": {
+      "translate": "advancement.goralki.supercharged.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

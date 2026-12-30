@@ -1,0 +1,53 @@
+{
+  "parent": "goralki:enter_dream",
+  "display": {
+    "icon": {
+      "item": "goralki:candy_sapling"
+    },
+    "title": {
+      "translate": "advancement.goralki.dream_saplings.title"
+    },
+    "description": {
+      "translate": "advancement.goralki.dream_saplings.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "biscuit": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "goralki:biscuit_sapling"
+          }
+        ]
+      }
+    },
+    "chocolate": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "goralki:chocolate_sapling"
+          }
+        ]
+      }
+    },
+    "candy": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "goralki:candy_sapling"
+          }
+        ]
+      }
+    }
+  }
+}

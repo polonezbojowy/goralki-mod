@@ -1,0 +1,47 @@
+{
+  "parent": "goralki:first_bite",
+  "display": {
+    "icon": {
+      "item": "goralki:goralki_milk"
+    },
+    "title": {
+      "translate": "advancement.goralki.all_flavors.title"
+    },
+    "description": {
+      "translate": "advancement.goralki.all_flavors.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "all": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "goralki:goralki_milk"
+            ]
+          },
+          {
+            "items": [
+              "goralki:goralki_chocolate"
+            ]
+          },
+          {
+            "items": [
+              "goralki:goralki_nut"
+            ]
+          },
+          {
+            "items": [
+              "goralki:goralki_coconut"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

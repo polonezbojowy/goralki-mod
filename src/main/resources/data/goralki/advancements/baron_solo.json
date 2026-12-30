@@ -1,0 +1,23 @@
+{
+  "parent": "goralki:baron_down",
+  "display": {
+    "icon": {
+      "item": "goralki:baron_trophy"
+    },
+    "title": {
+      "translate": "advancement.goralki.baron_solo.title"
+    },
+    "description": {
+      "translate": "advancement.goralki.baron_solo.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

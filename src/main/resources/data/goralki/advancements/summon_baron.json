@@ -1,0 +1,23 @@
+{
+  "parent": "goralki:find_cathedral",
+  "display": {
+    "icon": {
+      "item": "goralki:golden_wrapper"
+    },
+    "title": {
+      "translate": "advancement.goralki.summon_baron.title"
+    },
+    "description": {
+      "translate": "advancement.goralki.summon_baron.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

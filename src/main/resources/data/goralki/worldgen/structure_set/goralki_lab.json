@@ -1,0 +1,23 @@
+{
+  "structures": [
+    {
+      "structure": "goralki:goralki_lab",
+      "weight": 2
+    },
+    {
+      "structure": "goralki:abandoned_lab",
+      "weight": 3
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 22,
+    "separation": 9,
+    "salt": 771230454,
+    "locate_offset": [
+      8,
+      0,
+      8
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "goralki:chocolate_log"
+    }
+  ],
+  "result": {
+    "item": "goralki:chocolate_planks",
+    "count": 4
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "parent": "goralki:wrapper_armor",
+  "display": {
+    "icon": {
+      "item": "goralki:wrapper"
+    },
+    "title": {
+      "translate": "advancement.goralki.recycler.title"
+    },
+    "description": {
+      "translate": "advancement.goralki.recycler.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

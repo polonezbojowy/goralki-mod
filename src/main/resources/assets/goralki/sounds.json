@@ -1,0 +1,26 @@
+{
+  "music_disc.waltz": {
+    "sounds": [
+      {
+        "name": "goralki:music_disc/waltz",
+        "stream": true
+      }
+    ]
+  },
+  "music_disc.boogie": {
+    "sounds": [
+      {
+        "name": "goralki:music_disc/boogie",
+        "stream": true
+      }
+    ]
+  },
+  "music_disc.march": {
+    "sounds": [
+      {
+        "name": "goralki:music_disc/march",
+        "stream": true
+      }
+    ]
+  }
+}

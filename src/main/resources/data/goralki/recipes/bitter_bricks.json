@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "SS",
+    "SS"
+  ],
+  "key": {
+    "S": {
+      "item": "goralki:bitter_stone"
+    }
+  },
+  "result": {
+    "item": "goralki:bitter_bricks",
+    "count": 4
+  }
+}

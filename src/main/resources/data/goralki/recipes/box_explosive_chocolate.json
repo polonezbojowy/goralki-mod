@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "goralki:goralki_explosive_chocolate"
+    },
+    {
+      "item": "goralki:goralki_explosive_chocolate"
+    },
+    {
+      "item": "goralki:goralki_explosive_chocolate"
+    },
+    {
+      "item": "goralki:goralki_explosive_chocolate"
+    },
+    {
+      "item": "goralki:goralki_explosive_chocolate"
+    },
+    {
+      "item": "goralki:goralki_explosive_chocolate"
+    },
+    {
+      "item": "goralki:goralki_explosive_chocolate"
+    },
+    {
+      "item": "goralki:goralki_explosive_chocolate"
+    }
+  ],
+  "result": {
+    "item": "goralki:box_explosive_chocolate",
+    "count": 1
+  }
+}

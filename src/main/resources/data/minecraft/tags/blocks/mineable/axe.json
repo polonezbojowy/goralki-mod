@@ -1,0 +1,18 @@
+{
+  "replace": false,
+  "values": [
+    "goralki:coconut",
+    "goralki:biscuit_log",
+    "goralki:biscuit_planks",
+    "goralki:biscuit_stairs",
+    "goralki:biscuit_slab",
+    "goralki:chocolate_log",
+    "goralki:chocolate_planks",
+    "goralki:chocolate_stairs",
+    "goralki:chocolate_slab",
+    "goralki:candy_log",
+    "goralki:candy_planks",
+    "goralki:candy_stairs",
+    "goralki:candy_slab"
+  ]
+}

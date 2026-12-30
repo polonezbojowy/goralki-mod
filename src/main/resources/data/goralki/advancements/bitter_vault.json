@@ -1,0 +1,36 @@
+{
+  "parent": "goralki:bitter_crypt",
+  "display": {
+    "icon": {
+      "item": "goralki:bitter_lantern"
+    },
+    "title": {
+      "translate": "advancement.goralki.bitter_vault.title"
+    },
+    "description": {
+      "translate": "advancement.goralki.bitter_vault.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "find": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structure": "goralki:bitter_vault"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

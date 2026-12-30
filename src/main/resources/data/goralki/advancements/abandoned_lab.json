@@ -1,0 +1,36 @@
+{
+  "parent": "goralki:root",
+  "display": {
+    "icon": {
+      "item": "minecraft:cobweb"
+    },
+    "title": {
+      "translate": "advancement.goralki.abandoned_lab.title"
+    },
+    "description": {
+      "translate": "advancement.goralki.abandoned_lab.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "find": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structure": "goralki:abandoned_lab"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

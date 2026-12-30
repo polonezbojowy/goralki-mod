@@ -1,0 +1,23 @@
+{
+  "parent": "goralki:supercharged",
+  "display": {
+    "icon": {
+      "item": "goralki:dream_altar"
+    },
+    "title": {
+      "translate": "advancement.goralki.enter_dream.title"
+    },
+    "description": {
+      "translate": "advancement.goralki.enter_dream.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

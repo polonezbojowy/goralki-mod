@@ -1,0 +1,10 @@
+{
+  "type": "goralki:flat",
+  "biomes": "#goralki:has_structure/baron_cathedral",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_thin",
+  "start_pool": "goralki:baron_cathedral/start",
+  "radius": 26,
+  "max_height_difference": 5
+}

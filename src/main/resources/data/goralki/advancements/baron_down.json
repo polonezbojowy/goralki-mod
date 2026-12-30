@@ -1,0 +1,23 @@
+{
+  "parent": "goralki:summon_baron",
+  "display": {
+    "icon": {
+      "item": "goralki:sweet_core"
+    },
+    "title": {
+      "translate": "advancement.goralki.baron_down.title"
+    },
+    "description": {
+      "translate": "advancement.goralki.baron_down.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

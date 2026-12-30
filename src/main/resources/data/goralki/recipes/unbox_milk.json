@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "goralki:box_milk"
+    }
+  ],
+  "result": {
+    "item": "goralki:goralki_milk",
+    "count": 8
+  }
+}

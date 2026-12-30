@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:cocoa_beans"
+    },
+    {
+      "item": "minecraft:cocoa_beans"
+    },
+    {
+      "item": "goralki:bitter_shard"
+    }
+  ],
+  "result": {
+    "item": "goralki:bitter_chocolate",
+    "count": 2
+  }
+}

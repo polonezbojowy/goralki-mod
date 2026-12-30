@@ -1,0 +1,56 @@
+{
+  "parent": "goralki:enter_dream",
+  "display": {
+    "icon": {
+      "item": "goralki:music_disc_waltz"
+    },
+    "title": {
+      "translate": "advancement.goralki.all_discs.title"
+    },
+    "description": {
+      "translate": "advancement.goralki.all_discs.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "waltz": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "goralki:music_disc_waltz"
+            ]
+          }
+        ]
+      }
+    },
+    "boogie": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "goralki:music_disc_boogie"
+            ]
+          }
+        ]
+      }
+    },
+    "march": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "goralki:music_disc_march"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "minecraft:netherite_sword"
+    },
+    {
+      "item": "goralki:sweet_core"
+    },
+    {
+      "item": "goralki:sugarite_block"
+    }
+  ],
+  "result": {
+    "item": "goralki:baron_blade",
+    "count": 1
+  }
+}

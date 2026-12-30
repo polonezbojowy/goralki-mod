@@ -1,0 +1,32 @@
+{
+  "parent": "goralki:first_bite",
+  "display": {
+    "icon": {
+      "item": "goralki:goralki_super"
+    },
+    "title": {
+      "translate": "advancement.goralki.craft_super.title"
+    },
+    "description": {
+      "translate": "advancement.goralki.craft_super.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "get": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "goralki:goralki_super"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

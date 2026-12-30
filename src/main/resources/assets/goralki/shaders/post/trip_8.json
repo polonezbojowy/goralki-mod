@@ -1,0 +1,43 @@
+{
+  "targets": [
+    "swap"
+  ],
+  "passes": [
+    {
+      "name": "color_convolve",
+      "intarget": "minecraft:main",
+      "outtarget": "swap",
+      "uniforms": [
+        {
+          "name": "RedMatrix",
+          "values": [
+            0.7547,
+            0.2054,
+            0.0399
+          ]
+        },
+        {
+          "name": "GreenMatrix",
+          "values": [
+            0.1046,
+            0.8555,
+            0.0399
+          ]
+        },
+        {
+          "name": "BlueMatrix",
+          "values": [
+            0.1046,
+            0.2054,
+            0.6899
+          ]
+        }
+      ]
+    },
+    {
+      "name": "blit",
+      "intarget": "swap",
+      "outtarget": "minecraft:main"
+    }
+  ]
+}

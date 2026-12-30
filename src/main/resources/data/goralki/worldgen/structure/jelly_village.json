@@ -1,0 +1,10 @@
+{
+  "type": "goralki:flat",
+  "biomes": "#goralki:has_structure/jelly_village",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_thin",
+  "start_pool": "goralki:jelly_village/start",
+  "radius": 20,
+  "max_height_difference": 4
+}

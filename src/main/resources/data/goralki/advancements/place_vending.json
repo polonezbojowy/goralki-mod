@@ -1,0 +1,31 @@
+{
+  "parent": "goralki:vending",
+  "display": {
+    "icon": {
+      "item": "goralki:vending_machine"
+    },
+    "title": {
+      "translate": "advancement.goralki.place_vending.title"
+    },
+    "description": {
+      "translate": "advancement.goralki.place_vending.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "place": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "goralki:vending_machine"
+          }
+        ]
+      }
+    }
+  }
+}

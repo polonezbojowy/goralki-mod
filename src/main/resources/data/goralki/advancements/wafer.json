@@ -1,0 +1,32 @@
+{
+  "parent": "goralki:root",
+  "display": {
+    "icon": {
+      "item": "goralki:wafer"
+    },
+    "title": {
+      "translate": "advancement.goralki.wafer.title"
+    },
+    "description": {
+      "translate": "advancement.goralki.wafer.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "get": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "goralki:wafer"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

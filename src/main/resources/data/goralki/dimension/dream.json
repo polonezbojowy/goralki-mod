@@ -1,0 +1,234 @@
+{
+  "type": "goralki:dream",
+  "generator": {
+    "type": "minecraft:noise",
+    "settings": "goralki:dream",
+    "biome_source": {
+      "type": "minecraft:multi_noise",
+      "biomes": [
+        {
+          "biome": "goralki:milk_sea",
+          "parameters": {
+            "temperature": [
+              -2.0,
+              2.0
+            ],
+            "humidity": [
+              -2.0,
+              2.0
+            ],
+            "continentalness": [
+              -2.0,
+              -0.2
+            ],
+            "erosion": [
+              -2.0,
+              2.0
+            ],
+            "weirdness": [
+              -2.0,
+              2.0
+            ],
+            "depth": 0.0,
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "goralki:caramel_canyons",
+          "parameters": {
+            "temperature": [
+              -2.0,
+              2.0
+            ],
+            "humidity": [
+              -2.0,
+              2.0
+            ],
+            "continentalness": [
+              -0.11,
+              2.0
+            ],
+            "erosion": [
+              -2.0,
+              -0.375
+            ],
+            "weirdness": [
+              -2.0,
+              2.0
+            ],
+            "depth": 0.0,
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "goralki:chocolate_forest",
+          "parameters": {
+            "temperature": [
+              -2.0,
+              0.15
+            ],
+            "humidity": [
+              0.2,
+              2.0
+            ],
+            "continentalness": [
+              -0.11,
+              2.0
+            ],
+            "erosion": [
+              -0.375,
+              2.0
+            ],
+            "weirdness": [
+              -2.0,
+              2.0
+            ],
+            "depth": 0.0,
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "goralki:jelly_marsh",
+          "parameters": {
+            "temperature": [
+              0.15,
+              2.0
+            ],
+            "humidity": [
+              0.2,
+              2.0
+            ],
+            "continentalness": [
+              -0.11,
+              2.0
+            ],
+            "erosion": [
+              -0.375,
+              2.0
+            ],
+            "weirdness": [
+              -2.0,
+              2.0
+            ],
+            "depth": 0.0,
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "goralki:wafel_plains",
+          "parameters": {
+            "temperature": [
+              -2.0,
+              0.15
+            ],
+            "humidity": [
+              -2.0,
+              0.2
+            ],
+            "continentalness": [
+              -0.11,
+              2.0
+            ],
+            "erosion": [
+              -0.375,
+              2.0
+            ],
+            "weirdness": [
+              -2.0,
+              2.0
+            ],
+            "depth": 0.0,
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "goralki:cotton_candy_grove",
+          "parameters": {
+            "temperature": [
+              0.15,
+              2.0
+            ],
+            "humidity": [
+              -2.0,
+              0.2
+            ],
+            "continentalness": [
+              -0.11,
+              2.0
+            ],
+            "erosion": [
+              -0.375,
+              2.0
+            ],
+            "weirdness": [
+              -2.0,
+              2.0
+            ],
+            "depth": 0.0,
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "goralki:cream_caverns",
+          "parameters": {
+            "temperature": [
+              -2.0,
+              2.0
+            ],
+            "humidity": [
+              0.2,
+              2.0
+            ],
+            "continentalness": [
+              -2.0,
+              2.0
+            ],
+            "erosion": [
+              -2.0,
+              2.0
+            ],
+            "weirdness": [
+              -2.0,
+              2.0
+            ],
+            "depth": [
+              0.25,
+              0.9
+            ],
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "goralki:bitter_depths",
+          "parameters": {
+            "temperature": [
+              -2.0,
+              2.0
+            ],
+            "humidity": [
+              -2.0,
+              -0.15
+            ],
+            "continentalness": [
+              -2.0,
+              2.0
+            ],
+            "erosion": [
+              -2.0,
+              2.0
+            ],
+            "weirdness": [
+              -2.0,
+              2.0
+            ],
+            "depth": [
+              0.25,
+              0.9
+            ],
+            "offset": 0.0
+          }
+        }
+      ]
+    }
+  }
+}

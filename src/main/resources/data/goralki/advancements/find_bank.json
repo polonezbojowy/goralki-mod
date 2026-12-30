@@ -1,0 +1,36 @@
+{
+  "parent": "goralki:root",
+  "display": {
+    "icon": {
+      "item": "goralki:vending_machine"
+    },
+    "title": {
+      "translate": "advancement.goralki.find_bank.title"
+    },
+    "description": {
+      "translate": "advancement.goralki.find_bank.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "visit": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structure": "goralki:bank"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

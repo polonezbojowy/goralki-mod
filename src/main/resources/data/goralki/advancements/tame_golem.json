@@ -1,0 +1,23 @@
+{
+  "parent": "goralki:enter_dream",
+  "display": {
+    "icon": {
+      "item": "goralki:wafer"
+    },
+    "title": {
+      "translate": "advancement.goralki.tame_golem.title"
+    },
+    "description": {
+      "translate": "advancement.goralki.tame_golem.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

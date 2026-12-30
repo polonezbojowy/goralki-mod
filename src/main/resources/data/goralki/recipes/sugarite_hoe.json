@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "SS",
+    " I",
+    " I"
+  ],
+  "key": {
+    "S": {
+      "item": "goralki:sugarite"
+    },
+    "I": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "item": "goralki:sugarite_hoe",
+    "count": 1
+  }
+}

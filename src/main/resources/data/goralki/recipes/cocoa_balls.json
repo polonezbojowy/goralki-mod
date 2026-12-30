@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:cocoa_beans"
+    },
+    {
+      "item": "minecraft:cocoa_beans"
+    },
+    {
+      "item": "goralki:sugar_powder"
+    }
+  ],
+  "result": {
+    "item": "goralki:cocoa_balls",
+    "count": 2
+  }
+}

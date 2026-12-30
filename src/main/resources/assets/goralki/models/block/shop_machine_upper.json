@@ -1,0 +1,9 @@
+{
+  "parent": "goralki:block/vending_machine_upper",
+  "textures": {
+    "front": "goralki:block/shop_front_upper",
+    "side": "goralki:block/shop_side",
+    "top": "goralki:block/vending_top",
+    "particle": "goralki:block/shop_side"
+  }
+}

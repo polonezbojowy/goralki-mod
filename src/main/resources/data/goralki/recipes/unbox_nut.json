@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "goralki:box_nut"
+    }
+  ],
+  "result": {
+    "item": "goralki:goralki_nut",
+    "count": 8
+  }
+}

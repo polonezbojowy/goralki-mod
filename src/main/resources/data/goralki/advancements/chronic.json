@@ -1,0 +1,23 @@
+{
+  "parent": "goralki:hooked",
+  "display": {
+    "icon": {
+      "item": "goralki:goralki_nut"
+    },
+    "title": {
+      "translate": "advancement.goralki.chronic.title"
+    },
+    "description": {
+      "translate": "advancement.goralki.chronic.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

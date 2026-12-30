@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "goralki:block/biscuit_log"
+    },
+    "axis=z": {
+      "model": "goralki:block/biscuit_log",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "goralki:block/biscuit_log",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

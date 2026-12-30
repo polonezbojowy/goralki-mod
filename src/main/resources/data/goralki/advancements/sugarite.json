@@ -1,0 +1,32 @@
+{
+  "parent": "goralki:enter_dream",
+  "display": {
+    "icon": {
+      "item": "goralki:sugarite"
+    },
+    "title": {
+      "translate": "advancement.goralki.sugarite.title"
+    },
+    "description": {
+      "translate": "advancement.goralki.sugarite.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "get": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "goralki:sugarite"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "goralki:goralki_coconut"
+    },
+    {
+      "item": "goralki:goralki_coconut"
+    },
+    {
+      "item": "goralki:goralki_coconut"
+    },
+    {
+      "item": "goralki:goralki_coconut"
+    },
+    {
+      "item": "goralki:goralki_coconut"
+    },
+    {
+      "item": "goralki:goralki_coconut"
+    },
+    {
+      "item": "goralki:goralki_coconut"
+    },
+    {
+      "item": "goralki:goralki_coconut"
+    }
+  ],
+  "result": {
+    "item": "goralki:box_coconut",
+    "count": 1
+  }
+}

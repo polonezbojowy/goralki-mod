@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "item": "goralki:box_milk"
+    },
+    "title": {
+      "translate": "advancement.goralki.hundred.title"
+    },
+    "description": {
+      "translate": "advancement.goralki.hundred.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "goralki:first_bite"
+}

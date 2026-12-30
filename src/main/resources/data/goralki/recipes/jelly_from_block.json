@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "goralki:jelly_block"
+    }
+  ],
+  "result": {
+    "item": "goralki:jelly",
+    "count": 9
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "goralki:chocolate_planks"
+    }
+  },
+  "result": {
+    "item": "goralki:chocolate_slab",
+    "count": 6
+  }
+}

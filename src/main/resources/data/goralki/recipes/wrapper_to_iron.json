@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "goralki:wrapper"
+    },
+    {
+      "item": "goralki:wrapper"
+    },
+    {
+      "item": "goralki:wrapper"
+    },
+    {
+      "item": "goralki:wrapper"
+    },
+    {
+      "item": "goralki:wrapper"
+    },
+    {
+      "item": "goralki:wrapper"
+    },
+    {
+      "item": "goralki:wrapper"
+    },
+    {
+      "item": "goralki:wrapper"
+    },
+    {
+      "item": "goralki:wrapper"
+    }
+  ],
+  "result": {
+    "item": "minecraft:iron_ingot",
+    "count": 1
+  }
+}

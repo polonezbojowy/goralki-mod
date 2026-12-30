@@ -1,0 +1,23 @@
+{
+  "parent": "goralki:hundred",
+  "display": {
+    "icon": {
+      "item": "goralki:box_chocolate"
+    },
+    "title": {
+      "translate": "advancement.goralki.five_hundred.title"
+    },
+    "description": {
+      "translate": "advancement.goralki.five_hundred.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "minecraft:netherite_axe"
+    },
+    {
+      "item": "goralki:bitter_core"
+    },
+    {
+      "item": "goralki:bitter_lantern"
+    }
+  ],
+  "result": {
+    "item": "goralki:bitter_cleaver",
+    "count": 1
+  }
+}

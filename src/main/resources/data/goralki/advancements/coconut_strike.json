@@ -1,0 +1,23 @@
+{
+  "parent": "goralki:coconut_item",
+  "display": {
+    "icon": {
+      "item": "goralki:coconut"
+    },
+    "title": {
+      "translate": "advancement.goralki.coconut_strike.title"
+    },
+    "description": {
+      "translate": "advancement.goralki.coconut_strike.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

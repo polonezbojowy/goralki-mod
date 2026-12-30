@@ -1,0 +1,32 @@
+{
+  "parent": "goralki:king_down",
+  "display": {
+    "icon": {
+      "item": "goralki:bitter_cleaver"
+    },
+    "title": {
+      "translate": "advancement.goralki.bitter_cleaver.title"
+    },
+    "description": {
+      "translate": "advancement.goralki.bitter_cleaver.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "get": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "goralki:bitter_cleaver"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

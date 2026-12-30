@@ -1,0 +1,32 @@
+{
+  "parent": "goralki:baron_down",
+  "display": {
+    "icon": {
+      "item": "goralki:baron_blade"
+    },
+    "title": {
+      "translate": "advancement.goralki.baron_blade.title"
+    },
+    "description": {
+      "translate": "advancement.goralki.baron_blade.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "get": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "goralki:baron_blade"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

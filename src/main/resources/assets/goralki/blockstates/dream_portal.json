@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "goralki:block/dream_portal_ns"
+    },
+    "axis=z": {
+      "model": "goralki:block/dream_portal_ew"
+    }
+  }
+}

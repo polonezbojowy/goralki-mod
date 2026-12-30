@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "goralki:block/biscuit_slab"
+    },
+    "type=top": {
+      "model": "goralki:block/biscuit_slab_top"
+    },
+    "type=double": {
+      "model": "goralki:block/biscuit_planks"
+    }
+  }
+}

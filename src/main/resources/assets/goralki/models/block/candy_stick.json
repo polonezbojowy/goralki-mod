@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "goralki:block/candy_stick_top",
+    "side": "goralki:block/candy_stick"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "parent": "goralki:plant_coconut",
+  "display": {
+    "icon": {
+      "item": "goralki:coconut"
+    },
+    "title": {
+      "translate": "advancement.goralki.harvest_coconut.title"
+    },
+    "description": {
+      "translate": "advancement.goralki.harvest_coconut.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

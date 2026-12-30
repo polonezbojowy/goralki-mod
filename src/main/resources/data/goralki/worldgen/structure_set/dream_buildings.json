@@ -1,0 +1,35 @@
+{
+  "structures": [
+    {
+      "structure": "goralki:jelly_camp",
+      "weight": 5
+    },
+    {
+      "structure": "goralki:bitter_crypt",
+      "weight": 4
+    },
+    {
+      "structure": "goralki:baron_cathedral",
+      "weight": 2
+    },
+    {
+      "structure": "goralki:bitter_vault",
+      "weight": 2
+    },
+    {
+      "structure": "goralki:jelly_village",
+      "weight": 4
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 10,
+    "separation": 6,
+    "salt": 771230451,
+    "locate_offset": [
+      8,
+      0,
+      8
+    ]
+  }
+}

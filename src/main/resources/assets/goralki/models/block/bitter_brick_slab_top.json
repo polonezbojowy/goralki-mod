@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "goralki:block/bitter_bricks",
+    "top": "goralki:block/bitter_bricks",
+    "side": "goralki:block/bitter_bricks"
+  }
+}

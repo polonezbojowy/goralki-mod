@@ -1,0 +1,28 @@
+{
+  "display": {
+    "icon": {
+      "item": "goralki:goralki_chocolate"
+    },
+    "title": {
+      "translate": "advancement.goralki.first_bite.title"
+    },
+    "description": {
+      "translate": "advancement.goralki.first_bite.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "eat": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "tag": "goralki:goralki"
+        }
+      }
+    }
+  },
+  "parent": "goralki:root"
+}

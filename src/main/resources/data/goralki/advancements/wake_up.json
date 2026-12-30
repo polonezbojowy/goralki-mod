@@ -1,0 +1,23 @@
+{
+  "parent": "goralki:supercharged",
+  "display": {
+    "icon": {
+      "item": "goralki:ultra_detox"
+    },
+    "title": {
+      "translate": "advancement.goralki.wake_up.title"
+    },
+    "description": {
+      "translate": "advancement.goralki.wake_up.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

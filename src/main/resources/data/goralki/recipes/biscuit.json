@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:wheat"
+    },
+    {
+      "item": "minecraft:wheat"
+    },
+    {
+      "item": "goralki:sugar_powder"
+    }
+  ],
+  "result": {
+    "item": "goralki:biscuit",
+    "count": 3
+  }
+}

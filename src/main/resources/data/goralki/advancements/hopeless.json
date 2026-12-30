@@ -1,0 +1,23 @@
+{
+  "parent": "goralki:chronic",
+  "display": {
+    "icon": {
+      "item": "goralki:detox"
+    },
+    "title": {
+      "translate": "advancement.goralki.hopeless.title"
+    },
+    "description": {
+      "translate": "advancement.goralki.hopeless.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

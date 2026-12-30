@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "item": "goralki:detox"
+    },
+    "title": {
+      "translate": "advancement.goralki.clean.title"
+    },
+    "description": {
+      "translate": "advancement.goralki.clean.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "goralki:hooked"
+}

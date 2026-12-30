@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "goralki:block/bitter_heart"
+    },
+    "lit=true": {
+      "model": "goralki:block/bitter_heart_lit"
+    }
+  }
+}

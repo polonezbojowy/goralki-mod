@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "age=0": {
+      "model": "goralki:block/hazelnut_crop_stage0"
+    },
+    "age=1": {
+      "model": "goralki:block/hazelnut_crop_stage0"
+    },
+    "age=2": {
+      "model": "goralki:block/hazelnut_crop_stage1"
+    },
+    "age=3": {
+      "model": "goralki:block/hazelnut_crop_stage1"
+    },
+    "age=4": {
+      "model": "goralki:block/hazelnut_crop_stage2"
+    },
+    "age=5": {
+      "model": "goralki:block/hazelnut_crop_stage2"
+    },
+    "age=6": {
+      "model": "goralki:block/hazelnut_crop_stage2"
+    },
+    "age=7": {
+      "model": "goralki:block/hazelnut_crop_stage3"
+    }
+  }
+}

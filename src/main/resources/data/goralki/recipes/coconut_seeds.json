@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "minecraft:axes"
+    },
+    {
+      "item": "goralki:coconut"
+    }
+  ],
+  "result": {
+    "item": "goralki:coconut_seeds",
+    "count": 8
+  }
+}

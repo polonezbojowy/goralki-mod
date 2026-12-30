@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "goralki:sugarite_block"
+    }
+  ],
+  "result": {
+    "item": "goralki:sugarite",
+    "count": 9
+  }
+}

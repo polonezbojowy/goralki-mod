@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slime_block",
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "particle": "goralki:block/jelly_block",
+    "texture": "goralki:block/jelly_block"
+  }
+}
