@@ -69,7 +69,7 @@ public final class CandyBlocks {
     public static final RegistryObject<Block> DARK_CHOCOLATE = block("dark_chocolate",
             () -> new Block(props(MapColor.TERRACOTTA_BLACK).strength(3.0F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.DEEPSLATE)));
     public static final RegistryObject<Block> MOLTEN_CARAMEL = block("molten_caramel",
-            () -> new MagmaBlock(props(MapColor.COLOR_ORANGE).strength(0.5F).requiresCorrectToolForDrops().lightLevel(s -> 13)
+            () -> new MoltenCaramelBlock(props(MapColor.COLOR_ORANGE).strength(0.5F).requiresCorrectToolForDrops().lightLevel(s -> 13)
                     .isValidSpawn((s, g, p, e) -> false).hasPostProcess((s, g, p) -> true).emissiveRendering((s, g, p) -> true)
                     .sound(SoundType.HONEY_BLOCK)));
     public static final RegistryObject<Block> SUGAR_GRASS = block("sugar_grass",

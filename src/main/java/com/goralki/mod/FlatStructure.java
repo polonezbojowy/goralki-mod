@@ -26,7 +26,8 @@ public class FlatStructure extends Structure {
             StructureTemplatePool.CODEC.fieldOf("start_pool").forGetter(s -> s.pool),
             Codec.intRange(-64, 64).optionalFieldOf("start_y", 0).forGetter(s -> s.startY),
             Codec.intRange(1, 48).fieldOf("radius").forGetter(s -> s.radius),
-            Codec.intRange(0, 64).fieldOf("max_height_difference").forGetter(s -> s.maxDifference)
+            Codec.intRange(0, 64).fieldOf("max_height_difference").forGetter(s -> s.maxDifference),
+            Codec.floatRange(0.0F, 1.0F).optionalFieldOf("chance", 1.0F).forGetter(s -> s.chance)
     ).apply(i, FlatStructure::new));
 
     public static final RegistryObject<StructureType<FlatStructure>> TYPE = TYPES.register("flat", () -> () -> CODEC);
@@ -37,19 +38,22 @@ public class FlatStructure extends Structure {
     private final int startY; // relative to the surface, for buildings with a basement
     private final int radius;
     private final int maxDifference;
+    private final float chance; // part of the suitable places that really get the building
 
-    public FlatStructure(StructureSettings settings, Holder<StructureTemplatePool> pool, int startY, int radius, int maxDifference) {
+    public FlatStructure(StructureSettings settings, Holder<StructureTemplatePool> pool, int startY, int radius, int maxDifference, float chance) {
         super(settings);
         this.pool = pool;
         this.startY = startY;
         this.radius = radius;
         this.maxDifference = maxDifference;
+        this.chance = chance;
     }
 
     @Override
     protected Optional<GenerationStub> findGenerationPoint(GenerationContext ctx) {
         // the middle of the building (where the entrances are) goes to the middle of the chunk, which is the place
         // that /locate and the maps show ("locate_offset" in the structure sets)
+        if (chance < 1.0F && ctx.random().nextFloat() >= chance) return Optional.empty();
         int x = ctx.chunkPos().getMiddleBlockX();
         int z = ctx.chunkPos().getMiddleBlockZ();
         // The cheapest check first: /locate looks at thousands of places, and most of them have the wrong biome.

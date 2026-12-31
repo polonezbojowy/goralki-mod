@@ -1,6 +1,6 @@
 # Góralki
 
-A Minecraft **Forge 1.20.1** mod about wafers, addiction and a sweet dream dimension. Current version: **1.12.1**.
+A Minecraft **Forge 1.20.1** mod about wafers, addiction and a sweet dream dimension. Current version: **1.12.2**.
 
 | | |
 |---|---|
@@ -35,7 +35,7 @@ Paper  Wafer  Paper
 | Coconut      | Coconut Góralki   |
 
 **Góralki Slingshot (x1)** - leads in the top corners, sticks in the middle column going down. Load a Góralki in your off hand, hold right-click and release to fire. Fires Góralki only: a player it hits is forced to eat it, unless they are crouching.
-**Supercharged Góralki (x1)** - netherite ingots in the corners, wafers top and bottom, diamond blocks on the sides, Totem of Undying in the middle. 6 minutes of Saturation II, Resistance V, Speed II and Jump Boost II, with a screen effect. Eating more extends it. When the time runs out the player dies, unless cured with an **Ultra Detox** (3 Detox + Enchanted Golden Apple + 5 Netherite Ingots).
+**Supercharged Góralki (x1)** - netherite ingots in the corners, wafers top and bottom, diamond blocks on the sides, Totem of Undying in the middle. 6 minutes of Saturation II, Resistance V, Strength II, Speed II and Jump Boost II, with a screen effect. Eating more extends it. When the time runs out the player dies, unless cured with an **Ultra Detox** (3 Detox + Enchanted Golden Apple + 5 Netherite Ingots).
 **Wafer (x1)** - shapeless: 2 Wheat + Milk Bucket.
 **Góralki Detox (x1)** - shapeless: any Góralki + Water Bottle + Steak (cooked beef).
 
@@ -77,7 +77,7 @@ You need Java 17. The first build downloads Minecraft and Forge, so it takes a f
 ```
 ./gradlew build
 ```
-On Windows: `gradlew.bat build`. The mod is then in `build/libs/goralki-1.12.1.jar`. `./gradlew runClient` starts the game with the mod.
+On Windows: `gradlew.bat build`. The mod is then in `build/libs/goralki-1.12.2.jar`. `./gradlew runClient` starts the game with the mod.
 
 ## JEI and Jade
 Support for both is built in and optional. JEI shows the trades, the bosses with their drops and notes about items. Jade shows prices, owners, altars, golems and the growth of crops. To run the game with both: `./gradlew runClient -PwithMods`.
@@ -88,7 +88,7 @@ Support for both is built in and optional. JEI shows the trades, the bosses with
 ## The Dream (dimension)
 - **Entering:** craft a Dream Altar (obsidian in the corners, wafers on the sides, an emerald block in the middle), place it and right-click it with a Supercharged Góralki. Right-click the altar in the Dream to wake up in your bed (or at the world spawn). Admins: `/goralkimod dream` and `/goralkimod wake`.
 - **World:** Wafel Plains, Chocolate Forest, Milk Sea and Caramel Canyons. (and 9 more). Everything is made of blocks of the mod: also the coal, iron, gold, redstone, lapis and diamond ores, the bedrock and the water (milk).
-- **Supercharged Góralki:** the death timer is paused while you are in the Dream.
+- **Supercharged Góralki:** the 6 minutes also run in the Dream. Take an Ultra Detox with you.
 - **Path:** Dream Gate ruins (overworld) -> Supercharged Góralki -> the Dream -> Sugarite gear -> Jelly Camp (map to the Baron) -> Golden Wrapper -> the Cathedral -> Baron Blade.
 - **Wafer Baron:** right-click the altar in the Cathedral with a Golden Wrapper. Phase 1: melee, thrown wafers and Jelly Blobs. Phase 2 (66%): charges, quakes and falling wafers. Phase 3 (33%): Sugar Bombers and a shield that falls when his servants are dead (or after 10 seconds). 600 health. A new boss throws everybody back and waits three seconds. He never loses more than 25 health from one hit. If the arena stays empty for a minute he goes back to sleep and leaves the Golden Wrapper.
 - **Finding things:** `/locate structure goralki:baron_cathedral`, `goralki:jelly_camp`, `goralki:dream_gate`.
@@ -110,7 +110,6 @@ Support for both is built in and optional. JEI shows the trades, the bosses with
 - **Góralki Guide:** `/goralkimod helpbook`, or crafted from a book and a wrapper. English only. All commands: `/help goralki`.
 - **Flavors:** all give the same taste bonus (Luck and Regeneration, once in 10 minutes). Explosive Góralki give none.
 - **Anti-Detox:** Detox, Fermented Spider Eye and sugar. Ends the immunity after a Detox.
-- In the Dream a Supercharged Góralek gives Resistance II instead of V.
 
 ## Friends, guards and music
 - **Inhabited laboratory:** guards (60 health) and a Captain (120 health) attack every player. Rich loot.

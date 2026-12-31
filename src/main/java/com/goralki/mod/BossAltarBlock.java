@@ -57,6 +57,14 @@ public class BossAltarBlock extends Block {
         if (!level.getEntitiesOfClass(DreamBoss.class, new AABB(pos).inflate(64)).isEmpty()) {
             return refuse(sp, "The fight has already begun!");
         }
+        // mushrooms and candy may have grown on the altar
+        for (BlockPos above : BlockPos.betweenClosed(pos.offset(-1, 1, -1), pos.offset(1, 4, 1))) {
+            BlockState grown = level.getBlockState(above);
+            if (grown.is(DreamBlocks.CREAM_MUSHROOM.get()) || grown.is(DreamBlocks.ROCK_CANDY_CLUSTER.get()) || grown.is(DreamBlocks.SUGAR_CRYSTAL.get())
+                    || grown.is(DreamBlocks.BLUE_ROCK_CANDY.get()) || grown.is(DreamBlocks.PURPLE_ROCK_CANDY.get())) {
+                level.destroyBlock(above, false);
+            }
+        }
         DreamBoss mob = boss.get().create(server);
         if (mob == null) return InteractionResult.PASS;
         mob.moveTo(pos.getX() + 0.5, pos.getY() + 1, pos.getZ() + 0.5, player.getYRot() + 180F, 0F);

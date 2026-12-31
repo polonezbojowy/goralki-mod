@@ -10,7 +10,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 
 /**
- * Supercharged Góralki: 6 minutes of near-immortality (Saturation II, Resistance V, Speed II, Jump Boost II).
+ * Supercharged Góralki: 6 minutes of near-immortality (Saturation II, Resistance V, Strength II, Speed II, Jump Boost II).
  * Eating more extends it. When time runs out the player dies, unless cured with an Ultra Detox.
  * State is stored as the game time at which the effect ends.
  */
@@ -44,13 +44,13 @@ public final class SuperGoralki {
 
     private static void applyEffects(ServerPlayer p, long ticks) {
         int t = (int) Math.min(ticks, Integer.MAX_VALUE);
-        // The time stands still in the Dream. Nobody may be immortal there forever, or the bosses could not hurt them.
-        int strength = DreamTravel.isInDream(p) ? 1 : 4;
+        int resistance = 4;
         MobEffectInstance old = p.getEffect(MobEffects.DAMAGE_RESISTANCE);
-        if (old != null && old.getAmplifier() != strength) p.removeEffect(MobEffects.DAMAGE_RESISTANCE); // see Potions
+        if (old != null && old.getAmplifier() != resistance) p.removeEffect(MobEffects.DAMAGE_RESISTANCE); // see Potions
         p.addEffect(new MobEffectInstance(MobEffects.SATURATION, t, 1, false, false, true));        // Saturation II
-        p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, t, strength, false, false, true)); // Resistance V, II in the Dream
+        p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, t, resistance, false, false, true)); // Resistance V
         p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, t, 1, false, false, true));    // Speed II
+        p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, t, 1, false, false, true));      // Strength II
         p.addEffect(new MobEffectInstance(MobEffects.JUMP, t, 1, false, false, true));              // Jump Boost II
         p.addEffect(new MobEffectInstance(GoralkiMod.SUPERCHARGED.get(), t, 0, false, false, true));
     }
@@ -65,18 +65,6 @@ public final class SuperGoralki {
         CompoundTag d = p.getPersistentData();
         long end = d.getLong(END);
         if (end == 0) return;
-
-        // inside the Dream the time stands still
-        if (DreamTravel.isInDream(p)) {
-            end += 10; // this method runs every 10 ticks
-            d.putLong(END, end);
-            if (!p.hasEffect(GoralkiMod.SUPERCHARGED.get()) || !p.hasEffect(MobEffects.DAMAGE_RESISTANCE)
-                    || p.getEffect(MobEffects.DAMAGE_RESISTANCE).getAmplifier() == 4
-                    || p.getEffect(GoralkiMod.SUPERCHARGED.get()).getDuration() < end - now - 200) {
-                applyEffects(p, end - now);
-            }
-            return;
-        }
 
         // time is up: the dream ends
         if (now >= end) {
@@ -96,9 +84,12 @@ public final class SuperGoralki {
         }
         long remaining = end - now;
 
-        // restore the effects if something removed them (e.g. a milk bucket)
-        if (!p.hasEffect(GoralkiMod.SUPERCHARGED.get()) || !p.hasEffect(MobEffects.DAMAGE_RESISTANCE)
-                || p.getEffect(MobEffects.DAMAGE_RESISTANCE).getAmplifier() < 4) {
+        // restore the effects if something removed them (e.g. a milk bucket) or if their clock is wrong
+        MobEffectInstance clock = p.getEffect(GoralkiMod.SUPERCHARGED.get());
+        MobEffectInstance resistance = p.getEffect(MobEffects.DAMAGE_RESISTANCE);
+        if (clock == null || Math.abs(clock.getDuration() - remaining) > 60 || !p.hasEffect(MobEffects.DAMAGE_BOOST)
+                || resistance == null || resistance.getAmplifier() < 4) {
+            p.removeEffect(GoralkiMod.SUPERCHARGED.get()); // or a longer time would stay
             applyEffects(p, remaining);
         }
 

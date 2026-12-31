@@ -24,7 +24,8 @@ public final class Potions {
     static final String KEY = "goralki_super_potions";
 
     static Set<MobEffect> effects() {
-        return Set.of(MobEffects.SATURATION, MobEffects.DAMAGE_RESISTANCE, MobEffects.MOVEMENT_SPEED, MobEffects.JUMP);
+        return Set.of(MobEffects.SATURATION, MobEffects.DAMAGE_RESISTANCE, MobEffects.DAMAGE_BOOST,
+                MobEffects.MOVEMENT_SPEED, MobEffects.JUMP);
     }
 
     /** Called when the supercharge starts. */

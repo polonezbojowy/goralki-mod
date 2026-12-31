@@ -13,6 +13,14 @@
       "weight": 1
     },
     {
+      "structure": "goralki:baron_cathedral",
+      "weight": 3
+    },
+    {
+      "structure": "goralki:jelly_village",
+      "weight": 3
+    },
+    {
       "structure": "goralki:dream_gate_inside",
       "weight": 1
     }

@@ -274,7 +274,7 @@ public final class DreamFeatures {
             for (int x = -1; x <= 1; x++) {
                 for (int z = -1; z <= 1; z++) {
                     BlockPos p = middle.offset(x, 0, z);
-                    if (x * x + z * z <= r * r && (level.isEmptyBlock(p) || isCaveStone(level.getBlockState(p)))) {
+                    if (x * x + z * z <= r * r && (level.isEmptyBlock(p) || isCaveStone(level.getBlockState(p))) && !inBuilding(level, p)) {
                         level.setBlock(p, candy.defaultBlockState(), 2);
                     }
                 }
