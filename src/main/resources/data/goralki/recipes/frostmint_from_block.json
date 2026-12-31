@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "goralki:frostmint_block"
+    }
+  ],
+  "result": {
+    "item": "goralki:frostmint",
+    "count": 9
+  }
+}

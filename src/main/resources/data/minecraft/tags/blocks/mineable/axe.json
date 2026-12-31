@@ -13,6 +13,11 @@
     "goralki:candy_log",
     "goralki:candy_planks",
     "goralki:candy_stairs",
-    "goralki:candy_slab"
+    "goralki:candy_slab",
+    "goralki:licorice_log",
+    "goralki:licorice_planks",
+    "goralki:licorice_stairs",
+    "goralki:licorice_slab",
+    "goralki:waffle_cone"
   ]
 }

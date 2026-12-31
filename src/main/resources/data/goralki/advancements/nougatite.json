@@ -1,0 +1,32 @@
+{
+  "parent": "goralki:sugarite",
+  "display": {
+    "icon": {
+      "item": "goralki:nougatite"
+    },
+    "title": {
+      "translate": "advancement.goralki.nougatite.title"
+    },
+    "description": {
+      "translate": "advancement.goralki.nougatite.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "get": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "goralki:nougatite"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

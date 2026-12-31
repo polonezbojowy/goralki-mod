@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "F",
+    "F",
+    "S"
+  ],
+  "key": {
+    "F": {
+      "item": "goralki:frostmint"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "item": "goralki:frostmint_sword",
+    "count": 1
+  }
+}

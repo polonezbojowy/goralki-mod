@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "goralki:block/rock_candy_cluster"
+    },
+    "facing=down": {
+      "model": "goralki:block/rock_candy_cluster",
+      "x": 180
+    },
+    "facing=north": {
+      "model": "goralki:block/rock_candy_cluster",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "goralki:block/rock_candy_cluster",
+      "x": 90,
+      "y": 180
+    },
+    "facing=east": {
+      "model": "goralki:block/rock_candy_cluster",
+      "x": 90,
+      "y": 90
+    },
+    "facing=west": {
+      "model": "goralki:block/rock_candy_cluster",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

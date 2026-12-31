@@ -1,0 +1,31 @@
+{
+  "structures": [
+    {
+      "structure": "goralki:ice_cream_castle",
+      "weight": 1
+    },
+    {
+      "structure": "goralki:honey_temple",
+      "weight": 1
+    },
+    {
+      "structure": "goralki:licorice_manor",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 6,
+    "separation": 4,
+    "salt": 771230459,
+    "locate_offset": [
+      8,
+      0,
+      8
+    ],
+    "exclusion_zone": {
+      "other_set": "goralki:dream_buildings",
+      "chunk_count": 3
+    }
+  }
+}

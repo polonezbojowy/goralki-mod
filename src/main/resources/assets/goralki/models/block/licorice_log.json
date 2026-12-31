@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "goralki:block/licorice_log_top",
+    "side": "goralki:block/licorice_log"
+  }
+}

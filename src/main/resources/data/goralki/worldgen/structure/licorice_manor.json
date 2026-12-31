@@ -1,0 +1,10 @@
+{
+  "type": "goralki:flat",
+  "biomes": "#goralki:has_structure/licorice_manor",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_thin",
+  "start_pool": "goralki:licorice_manor/start",
+  "radius": 10,
+  "max_height_difference": 7
+}

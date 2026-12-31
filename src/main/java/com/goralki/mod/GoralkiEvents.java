@@ -46,6 +46,7 @@ public class GoralkiEvents {
         if (p.tickCount % 10 != 0) return;
         Addiction.tick(p);
         SuperGoralki.tick(p);
+        if (p.tickCount % 20 == 0) DreamItems.tickNougatite(p);
     }
 
     // The moment a player dies, every Góralki state ends (addiction, immunity, the supercharged dream)

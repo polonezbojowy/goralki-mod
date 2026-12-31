@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:ore",
+  "config": {
+    "size": 6,
+    "discard_chance_on_air_exposure": 0.0,
+    "targets": [
+      {
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "goralki:wafer_stone"
+        },
+        "state": {
+          "Name": "goralki:frostmint_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "goralki:caramel_stone"
+        },
+        "state": {
+          "Name": "goralki:frostmint_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "goralki:bitter_stone"
+        },
+        "state": {
+          "Name": "goralki:frostmint_ore"
+        }
+      }
+    ]
+  }
+}

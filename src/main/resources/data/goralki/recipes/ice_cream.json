@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "VSM",
+    " W "
+  ],
+  "key": {
+    "V": {
+      "item": "goralki:vanilla_ice_cream"
+    },
+    "S": {
+      "item": "goralki:strawberry_ice_cream"
+    },
+    "M": {
+      "item": "goralki:mint_ice_cream"
+    },
+    "W": {
+      "item": "goralki:waffle_cone"
+    }
+  },
+  "result": {
+    "item": "goralki:ice_cream",
+    "count": 3
+  }
+}

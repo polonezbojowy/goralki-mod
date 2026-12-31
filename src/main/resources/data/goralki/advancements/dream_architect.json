@@ -1,0 +1,132 @@
+{
+  "parent": "goralki:jelly_village",
+  "display": {
+    "icon": {
+      "item": "goralki:wafer_bricks"
+    },
+    "title": {
+      "translate": "advancement.goralki.dream_architect.title"
+    },
+    "description": {
+      "translate": "advancement.goralki.dream_architect.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "wafer_windmill": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structure": "goralki:wafer_windmill"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "ice_cream_castle": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structure": "goralki:ice_cream_castle"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "honey_temple": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structure": "goralki:honey_temple"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "licorice_manor": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structure": "goralki:licorice_manor"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "caramel_foundry": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structure": "goralki:caramel_foundry"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "rock_candy_geode": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structure": "goralki:rock_candy_geode"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "nougat_shrine": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structure": "goralki:nougat_shrine"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

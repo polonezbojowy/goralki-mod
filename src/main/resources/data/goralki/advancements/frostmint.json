@@ -1,0 +1,32 @@
+{
+  "parent": "goralki:sugarite",
+  "display": {
+    "icon": {
+      "item": "goralki:frostmint_sword"
+    },
+    "title": {
+      "translate": "advancement.goralki.frostmint.title"
+    },
+    "description": {
+      "translate": "advancement.goralki.frostmint.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "get": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "goralki:frostmint_sword"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

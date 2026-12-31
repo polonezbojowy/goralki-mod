@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "W W",
+    " W "
+  ],
+  "key": {
+    "W": {
+      "item": "goralki:wafer"
+    }
+  },
+  "result": {
+    "item": "goralki:waffle_cone",
+    "count": 4
+  }
+}

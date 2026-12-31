@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "goralki:licorice_planks"
+    }
+  },
+  "result": {
+    "item": "goralki:licorice_slab",
+    "count": 6
+  }
+}

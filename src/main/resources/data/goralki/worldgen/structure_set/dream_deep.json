@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "goralki:rock_candy_geode",
+      "weight": 3
+    },
+    {
+      "structure": "goralki:nougat_shrine",
+      "weight": 2
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 11,
+    "separation": 5,
+    "salt": 771230458
+  }
+}

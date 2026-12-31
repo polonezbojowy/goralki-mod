@@ -37,7 +37,7 @@
           "biome": "goralki:caramel_canyons",
           "parameters": {
             "temperature": [
-              -2.0,
+              0.0,
               2.0
             ],
             "humidity": [
@@ -50,7 +50,61 @@
             ],
             "erosion": [
               -2.0,
-              -0.375
+              -0.3
+            ],
+            "weirdness": [
+              -2.0,
+              2.0
+            ],
+            "depth": 0.0,
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "goralki:ice_cream_peaks",
+          "parameters": {
+            "temperature": [
+              -2.0,
+              0.0
+            ],
+            "humidity": [
+              -2.0,
+              2.0
+            ],
+            "continentalness": [
+              -0.11,
+              2.0
+            ],
+            "erosion": [
+              -2.0,
+              -0.3
+            ],
+            "weirdness": [
+              -2.0,
+              2.0
+            ],
+            "depth": 0.0,
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "goralki:licorice_wastes",
+          "parameters": {
+            "temperature": [
+              -2.0,
+              -0.25
+            ],
+            "humidity": [
+              0.1,
+              2.0
+            ],
+            "continentalness": [
+              -0.11,
+              2.0
+            ],
+            "erosion": [
+              -0.3,
+              2.0
             ],
             "weirdness": [
               -2.0,
@@ -64,11 +118,11 @@
           "biome": "goralki:chocolate_forest",
           "parameters": {
             "temperature": [
-              -2.0,
-              0.15
+              -0.25,
+              0.2
             ],
             "humidity": [
-              0.2,
+              0.1,
               2.0
             ],
             "continentalness": [
@@ -76,7 +130,7 @@
               2.0
             ],
             "erosion": [
-              -0.375,
+              -0.3,
               2.0
             ],
             "weirdness": [
@@ -91,11 +145,11 @@
           "biome": "goralki:jelly_marsh",
           "parameters": {
             "temperature": [
-              0.15,
+              0.2,
               2.0
             ],
             "humidity": [
-              0.2,
+              0.1,
               2.0
             ],
             "continentalness": [
@@ -103,7 +157,7 @@
               2.0
             ],
             "erosion": [
-              -0.375,
+              -0.3,
               2.0
             ],
             "weirdness": [
@@ -119,18 +173,18 @@
           "parameters": {
             "temperature": [
               -2.0,
-              0.15
+              -0.1
             ],
             "humidity": [
               -2.0,
-              0.2
+              0.1
             ],
             "continentalness": [
               -0.11,
               2.0
             ],
             "erosion": [
-              -0.375,
+              -0.3,
               2.0
             ],
             "weirdness": [
@@ -145,19 +199,46 @@
           "biome": "goralki:cotton_candy_grove",
           "parameters": {
             "temperature": [
-              0.15,
-              2.0
+              -0.1,
+              0.15
             ],
             "humidity": [
               -2.0,
-              0.2
+              0.1
             ],
             "continentalness": [
               -0.11,
               2.0
             ],
             "erosion": [
-              -0.375,
+              -0.3,
+              2.0
+            ],
+            "weirdness": [
+              -2.0,
+              2.0
+            ],
+            "depth": 0.0,
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "goralki:honeycomb_hills",
+          "parameters": {
+            "temperature": [
+              0.15,
+              2.0
+            ],
+            "humidity": [
+              -2.0,
+              0.1
+            ],
+            "continentalness": [
+              -0.11,
+              2.0
+            ],
+            "erosion": [
+              -0.3,
               2.0
             ],
             "weirdness": [
@@ -173,10 +254,40 @@
           "parameters": {
             "temperature": [
               -2.0,
+              0.15
+            ],
+            "humidity": [
+              0.15,
+              2.0
+            ],
+            "continentalness": [
+              -2.0,
+              2.0
+            ],
+            "erosion": [
+              -2.0,
+              2.0
+            ],
+            "weirdness": [
+              -2.0,
+              2.0
+            ],
+            "depth": [
+              0.25,
+              0.9
+            ],
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "goralki:rock_candy_hollows",
+          "parameters": {
+            "temperature": [
+              0.15,
               2.0
             ],
             "humidity": [
-              0.2,
+              0.15,
               2.0
             ],
             "continentalness": [
@@ -203,6 +314,36 @@
           "parameters": {
             "temperature": [
               -2.0,
+              0.15
+            ],
+            "humidity": [
+              -2.0,
+              -0.15
+            ],
+            "continentalness": [
+              -2.0,
+              2.0
+            ],
+            "erosion": [
+              -2.0,
+              2.0
+            ],
+            "weirdness": [
+              -2.0,
+              2.0
+            ],
+            "depth": [
+              0.25,
+              0.9
+            ],
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "goralki:caramel_grotto",
+          "parameters": {
+            "temperature": [
+              0.15,
               2.0
             ],
             "humidity": [

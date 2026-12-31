@@ -124,6 +124,78 @@ public final class DreamItems {
     public static final RegistryObject<Item> BARON_BLADE = item("baron_blade",
             () -> new BaronBlade(new Item.Properties().fireResistant().rarity(Rarity.EPIC)));
 
+    // ---------- Amber, Frostmint and Nougatite ----------
+    public static final RegistryObject<Item> AMBER = item("amber", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> FROSTMINT = item("frostmint", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> NOUGATITE = item("nougatite",
+            () -> new Item(new Item.Properties().fireResistant().rarity(Rarity.UNCOMMON)));
+
+    public static final RegistryObject<Item> ICE_CREAM = food("ice_cream",
+            new FoodProperties.Builder().nutrition(5).saturationMod(0.5F).alwaysEat()
+                    .effect(() -> new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 600, 0), 1.0F).build());
+    public static final RegistryObject<Item> MINT_CANDY = food("mint_candy",
+            new FoodProperties.Builder().nutrition(2).saturationMod(0.3F).alwaysEat().fast()
+                    .effect(() -> new MobEffectInstance(MobEffects.DIG_SPEED, 600, 0), 1.0F).build());
+
+    private static final Tier AMBER_TIER = new ForgeTier(3, 1400, 6.0F, 3.0F, 16, BlockTags.NEEDS_DIAMOND_TOOL,
+            () -> Ingredient.of(DreamItems.AMBER.get()));
+    private static final Tier FROSTMINT_TIER = new ForgeTier(3, 1100, 7.5F, 3.0F, 20, BlockTags.NEEDS_DIAMOND_TOOL,
+            () -> Ingredient.of(DreamItems.FROSTMINT.get()));
+    private static final Tier NOUGATITE_TIER = new ForgeTier(4, 2300, 9.5F, 4.5F, 18, BlockTags.NEEDS_DIAMOND_TOOL,
+            () -> Ingredient.of(DreamItems.NOUGATITE.get()));
+
+    public static final RegistryObject<Item> AMBER_HAMMER = item("amber_hammer",
+            () -> new AmberHammerItem(AMBER_TIER, new Item.Properties()));
+    public static final RegistryObject<Item> FROSTMINT_SWORD = item("frostmint_sword",
+            () -> new FrostmintSword(new Item.Properties()));
+
+    /** Freezes: slows the target down and lets it shiver like in powder snow. */
+    private static class FrostmintSword extends SwordItem {
+        FrostmintSword(Properties properties) {
+            super(FROSTMINT_TIER, 3, -2.4F, properties);
+        }
+
+        @Override
+        public boolean hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
+            target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 2), attacker);
+            if (target.canFreeze()) target.setTicksFrozen(Math.min(target.getTicksRequiredToFreeze() + 60, target.getTicksFrozen() + 120));
+            if (attacker.level() instanceof ServerLevel level) {
+                level.sendParticles(ParticleTypes.SNOWFLAKE, target.getX(), target.getY(0.6D), target.getZ(), 10, 0.4, 0.5, 0.4, 0.02);
+            }
+            return super.hurtEnemy(stack, target, attacker);
+        }
+    }
+
+    public static final RegistryObject<Item> NOUGATITE_SWORD = item("nougatite_sword",
+            () -> new SwordItem(NOUGATITE_TIER, 3, -2.4F, new Item.Properties().fireResistant()));
+    public static final RegistryObject<Item> NOUGATITE_PICKAXE = item("nougatite_pickaxe",
+            () -> new PickaxeItem(NOUGATITE_TIER, 1, -2.8F, new Item.Properties().fireResistant()));
+    public static final RegistryObject<Item> NOUGATITE_AXE = item("nougatite_axe",
+            () -> new AxeItem(NOUGATITE_TIER, 5.0F, -3.0F, new Item.Properties().fireResistant()));
+
+    private static final ArmorMaterial NOUGATITE_ARMOR = new Material("nougatite", 38, defense(3, 6, 8, 3), 18, 3.0F,
+            SoundEvents.ARMOR_EQUIP_NETHERITE, () -> DreamItems.NOUGATITE.get());
+
+    private static RegistryObject<Item> nougatArmor(String name, ArmorItem.Type type) {
+        return item(name, () -> new ArmorItem(NOUGATITE_ARMOR, type, new Item.Properties().fireResistant()));
+    }
+
+    public static final RegistryObject<Item> NOUGATITE_HELMET = nougatArmor("nougatite_helmet", ArmorItem.Type.HELMET);
+    public static final RegistryObject<Item> NOUGATITE_CHESTPLATE = nougatArmor("nougatite_chestplate", ArmorItem.Type.CHESTPLATE);
+    public static final RegistryObject<Item> NOUGATITE_LEGGINGS = nougatArmor("nougatite_leggings", ArmorItem.Type.LEGGINGS);
+    public static final RegistryObject<Item> NOUGATITE_BOOTS = nougatArmor("nougatite_boots", ArmorItem.Type.BOOTS);
+
+    /** The full Nougatite set: heals below half health and shakes off slowness. Called once a second. */
+    static void tickNougatite(net.minecraft.world.entity.player.Player player) {
+        for (ItemStack piece : player.getArmorSlots()) {
+            if (!(piece.getItem() instanceof ArmorItem armor) || armor.getMaterial() != NOUGATITE_ARMOR) return;
+        }
+        player.removeEffect(MobEffects.MOVEMENT_SLOWDOWN);
+        if (player.getHealth() <= player.getMaxHealth() / 2 && !player.hasEffect(MobEffects.REGENERATION)) {
+            player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 100, 1, false, false, true));
+        }
+    }
+
     // ---------- Music discs ----------
     private static RegistryObject<Item> disc(String name, int seconds, int signal) {
         RegistryObject<SoundEvent> sound = GoralkiMod.SOUNDS.register("music_disc." + name, () -> SoundEvent.createVariableRangeEvent(

@@ -1,0 +1,10 @@
+{
+  "type": "goralki:flat",
+  "biomes": "#goralki:has_structure/honey_temple",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_thin",
+  "start_pool": "goralki:honey_temple/start",
+  "radius": 10,
+  "max_height_difference": 8
+}

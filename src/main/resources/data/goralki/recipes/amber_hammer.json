@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "AAA",
+    "ABA",
+    " S "
+  ],
+  "key": {
+    "A": {
+      "item": "goralki:amber"
+    },
+    "B": {
+      "item": "goralki:amber_block"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "item": "goralki:amber_hammer",
+    "count": 1
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "NNN",
+    "N N"
+  ],
+  "key": {
+    "N": {
+      "item": "goralki:nougatite"
+    }
+  },
+  "result": {
+    "item": "goralki:nougatite_helmet",
+    "count": 1
+  }
+}

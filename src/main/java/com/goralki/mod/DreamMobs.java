@@ -128,7 +128,9 @@ public final class DreamMobs {
     private static boolean peacefulSpawn(EntityType<?> type, ServerLevelAccessor level, MobSpawnType reason,
                                          BlockPos pos, RandomSource random) {
         BlockState below = level.getBlockState(pos.below());
-        return (below.is(BlockTags.DIRT) || below.is(BlockTags.SAND) || below.is(DreamBlocks.CARAMEL_STONE.get()))
+        return (below.is(BlockTags.DIRT) || below.is(BlockTags.SAND) || below.is(DreamBlocks.CARAMEL_STONE.get())
+                || below.is(DreamBlocks.VANILLA_ICE_CREAM.get()) || below.is(DreamBlocks.STRAWBERRY_ICE_CREAM.get())
+                || below.is(DreamBlocks.MINT_ICE_CREAM.get()) || below.is(DreamBlocks.HONEYCOMB_STONE.get()))
                 && level.getRawBrightness(pos, 0) > 8;
     }
 

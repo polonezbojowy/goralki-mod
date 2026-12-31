@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "XXX",
+    "XXX",
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "item": "goralki:frostmint"
+    }
+  },
+  "result": {
+    "item": "goralki:frostmint_block",
+    "count": 1
+  }
+}

@@ -96,6 +96,54 @@
         ]
       }
     },
+    "honeycomb_hills": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biome": "goralki:honeycomb_hills"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "licorice_wastes": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biome": "goralki:licorice_wastes"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "ice_cream_peaks": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biome": "goralki:ice_cream_peaks"
+              }
+            }
+          }
+        ]
+      }
+    },
     "milk_sea": {
       "trigger": "minecraft:location",
       "conditions": {
@@ -138,6 +186,38 @@
             "predicate": {
               "location": {
                 "biome": "goralki:bitter_depths"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "caramel_grotto": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biome": "goralki:caramel_grotto"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "rock_candy_hollows": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biome": "goralki:rock_candy_hollows"
               }
             }
           }

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "goralki:amber_ore",
+    "goralki:frostmint_ore",
+    "goralki:amber_block",
+    "goralki:frostmint_block"
+  ]
+}

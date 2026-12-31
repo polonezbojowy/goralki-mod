@@ -1,0 +1,32 @@
+{
+  "parent": "goralki:sugarite",
+  "display": {
+    "icon": {
+      "item": "goralki:amber_hammer"
+    },
+    "title": {
+      "translate": "advancement.goralki.amber.title"
+    },
+    "description": {
+      "translate": "advancement.goralki.amber.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "get": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "goralki:amber_hammer"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

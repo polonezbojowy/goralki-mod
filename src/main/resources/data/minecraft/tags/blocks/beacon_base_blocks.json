@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
-    "goralki:sugarite_block"
+    "goralki:sugarite_block",
+    "goralki:amber_block",
+    "goralki:frostmint_block",
+    "goralki:nougatite_block"
   ]
 }

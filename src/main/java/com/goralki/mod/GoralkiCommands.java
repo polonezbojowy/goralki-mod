@@ -94,7 +94,15 @@ public class GoralkiCommands {
             "village", "jelly_village", "abandoned_lab", "abandoned_lab", "bank", "bank", "gate", "dream_gate", "camp", "jelly_camp", "cathedral", "baron_cathedral",
             "mine", "sugar_mine", "crypt", "bitter_crypt", "vault", "bitter_vault"));
     static {
-        PLACES.put("lab", "goralki_lab"); // Map.of takes only ten pairs
+        // Map.of takes only ten pairs
+        PLACES.put("lab", "goralki_lab");
+        PLACES.put("windmill", "wafer_windmill");
+        PLACES.put("castle", "ice_cream_castle");
+        PLACES.put("hive", "honey_temple");
+        PLACES.put("manor", "licorice_manor");
+        PLACES.put("foundry", "caramel_foundry");
+        PLACES.put("geode", "rock_candy_geode");
+        PLACES.put("nougat", "nougat_shrine");
     }
 
     private static LiteralArgumentBuilder<CommandSourceStack> findCommand() {
@@ -118,7 +126,7 @@ public class GoralkiCommands {
         BlockPos pos = found.getFirst();
         level.getChunk(pos); // the height is only known in a loaded chunk
         int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, pos.getX(), pos.getZ());
-        tellPlace(ctx, name.equals("mine") ? "mine (deep under this place)" : name, level, pos, String.valueOf(y));
+        tellPlace(ctx, List.of("mine", "geode", "nougat").contains(name) ? name + " (deep under this place)" : name, level, pos, String.valueOf(y));
         return 1;
     }
 

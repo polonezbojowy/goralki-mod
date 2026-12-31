@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "goralki:block/licorice_slab"
+    },
+    "type=top": {
+      "model": "goralki:block/licorice_slab_top"
+    },
+    "type=double": {
+      "model": "goralki:block/licorice_planks"
+    }
+  }
+}

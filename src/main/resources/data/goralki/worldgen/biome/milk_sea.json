@@ -91,7 +91,10 @@
       "minecraft:ore_lapis_buried",
       "goralki:ore_sugarite",
       "goralki:ore_cocoa",
-      "goralki:ore_sugar_sand"
+      "goralki:ore_sugar_sand",
+      "goralki:ore_amber_rare",
+      "goralki:ore_frostmint_rare",
+      "goralki:ore_nougatite"
     ],
     [],
     [

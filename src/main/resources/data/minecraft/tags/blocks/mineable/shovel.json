@@ -3,6 +3,10 @@
   "values": [
     "goralki:chocolate_dirt",
     "goralki:sugar_sand",
-    "goralki:cream_block"
+    "goralki:cream_block",
+    "goralki:soft_caramel",
+    "goralki:vanilla_ice_cream",
+    "goralki:strawberry_ice_cream",
+    "goralki:mint_ice_cream"
   ]
 }

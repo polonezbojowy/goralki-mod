@@ -30,6 +30,17 @@
     "goralki:blue_lollipop",
     "goralki:bitter_brick_stairs",
     "goralki:bitter_brick_slab",
-    "goralki:bitter_brick_wall"
+    "goralki:bitter_brick_wall",
+    "goralki:amber_ore",
+    "goralki:frostmint_ore",
+    "goralki:nougatite_ore",
+    "goralki:amber_block",
+    "goralki:frostmint_block",
+    "goralki:nougatite_block",
+    "goralki:amber_lamp",
+    "goralki:honeycomb_stone",
+    "goralki:blue_rock_candy",
+    "goralki:purple_rock_candy",
+    "goralki:rock_candy_cluster"
   ]
 }

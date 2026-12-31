@@ -11,7 +11,7 @@ import net.minecraftforge.fml.DistExecutor;
 
 /** The Góralki Guide: opens a book with the pages guide.goralki.0, 1, 2... of the language file (English only). */
 public class GuideBookItem extends Item {
-    public static final int PAGES = 16;
+    public static final int PAGES = 17;
 
     public GuideBookItem(Properties properties) {
         super(properties);

@@ -4,6 +4,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
+import net.minecraft.core.QuartPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.structure.Structure;
@@ -30,6 +31,8 @@ public class FlatStructure extends Structure {
 
     public static final RegistryObject<StructureType<FlatStructure>> TYPE = TYPES.register("flat", () -> () -> CODEC);
 
+    private static final int SKY = 300;
+
     private final Holder<StructureTemplatePool> pool;
     private final int startY; // relative to the surface, for buildings with a basement
     private final int radius;
@@ -49,13 +52,18 @@ public class FlatStructure extends Structure {
         // that /locate and the maps show ("locate_offset" in the structure sets)
         int x = ctx.chunkPos().getMiddleBlockX();
         int z = ctx.chunkPos().getMiddleBlockZ();
-        if (!isFlat(ctx, new BlockPos(x, 0, z))) return Optional.empty();
+        // The cheapest check first: /locate looks at thousands of places, and most of them have the wrong biome.
+        // High in the sky there are no cave biomes, so this is always the biome of the surface, and the height of
+        // the ground (which is slow to find out) is not needed.
+        var biome = ctx.biomeSource().getNoiseBiome(QuartPos.fromBlock(x), QuartPos.fromBlock(SKY),
+                QuartPos.fromBlock(z), ctx.randomState().sampler());
+        if (!ctx.validBiome().test(biome) || !isFlat(ctx, new BlockPos(x, 0, z))) return Optional.empty();
         Optional<GenerationStub> first = place(ctx, new BlockPos(x, startY, z));
         if (first.isEmpty()) return first;
         BlockPos middle = first.get().position();
         return place(ctx, new BlockPos(2 * x - middle.getX(), startY, 2 * z - middle.getZ()))
-                // the game checks the biome at this position: it has to be the one on the surface, not the cave below
-                .map(stub -> new GenerationStub(new BlockPos(x, height(ctx, x, z), z), stub.generator()));
+                // the game checks the biome at this position: the one of the surface, not the cave below
+                .map(stub -> new GenerationStub(new BlockPos(x, SKY, z), stub.generator()));
     }
 
     private Optional<GenerationStub> place(GenerationContext ctx, BlockPos corner) {

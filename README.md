@@ -1,15 +1,16 @@
 # Góralki
 
-A Minecraft **Forge 1.20.1** mod about wafers, addiction and a sweet dream dimension. Current version: **1.8.0**.
+A Minecraft **Forge 1.20.1** mod about wafers, addiction and a sweet dream dimension. Current version: **1.9.0**.
 
 | | |
 |---|---|
 | ![Dream Portal](docs/portal.jpg) | ![Jelly Village](docs/village.jpg) |
 | ![Cathedral of the Wafer Baron](docs/cathedral.jpg) | ![Bitter Vault](docs/vault.jpg) |
+| ![Honey Temple](docs/honey-temple.jpg) | ![Ice Cream Castle](docs/ice-cream-castle.jpg) |
 | ![Góralki Bank](docs/bank.jpg) | ![Jelly Folk and laboratory guards](docs/people.jpg) |
 
 - 4 flavors of Góralki, an addiction, a dealer and your own shop machine
-- **The Dream:** a dimension with 8 biomes, 2 bosses, villages, mines and crypts
+- **The Dream:** a dimension with 13 biomes, 2 bosses, castles, villages, mines and crypts
 - Laboratories: one guarded by an elite team, one abandoned
 - Tamable Wafer Golems, music discs, new tools, armor and food
 - An in-game guide: `/goralkimod helpbook`
@@ -62,7 +63,7 @@ Paper  Wafer  Paper
 - **Loot & trading:** Góralki appear in village houses, dungeons, mineshafts and treasure chests. Only the wandering trader sells them.
 - **Addiction levels:** every repeat addiction needs fewer Góralki, lasts with a stronger crash (+1 heart, +10 s). Detox lowers the level by one, death resets it.
 - **Symptoms:** craving messages (action bar), heartbeat sounds and nausea while the fake hunger runs.
-- **Advancements:** a "Góralki" tab with 66 advancements.
+- **Advancements:** a "Góralki" tab with 71 advancements.
 - **Config:** `config/goralki-common.toml` (thresholds, durations, crash damage, vending price, loot on/off).
 - **JEI:** all recipes are standard crafting recipes, so JEI shows them with no extra integration.
 
@@ -77,7 +78,7 @@ You need Java 17. The first build downloads Minecraft and Forge, so it takes a f
 ```
 ./gradlew build
 ```
-On Windows: `gradlew.bat build`. The mod is then in `build/libs/goralki-1.8.0.jar`. `./gradlew runClient` starts the game with the mod.
+On Windows: `gradlew.bat build`. The mod is then in `build/libs/goralki-1.9.0.jar`. `./gradlew runClient` starts the game with the mod.
 
 ## Jade (optional)
 Jade support is shipped separately so the normal build does not need Jade.
@@ -119,3 +120,12 @@ See `optional-jade/README.txt` for the 3 steps to enable it (vending machine sho
 - **Jelly Village:** `/locate structure goralki:jelly_village` (in the Dream). Jelly Folk trade for Sugarite.
 - **Music discs:** waltz, boogie and march. The music was made for this mod.
 - **Supercharged Góralek:** 64 diamonds at the dealer, 1-10% in chests, 25-35% from bosses.
+
+## Ores and new places (1.9.0)
+| Ore | Where | What for |
+|---|---|---|
+| Amber | Honeycomb Hills, Caramel Grotto | Amber Hammer (mines 3x3), lamps |
+| Frostmint | Ice Cream Peaks, Rock Candy Hollows | Frostmint Sword (freezes), Mint Candy (Haste) |
+| Nougatite | everywhere below y -12, very rare | the best tools and armor of the Dream |
+
+Structures: `wafer_windmill`, `ice_cream_castle`, `honey_temple`, `licorice_manor`, `caramel_foundry`, `rock_candy_geode`, `nougat_shrine` (all `goralki:`), or `/goralkimod find windmill | castle | hive | manor | foundry | geode | nougat`.

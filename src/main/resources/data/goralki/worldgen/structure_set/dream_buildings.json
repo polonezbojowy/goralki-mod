@@ -19,6 +19,14 @@
     {
       "structure": "goralki:jelly_village",
       "weight": 4
+    },
+    {
+      "structure": "goralki:wafer_windmill",
+      "weight": 3
+    },
+    {
+      "structure": "goralki:caramel_foundry",
+      "weight": 2
     }
   ],
   "placement": {

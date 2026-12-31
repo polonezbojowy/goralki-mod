@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "goralki:frostmint"
+    },
+    {
+      "item": "goralki:sugar_powder"
+    },
+    {
+      "item": "goralki:sugar_powder"
+    }
+  ],
+  "result": {
+    "item": "goralki:mint_candy",
+    "count": 4
+  }
+}

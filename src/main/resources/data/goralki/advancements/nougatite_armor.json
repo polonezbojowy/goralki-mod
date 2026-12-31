@@ -1,0 +1,68 @@
+{
+  "parent": "goralki:nougatite",
+  "display": {
+    "icon": {
+      "item": "goralki:nougatite_chestplate"
+    },
+    "title": {
+      "translate": "advancement.goralki.nougatite_armor.title"
+    },
+    "description": {
+      "translate": "advancement.goralki.nougatite_armor.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "helmet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "goralki:nougatite_helmet"
+            ]
+          }
+        ]
+      }
+    },
+    "chestplate": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "goralki:nougatite_chestplate"
+            ]
+          }
+        ]
+      }
+    },
+    "leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "goralki:nougatite_leggings"
+            ]
+          }
+        ]
+      }
+    },
+    "boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "goralki:nougatite_boots"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

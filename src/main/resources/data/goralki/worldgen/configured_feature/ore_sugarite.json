@@ -24,6 +24,24 @@
       },
       {
         "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "goralki:caramel_stone"
+        },
+        "state": {
+          "Name": "goralki:sugarite_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "goralki:honeycomb_stone"
+        },
+        "state": {
+          "Name": "goralki:sugarite_ore"
+        }
+      },
+      {
+        "target": {
           "predicate_type": "minecraft:tag_match",
           "tag": "minecraft:deepslate_ore_replaceables"
         },

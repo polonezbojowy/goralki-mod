@@ -221,4 +221,57 @@ public final class DreamBlocks {
     // cotton candy grows on candy logs
     public static final RegistryObject<Block> COTTON_CANDY_LEAVES = leaves("cotton_candy_leaves", MapColor.COLOR_PINK);
     public static final RegistryObject<Block> COTTON_CANDY_SAPLING = sapling("cotton_candy_sapling", "cotton_candy_tree");
+
+    // ---------- 1.9.0: honey, ice cream, licorice and rock candy ----------
+    private static RegistryObject<Block> ore(String name, MapColor color, SoundType sound, float hardness, int minXp, int maxXp) {
+        return block(name, () -> new DropExperienceBlock(props(color).strength(hardness, 3.0F).requiresCorrectToolForDrops()
+                .sound(sound), UniformInt.of(minXp, maxXp)));
+    }
+
+    public static final RegistryObject<Block> AMBER_ORE = ore("amber_ore", MapColor.SAND, SoundType.STONE, 3.0F, 2, 5);
+    public static final RegistryObject<Block> FROSTMINT_ORE = ore("frostmint_ore", MapColor.SAND, SoundType.STONE, 3.0F, 2, 5);
+    public static final RegistryObject<Block> NOUGATITE_ORE = ore("nougatite_ore", MapColor.DEEPSLATE, SoundType.DEEPSLATE, 8.0F, 6, 12);
+
+    private static RegistryObject<Block> gemBlock(String name, MapColor color) {
+        return block(name, () -> new Block(props(color).strength(5.0F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.AMETHYST)));
+    }
+
+    public static final RegistryObject<Block> AMBER_BLOCK = gemBlock("amber_block", MapColor.COLOR_ORANGE);
+    public static final RegistryObject<Block> FROSTMINT_BLOCK = gemBlock("frostmint_block", MapColor.COLOR_CYAN);
+    public static final RegistryObject<Block> NOUGATITE_BLOCK = gemBlock("nougatite_block", MapColor.TERRACOTTA_WHITE);
+    public static final RegistryObject<Block> AMBER_LAMP = block("amber_lamp",
+            () -> new Block(props(MapColor.COLOR_ORANGE).strength(0.5F).lightLevel(state -> 15).sound(SoundType.GLASS)));
+
+    public static final RegistryObject<Block> HONEYCOMB_STONE = block("honeycomb_stone",
+            () -> new Block(props(MapColor.COLOR_YELLOW).strength(1.5F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+    public static final RegistryObject<Block> SOFT_CARAMEL = block("soft_caramel",
+            () -> new Block(props(MapColor.COLOR_ORANGE).strength(0.6F).speedFactor(0.6F).jumpFactor(0.7F).sound(SoundType.HONEY_BLOCK)));
+
+    private static RegistryObject<Block> iceCream(String flavor, MapColor color) {
+        return block(flavor + "_ice_cream", () -> new Block(props(color).strength(0.4F).sound(SoundType.SNOW)));
+    }
+
+    public static final RegistryObject<Block> VANILLA_ICE_CREAM = iceCream("vanilla", MapColor.SNOW);
+    public static final RegistryObject<Block> STRAWBERRY_ICE_CREAM = iceCream("strawberry", MapColor.COLOR_PINK);
+    public static final RegistryObject<Block> MINT_ICE_CREAM = iceCream("mint", MapColor.COLOR_LIGHT_GREEN);
+    public static final RegistryObject<Block> WAFFLE_CONE = block("waffle_cone",
+            () -> new Block(props(MapColor.SAND).strength(1.0F).sound(SoundType.WOOD)));
+
+    public static final RegistryObject<Block> LICORICE_LOG = log("licorice_log", MapColor.COLOR_BLACK);
+    public static final RegistryObject<Block> LICORICE_PLANKS = planks("licorice_planks", MapColor.COLOR_BLACK);
+    public static final RegistryObject<Block> LICORICE_STAIRS = stairs("licorice_stairs", LICORICE_PLANKS);
+    public static final RegistryObject<Block> LICORICE_SLAB = slab("licorice_slab", LICORICE_PLANKS);
+    public static final RegistryObject<Block> LICORICE_LEAVES = leaves("licorice_leaves", MapColor.COLOR_PURPLE);
+    public static final RegistryObject<Block> LICORICE_SAPLING = sapling("licorice_sapling", "licorice_tree");
+
+    private static RegistryObject<Block> rockCandy(String color, MapColor map) {
+        return block(color + "_rock_candy", () -> new Block(props(map).strength(1.5F).requiresCorrectToolForDrops()
+                .lightLevel(state -> 8).sound(SoundType.AMETHYST)));
+    }
+
+    public static final RegistryObject<Block> BLUE_ROCK_CANDY = rockCandy("blue", MapColor.COLOR_LIGHT_BLUE);
+    public static final RegistryObject<Block> PURPLE_ROCK_CANDY = rockCandy("purple", MapColor.COLOR_PURPLE);
+    public static final RegistryObject<Block> ROCK_CANDY_CLUSTER = block("rock_candy_cluster",
+            () -> new AmethystClusterBlock(7, 3, props(MapColor.COLOR_LIGHT_BLUE).strength(1.0F).noOcclusion().forceSolidOn()
+                    .lightLevel(state -> 9).sound(SoundType.AMETHYST_CLUSTER).pushReaction(PushReaction.DESTROY)));
 }
