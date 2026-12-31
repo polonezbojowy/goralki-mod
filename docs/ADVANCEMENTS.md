@@ -1,6 +1,6 @@
 # All advancements (96)
 
-⚪ task · 🔵 goal · 🟣 challenge (100 XP) · 🏆 legendary (thunder, 500 XP)
+⚪ task · 🔵 goal · 🟣 challenge (100 XP) · 🏆 legendary (500 XP)
 
 **Spoilers!**
 

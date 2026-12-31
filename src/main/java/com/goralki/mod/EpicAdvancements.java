@@ -3,8 +3,6 @@ package com.goralki.mod;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.level.block.BedBlock;
 import net.minecraftforge.event.entity.player.AdvancementEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
@@ -16,15 +14,12 @@ import net.minecraftforge.fml.common.Mod;
 
 import java.util.Set;
 
-/** The show around the advancements, and the ones that depend on other advancements. */
+/** The advancements that depend on other advancements. */
 @Mod.EventBusSubscriber(modid = GoralkiMod.MODID)
 public final class EpicAdvancements {
     private EpicAdvancements() {}
 
     private static final String GOD = "goralki_god";
-    /** These strike like thunder. */
-    static final Set<String> LEGENDARY = Set.of(GOD, "thousand", "both_bosses", "five_hundred", "dream_biomes",
-            "dream_architect", "baron_solo", "king_deathless", "bare_hands", "hopeless");
     /** Impossible to get alone, so they do not count for the last one. */
     static final Set<String> NEEDS_FRIENDS = Set.of("forced_feeding", "sneak_dodge", "explosive_shot");
 
@@ -33,7 +28,6 @@ public final class EpicAdvancements {
         Advancement adv = e.getAdvancement();
         if (!adv.getId().getNamespace().equals(GoralkiMod.MODID) || adv.getDisplay() == null) return;
         if (!(e.getEntity() instanceof ServerPlayer player)) return;
-        if (LEGENDARY.contains(adv.getId().getPath()) && GoralkiConfig.EPIC_ADVANCEMENTS.get()) thunder(player);
         checkCollections(player);
     }
 
@@ -61,15 +55,6 @@ public final class EpicAdvancements {
             if (!player.getAdvancements().getOrStartProgress(adv).isDone()) return;
         }
         Addiction.award(player, GOD);
-    }
-
-    /** A harmless lightning bolt for the legendary ones. */
-    private static void thunder(ServerPlayer player) {
-        LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(player.serverLevel());
-        if (bolt == null) return;
-        bolt.moveTo(player.position());
-        bolt.setVisualOnly(true); // no damage and no fire
-        player.serverLevel().addFreshEntity(bolt);
     }
 
     /** Beds explode in the Dream. Trying it is worth an advancement. */

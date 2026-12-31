@@ -29,7 +29,6 @@ public class GoralkiConfig {
     public static final ForgeConfigSpec.IntValue DEALER_MARKUP;
     public static final ForgeConfigSpec.BooleanValue DREAM_ENABLED;
     public static final ForgeConfigSpec.BooleanValue GIVE_GUIDE;
-    public static final ForgeConfigSpec.BooleanValue EPIC_ADVANCEMENTS;
     public static final ForgeConfigSpec.IntValue BOSS_HEALTH;
     public static final ForgeConfigSpec.IntValue BOSS_DAMAGE;
     public static final ForgeConfigSpec.IntValue KING_HEALTH;
@@ -93,8 +92,6 @@ public class GoralkiConfig {
         b.push("world");
         GIVE_GUIDE = b.comment("Also put the Goralki Guide into the inventory of new players (everybody can get it with /goralkimod helpbook)")
                 .define("giveGuideOnFirstJoin", false);
-        EPIC_ADVANCEMENTS = b.comment("Harmless thunder for the legendary advancements")
-                .define("epicAdvancements", true);
         VENDING_PRICE = b.comment("Emeralds per Goralki in the vending machine")
                 .defineInRange("vendingMachineEmeralds", 1, 1, 64);
         LOOT_ENABLED = b.comment("Add Goralki to village houses, dungeons, mineshafts and treasure chests")
