@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "goralki:licorice_log"
+    }
+  },
+  "result": {
+    "item": "goralki:licorice_bars",
+    "count": 16
+  }
+}

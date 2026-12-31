@@ -1,0 +1,63 @@
+{
+  "type": "minecraft:ore",
+  "config": {
+    "size": 9,
+    "discard_chance_on_air_exposure": 0,
+    "targets": [
+      {
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "goralki:wafer_stone"
+        },
+        "state": {
+          "Name": "goralki:wafer_iron_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "goralki:caramel_stone"
+        },
+        "state": {
+          "Name": "goralki:wafer_iron_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "goralki:honeycomb_stone"
+        },
+        "state": {
+          "Name": "goralki:wafer_iron_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "goralki:bitter_stone"
+        },
+        "state": {
+          "Name": "goralki:wafer_iron_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "goralki:cream_block"
+        },
+        "state": {
+          "Name": "goralki:wafer_iron_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "goralki:dark_chocolate"
+        },
+        "state": {
+          "Name": "goralki:dark_iron_ore"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "block/cross",
+  "textures": {
+    "cross": "goralki:block/candy_cane"
+  },
+  "render_type": "minecraft:cutout"
+}

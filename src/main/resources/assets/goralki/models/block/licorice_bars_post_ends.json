@@ -1,0 +1,9 @@
+{
+  "parent": "block/iron_bars_post_ends",
+  "textures": {
+    "bars": "goralki:block/licorice_bars",
+    "edge": "goralki:block/licorice_bars",
+    "particle": "goralki:block/licorice_bars"
+  },
+  "render_type": "minecraft:cutout_mipped"
+}

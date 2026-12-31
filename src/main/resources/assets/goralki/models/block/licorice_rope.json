@@ -1,0 +1,8 @@
+{
+  "parent": "block/chain",
+  "textures": {
+    "all": "goralki:block/licorice_rope",
+    "particle": "goralki:block/licorice_rope"
+  },
+  "render_type": "minecraft:cutout"
+}

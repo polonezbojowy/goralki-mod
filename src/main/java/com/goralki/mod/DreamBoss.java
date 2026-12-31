@@ -52,6 +52,9 @@ public abstract class DreamBoss extends Monster implements DreamMob {
     /** Everybody who fought, with their number of deaths when they joined. */
     private final Map<UUID, Integer> fighters = new HashMap<>();
     protected int fightTicks;
+    private static final int INTRO_TICKS = 60;
+    private int intro;        // > 0: has just appeared, neither attacks nor gets hurt
+    private int wavePhase = 1;
     private int aloneTicks;
     private boolean lastWords;
 
@@ -106,6 +109,35 @@ public abstract class DreamBoss extends Monster implements DreamMob {
         getAttribute(Attributes.MAX_HEALTH).setBaseValue(health);
         getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(baseDamage() * power());
         setHealth((float) health);
+        intro = INTRO_TICKS;
+        for (ServerPlayer p : near) { // time to get ready
+            p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE, INTRO_TICKS + 20, 2));
+        }
+        pushAway(level, 14.0D, 1.9D);
+    }
+
+    /** A wave that throws everybody nearby backwards, without any damage. */
+    protected void pushAway(ServerLevel level, double range, double strength) {
+        for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(range, 6.0D, range),
+                e -> !(e instanceof DreamMob) && !e.isSpectator())) {
+            double dx = e.getX() - getX(), dz = e.getZ() - getZ();
+            double d = Math.sqrt(dx * dx + dz * dz);
+            if (d > range) continue;
+            if (d < 0.1D) { // exactly on the altar: backwards
+                dx = Math.sin(Math.toRadians(e.getYRot()));
+                dz = -Math.cos(Math.toRadians(e.getYRot()));
+                d = 1.0D;
+            }
+            double power = strength * (1.0D - 0.5D * Math.min(1.0D, d / range));
+            e.setDeltaMovement(dx / d * power, 0.45D, dz / d * power);
+            e.hurtMarked = true; // tells the client
+        }
+        level.sendParticles(ParticleTypes.CLOUD, getX(), getY() + 0.5D, getZ(), 80, 1.0, 0.3, 1.0, 0.45);
+        playSound(net.minecraft.sounds.SoundEvents.GENERIC_EXPLODE, 1.2F, 1.5F);
+    }
+
+    public boolean isWakingUp() {
+        return intro > 0;
     }
 
     public int phase() {
@@ -119,6 +151,16 @@ public abstract class DreamBoss extends Monster implements DreamMob {
         ServerLevel level = (ServerLevel) level();
         bar.setProgress(getHealth() / getMaxHealth());
         if (tickCount % 20 == 0 && !checkArena(level)) return;
+        if (intro > 0) {
+            intro--;
+            getNavigation().stop();
+            if (intro % 4 == 0) level.sendParticles(ParticleTypes.END_ROD, getX(), getY(0.5D), getZ(), 8, 0.8, 1.2, 0.8, 0.05);
+            return;
+        }
+        if (phase() > wavePhase) { // a new phase starts with some distance
+            wavePhase = phase();
+            pushAway(level, 9.0D, 1.5D);
+        }
         always(level);
 
         LivingEntity target = getTarget();
@@ -184,10 +226,15 @@ public abstract class DreamBoss extends Monster implements DreamMob {
     @Override
     public boolean hurt(DamageSource source, float amount) {
         if (source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return super.hurt(source, amount); // e.g. /kill
-        if (source.getEntity() instanceof DreamMob || source.is(DamageTypes.FALLING_BLOCK)) return false;
+        if (intro > 0 || source.getEntity() instanceof DreamMob || source.is(DamageTypes.FALLING_BLOCK)) return false;
         // helping from far away (e.g. with a bow) counts as fighting too
         if (source.getEntity() instanceof ServerPlayer helper) remember(helper);
         return super.hurt(source, Math.min(amount, MAX_HIT));
+    }
+
+    @Override
+    public boolean doHurtTarget(Entity target) {
+        return intro <= 0 && super.doHurtTarget(target);
     }
 
     @Override
@@ -260,6 +307,8 @@ public abstract class DreamBoss extends Monster implements DreamMob {
         super.addAdditionalSaveData(tag);
         tag.putInt("FightTicks", fightTicks);
         tag.putInt("AloneTicks", aloneTicks);
+        tag.putInt("Intro", intro);
+        tag.putInt("WavePhase", wavePhase);
         tag.putBoolean("LastWords", lastWords);
         ListTag servants = new ListTag();
         for (UUID id : minions) servants.add(NbtUtils.createUUID(id));
@@ -279,6 +328,8 @@ public abstract class DreamBoss extends Monster implements DreamMob {
         super.readAdditionalSaveData(tag);
         fightTicks = tag.getInt("FightTicks");
         aloneTicks = tag.getInt("AloneTicks");
+        intro = tag.getInt("Intro");
+        wavePhase = Math.max(1, tag.getInt("WavePhase"));
         lastWords = tag.getBoolean("LastWords");
         minions.clear();
         for (Tag t : tag.getList("Minions", Tag.TAG_INT_ARRAY)) minions.add(NbtUtils.loadUUID(t));

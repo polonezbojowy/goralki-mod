@@ -44,7 +44,7 @@ public class GoralkiCommands {
     private static final int OP_LEVEL = 2;
     private static final List<String> ITEM_NAMES = List.of(
             "milk", "chocolate", "nut", "coconut",
-            "wafer", "detox", "ultra_detox", "super", "slingshot", "hazelnut", "raw_coconut",
+            "wafer", "detox", "ultra_detox", "anti_detox", "super", "slingshot", "hazelnut", "raw_coconut",
             "explosive_milk", "explosive_chocolate", "explosive_nut", "explosive_coconut",
             "wrapper", "wrapper_helmet", "wrapper_chestplate", "wrapper_leggings", "wrapper_boots", "coconut_seeds",
             "box_milk", "box_chocolate", "box_nut", "box_coconut", "vending_machine",
@@ -59,7 +59,9 @@ public class GoralkiCommands {
     @SubscribeEvent
     public static void onRegister(RegisterCommandsEvent e) {
         CommandDispatcher<CommandSourceStack> d = e.getDispatcher();
+        d.register(Commands.literal("help").then(Commands.literal("goralki").executes(GoralkiCommands::help)));
         d.register(Commands.literal("goralkimod")
+                .executes(GoralkiCommands::help)
                 .then(Commands.literal("help").executes(GoralkiCommands::help))
                 .then(Commands.literal("helpbook").executes(GoralkiCommands::helpBook))
                 .then(Commands.literal("info").executes(GoralkiCommands::info))
@@ -103,6 +105,12 @@ public class GoralkiCommands {
         PLACES.put("foundry", "caramel_foundry");
         PLACES.put("geode", "rock_candy_geode");
         PLACES.put("nougat", "nougat_shrine");
+        PLACES.put("cottage", "gingerbread_cottage");
+        PLACES.put("well", "milkshake_well");
+        PLACES.put("dream_gate", "dream_gate_inside");
+        PLACES.put("factory", "buried_factory");
+        PLACES.put("catacombs", "wafer_catacombs");
+        PLACES.put("pantry", "frozen_pantry");
     }
 
     private static LiteralArgumentBuilder<CommandSourceStack> findCommand() {
@@ -126,7 +134,7 @@ public class GoralkiCommands {
         BlockPos pos = found.getFirst();
         level.getChunk(pos); // the height is only known in a loaded chunk
         int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, pos.getX(), pos.getZ());
-        tellPlace(ctx, List.of("mine", "geode", "nougat").contains(name) ? name + " (deep under this place)" : name, level, pos, String.valueOf(y));
+        tellPlace(ctx, List.of("mine", "geode", "nougat", "factory", "catacombs", "pantry").contains(name) ? name + " (deep under this place)" : name, level, pos, String.valueOf(y));
         return 1;
     }
 
@@ -174,6 +182,7 @@ public class GoralkiCommands {
             case "detox" -> GoralkiMod.DETOX.get();
             case "slingshot" -> GoralkiMod.SLINGSHOT.get();
             case "super" -> GoralkiMod.SUPER.get();
+            case "anti_detox" -> GoralkiMod.ANTI_DETOX.get();
             case "ultra_detox" -> GoralkiMod.ULTRA_DETOX.get();
             case "wrapper" -> GoralkiMod.WRAPPER.get();
             case "wrapper_helmet" -> GoralkiMod.WRAPPER_HELMET.get();
@@ -235,7 +244,7 @@ public class GoralkiCommands {
     }
 
     private static int help(CommandContext<CommandSourceStack> ctx) {
-        say(ctx, "=== /goralkimod ===");
+        say(ctx, "=== Góralki commands (also /help goralki) ===");
         say(ctx, "/goralkimod help - show this list");
         say(ctx, "/goralkimod helpbook - get the Góralki Guide");
         say(ctx, "/goralkimod info - about the mod");

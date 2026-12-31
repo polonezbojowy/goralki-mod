@@ -4,7 +4,7 @@
     "Name": "goralki:wafer_stone"
   },
   "default_fluid": {
-    "Name": "minecraft:water",
+    "Name": "goralki:milk",
     "Properties": {
       "level": "0"
     }
@@ -401,7 +401,7 @@
         "then_run": {
           "type": "minecraft:block",
           "result_state": {
-            "Name": "minecraft:bedrock"
+            "Name": "goralki:jawbreaker"
           }
         }
       },
@@ -526,10 +526,7 @@
                       "then_run": {
                         "type": "minecraft:block",
                         "result_state": {
-                          "Name": "minecraft:grass_block",
-                          "Properties": {
-                            "snowy": "false"
-                          }
+                          "Name": "goralki:sugar_grass_block"
                         }
                       }
                     }
@@ -651,10 +648,7 @@
                           "then_run": {
                             "type": "minecraft:block",
                             "result_state": {
-                              "Name": "minecraft:grass_block",
-                              "Properties": {
-                                "snowy": "false"
-                              }
+                              "Name": "goralki:sugar_grass_block"
                             }
                           }
                         }
@@ -700,10 +694,7 @@
                 "then_run": {
                   "type": "minecraft:block",
                   "result_state": {
-                    "Name": "minecraft:grass_block",
-                    "Properties": {
-                      "snowy": "false"
-                    }
+                    "Name": "goralki:sugar_grass_block"
                   }
                 }
               }
@@ -742,10 +733,7 @@
         "then_run": {
           "type": "minecraft:block",
           "result_state": {
-            "Name": "minecraft:deepslate",
-            "Properties": {
-              "axis": "y"
-            }
+            "Name": "goralki:dark_chocolate"
           }
         }
       },

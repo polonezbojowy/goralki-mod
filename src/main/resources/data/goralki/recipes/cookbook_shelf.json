@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "BSB",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "goralki:candy_planks"
+    },
+    "B": {
+      "item": "minecraft:book"
+    },
+    "S": {
+      "item": "goralki:sugar_powder"
+    }
+  },
+  "result": {
+    "item": "goralki:cookbook_shelf",
+    "count": 1
+  }
+}

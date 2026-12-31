@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "goralki:candy_planks"
+    }
+  },
+  "result": {
+    "item": "goralki:candy_workbench",
+    "count": 1
+  }
+}

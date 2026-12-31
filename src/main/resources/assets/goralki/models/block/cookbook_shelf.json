@@ -1,0 +1,7 @@
+{
+  "parent": "block/cube_column",
+  "textures": {
+    "end": "goralki:block/candy_planks",
+    "side": "goralki:block/cookbook_shelf"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "block/cube_all",
+  "textures": {
+    "all": "goralki:block/purple_sugar_glass"
+  },
+  "render_type": "minecraft:translucent"
+}

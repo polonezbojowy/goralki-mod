@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "WS",
+    "SW"
+  ],
+  "key": {
+    "W": {
+      "item": "goralki:wafer_stone"
+    },
+    "S": {
+      "item": "goralki:sugar_powder"
+    }
+  },
+  "result": {
+    "item": "goralki:nougat_bricks",
+    "count": 4
+  }
+}

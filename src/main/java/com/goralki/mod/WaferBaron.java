@@ -34,8 +34,8 @@ public class WaferBaron extends DreamBoss {
     }
 
     public static AttributeSupplier.Builder createAttributes() {
-        return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH, 400.0D).add(Attributes.MOVEMENT_SPEED, 0.25D)
-                .add(Attributes.ATTACK_DAMAGE, 14.0D).add(Attributes.ARMOR, 10.0D)
+        return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH, 600.0D).add(Attributes.MOVEMENT_SPEED, 0.25D)
+                .add(Attributes.ATTACK_DAMAGE, 14.0D).add(Attributes.ARMOR, 14.0D)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0D).add(Attributes.FOLLOW_RANGE, 40.0D);
     }
 
@@ -75,19 +75,21 @@ public class WaferBaron extends DreamBoss {
 
     @Override
     protected void fight(ServerLevel level, LivingEntity target, int phase) {
-        getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(phase == 1 ? 0.25D : phase == 2 ? 0.31D : 0.34D);
+        getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(phase == 1 ? 0.27D : phase == 2 ? 0.33D : 0.37D);
 
         // every phase: throws wafers at players who keep away
-        if (fightTicks % (phase == 3 ? 30 : 50) == 0 && distanceToSqr(target) > 16 && hasLineOfSight(target)) {
-            SugarShard.shootAt(this, target, GoralkiMod.WAFER.get(), 6.0F * power());
+        if (fightTicks % (phase == 3 ? 30 : 45) == 0 && distanceToSqr(target) > 16 && hasLineOfSight(target)) {
+            for (int i = 0; i < phase; i++) SugarShard.shootAt(this, target, GoralkiMod.WAFER.get(), 6.0F * power());
             playSound(SoundEvents.WITCH_THROW, 1.5F, 0.6F);
         }
+        if (phase == 1 && fightTicks % 200 == 140) quake(level);
+        if (phase == 3 && fightTicks % 260 == 40) waferStorm(level);
         if (phase == 1 && fightTicks % 400 == 200) {
             summon(level, DreamMobs.JELLY_BLOB.get(), 2);
         }
         if (phase >= 2) {
-            if (fightTicks % 160 == 0) charge(target);
-            if (fightTicks % 200 == 100) quake(level);
+            if (fightTicks % (phase == 3 ? 100 : 140) == 0) charge(target);
+            if (fightTicks % 160 == 100) quake(level);
             if (fightTicks % 120 == 60) dropWafers(level, target);
         }
         if (phase == 3 && fightTicks % 300 == 150) {
@@ -98,6 +100,18 @@ public class WaferBaron extends DreamBoss {
                 playSound(SoundEvents.BEACON_ACTIVATE, 2.0F, 1.4F);
             }
         }
+    }
+
+    /** Whole wafers fly in every direction. Low enough to hit, slow enough to dodge. */
+    private void waferStorm(ServerLevel level) {
+        for (int i = 0; i < 20; i++) {
+            double a = Math.PI * 2 * i / 20;
+            SugarShard shard = new SugarShard(level, this, GoralkiMod.WAFER.get(), 7.0F * power());
+            shard.setPos(getX(), getY() + 1.2D, getZ());
+            shard.shoot(Math.cos(a), 0.06D, Math.sin(a), 0.9F, 0.0F);
+            level.addFreshEntity(shard);
+        }
+        playSound(SoundEvents.EVOKER_CAST_SPELL, 2.0F, 0.7F);
     }
 
     private void tickShield(ServerLevel level) {

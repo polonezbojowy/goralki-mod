@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "goralki:block/candy_chest"
+    },
+    "facing=east": {
+      "model": "goralki:block/candy_chest",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "goralki:block/candy_chest",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "goralki:block/candy_chest",
+      "y": 270
+    }
+  }
+}

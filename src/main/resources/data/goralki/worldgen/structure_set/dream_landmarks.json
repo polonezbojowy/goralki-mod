@@ -11,6 +11,10 @@
     {
       "structure": "goralki:licorice_manor",
       "weight": 1
+    },
+    {
+      "structure": "goralki:dream_gate_inside",
+      "weight": 1
     }
   ],
   "placement": {

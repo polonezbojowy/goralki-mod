@@ -39,6 +39,18 @@
         "weight": 90,
         "minCount": 1,
         "maxCount": 3
+      },
+      {
+        "type": "goralki:licorice_wanderer",
+        "weight": 50,
+        "minCount": 1,
+        "maxCount": 2
+      },
+      {
+        "type": "goralki:candy_skeleton",
+        "weight": 60,
+        "minCount": 1,
+        "maxCount": 3
       }
     ],
     "underground_water_creature": [],
@@ -73,20 +85,16 @@
     [],
     [],
     [
+      "goralki:ore_coal",
+      "goralki:ore_iron",
+      "goralki:ore_iron_2",
+      "goralki:ore_gold",
+      "goralki:ore_redstone",
+      "goralki:ore_lapis",
+      "goralki:ore_diamond",
+      "goralki:ore_diamond_2",
       "goralki:ore_chocolate_dirt",
       "goralki:ore_caramel",
-      "minecraft:ore_coal_lower",
-      "minecraft:ore_iron_middle",
-      "minecraft:ore_iron_small",
-      "minecraft:ore_gold",
-      "minecraft:ore_gold_lower",
-      "minecraft:ore_redstone",
-      "minecraft:ore_redstone_lower",
-      "minecraft:ore_diamond",
-      "minecraft:ore_diamond_large",
-      "minecraft:ore_diamond_buried",
-      "minecraft:ore_lapis",
-      "minecraft:ore_lapis_buried",
       "goralki:ore_sugarite",
       "goralki:ore_cocoa",
       "goralki:ore_amber_rare",
@@ -95,13 +103,15 @@
     ],
     [],
     [
-      "minecraft:spring_water"
+      "goralki:spring_milk"
     ],
     [
       "goralki:licorice_trees",
       "goralki:patch_cream_mushroom_forest",
-      "minecraft:patch_grass_plain"
+      "goralki:patch_sugar_grass"
     ],
-    []
+    [
+      "goralki:sweeten"
+    ]
   ]
 }

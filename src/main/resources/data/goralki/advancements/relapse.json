@@ -1,0 +1,23 @@
+{
+  "parent": "goralki:clean",
+  "display": {
+    "icon": {
+      "item": "goralki:anti_detox"
+    },
+    "title": {
+      "translate": "advancement.goralki.relapse.title"
+    },
+    "description": {
+      "translate": "advancement.goralki.relapse.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

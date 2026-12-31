@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:spring_feature",
+  "config": {
+    "state": {
+      "Name": "goralki:milk",
+      "Properties": {
+        "falling": "true"
+      }
+    },
+    "requires_block_below": true,
+    "rock_count": 4,
+    "hole_count": 1,
+    "valid_blocks": [
+      "goralki:wafer_stone",
+      "goralki:caramel_stone",
+      "goralki:honeycomb_stone",
+      "goralki:bitter_stone",
+      "goralki:cream_block",
+      "goralki:dark_chocolate",
+      "goralki:chocolate_dirt"
+    ]
+  }
+}

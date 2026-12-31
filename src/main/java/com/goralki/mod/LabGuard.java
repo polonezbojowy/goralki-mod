@@ -70,14 +70,13 @@ public class LabGuard extends Monster {
 
     @Override
     protected PathNavigation createNavigation(Level level) {
-        return new DoorNavigation(this, level);
+        return new DoorNavigation(this, level, false) /* no key to the test room */;
     }
 
     @Override
     protected void customServerAiStep() {
         super.customServerAiStep();
         LivingEntity target = getTarget();
-        if (target != null && tickCount % 5 == 0) DoorNavigation.openDoors(this);
         if (tickCount - lastHurt > REST_TICKS && tickCount % 20 == 0 && getHealth() < getMaxHealth()) heal(2.0F);
         if (target != null && target.isAlive() && tickCount >= nextThrow && distanceToSqr(target) > 25 && hasLineOfSight(target)) {
             nextThrow = tickCount + (isCaptain() ? 30 : 50);

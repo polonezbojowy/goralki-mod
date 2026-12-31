@@ -7,6 +7,18 @@
     {
       "structure": "goralki:nougat_shrine",
       "weight": 2
+    },
+    {
+      "structure": "goralki:buried_factory",
+      "weight": 2
+    },
+    {
+      "structure": "goralki:wafer_catacombs",
+      "weight": 3
+    },
+    {
+      "structure": "goralki:frozen_pantry",
+      "weight": 3
     }
   ],
   "placement": {

@@ -55,6 +55,7 @@ public class GoralkiEvents {
         if (e.getEntity() instanceof ServerPlayer p) {
             Addiction.clearOnDeath(p.getPersistentData());
             SuperGoralki.clear(p.getPersistentData());
+            p.getPersistentData().remove(Potions.KEY);
         }
     }
 
@@ -84,21 +85,29 @@ public class GoralkiEvents {
         e.getEntity().getPersistentData().putLong(LOGOUT, e.getEntity().level().getGameTime());
     }
 
-    /** One guide for every player. "PlayerPersisted" is the part of the data that survives death. */
-    private static void giveGuide(ServerPlayer player) {
-        if (!GoralkiConfig.GIVE_GUIDE.get()) return;
+    /** Shown once to every player. "PlayerPersisted" is the part of the data that survives death. */
+    private static void welcome(ServerPlayer player) {
         CompoundTag data = player.getPersistentData();
         CompoundTag kept = data.getCompound(net.minecraft.world.entity.player.Player.PERSISTED_NBT_TAG);
-        if (kept.getBoolean("goralki_guide")) return;
-        kept.putBoolean("goralki_guide", true);
+        if (kept.getBoolean("goralki_welcome")) return;
+        kept.putBoolean("goralki_welcome", true);
         data.put(net.minecraft.world.entity.player.Player.PERSISTED_NBT_TAG, kept);
+        player.sendSystemMessage(Component.literal("Need help with Góralki? ").withStyle(net.minecraft.ChatFormatting.LIGHT_PURPLE)
+                .append(command("/goralkimod helpbook")).append(" gives you the guide book, ")
+                .append(command("/help goralki")).append(" shows all commands."));
+        if (!GoralkiConfig.GIVE_GUIDE.get()) return;
         ItemStack guide = new ItemStack(GoralkiMod.GUIDE.get());
         if (!player.getInventory().add(guide)) player.drop(guide, false);
     }
 
+    private static Component command(String text) {
+        return Component.literal(text).withStyle(style -> style.withColor(net.minecraft.ChatFormatting.YELLOW).withUnderlined(true)
+                .withClickEvent(new net.minecraft.network.chat.ClickEvent(net.minecraft.network.chat.ClickEvent.Action.RUN_COMMAND, text)));
+    }
+
     @SubscribeEvent
     public static void onLogin(PlayerEvent.PlayerLoggedInEvent e) {
-        if (e.getEntity() instanceof ServerPlayer player) giveGuide(player);
+        if (e.getEntity() instanceof ServerPlayer player) welcome(player);
         CompoundTag d = e.getEntity().getPersistentData();
         if (!d.contains(LOGOUT)) return;
         long offline = e.getEntity().level().getGameTime() - d.getLong(LOGOUT);

@@ -1,0 +1,36 @@
+{
+  "parent": "goralki:enter_dream",
+  "display": {
+    "icon": {
+      "item": "goralki:caramel_oven"
+    },
+    "title": {
+      "translate": "advancement.goralki.gingerbread_cottage.title"
+    },
+    "description": {
+      "translate": "advancement.goralki.gingerbread_cottage.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "find": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structure": "goralki:gingerbread_cottage"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

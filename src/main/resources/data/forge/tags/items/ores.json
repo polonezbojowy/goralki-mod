@@ -1,0 +1,16 @@
+{
+  "values": [
+    "goralki:wafer_coal_ore",
+    "goralki:dark_coal_ore",
+    "goralki:wafer_iron_ore",
+    "goralki:dark_iron_ore",
+    "goralki:wafer_gold_ore",
+    "goralki:dark_gold_ore",
+    "goralki:wafer_redstone_ore",
+    "goralki:dark_redstone_ore",
+    "goralki:wafer_lapis_ore",
+    "goralki:dark_lapis_ore",
+    "goralki:wafer_diamond_ore",
+    "goralki:dark_diamond_ore"
+  ]
+}

@@ -81,9 +81,9 @@ public class GoralkiConfig {
         DREAM_ENABLED = b.comment("The Dream Altar can take players to the Dream dimension")
                 .define("dreamEnabled", true);
         BOSS_HEALTH = b.comment("Health of the Wafer Baron for one player (+25% for every extra player, at most 1024)")
-                .defineInRange("baronHealth", 400, 50, 1024);
+                .defineInRange("waferBaronHealth", 600, 50, 1024);
         BOSS_DAMAGE = b.comment("Damage (%) of the Wafer Baron's attacks")
-                .defineInRange("baronDamagePercent", 100, 10, 500);
+                .defineInRange("waferBaronDamagePercent", 120, 10, 500);
         KING_HEALTH = b.comment("Health of the Bitter King for one player (+25% for every extra player, at most 1024)")
                 .defineInRange("bitterKingHealth", 450, 50, 1024);
         KING_DAMAGE = b.comment("Damage (%) of the Bitter King's attacks (not of the spikes)")
@@ -91,9 +91,9 @@ public class GoralkiConfig {
         b.pop();
 
         b.push("world");
-        GIVE_GUIDE = b.comment("Every player gets a Goralki Guide when they join for the first time")
-                .define("giveGuide", true);
-        EPIC_ADVANCEMENTS = b.comment("Sparks for challenge advancements, thunder (harmless) and a title for the legendary ones")
+        GIVE_GUIDE = b.comment("Also put the Goralki Guide into the inventory of new players (everybody can get it with /goralkimod helpbook)")
+                .define("giveGuideOnFirstJoin", false);
+        EPIC_ADVANCEMENTS = b.comment("Harmless thunder for the legendary advancements")
                 .define("epicAdvancements", true);
         VENDING_PRICE = b.comment("Emeralds per Goralki in the vending machine")
                 .defineInRange("vendingMachineEmeralds", 1, 1, 64);

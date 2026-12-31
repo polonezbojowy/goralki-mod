@@ -1,0 +1,36 @@
+{
+  "parent": "goralki:sugar_mine",
+  "display": {
+    "icon": {
+      "item": "goralki:blue_rock_candy"
+    },
+    "title": {
+      "translate": "advancement.goralki.rock_candy_geode.title"
+    },
+    "description": {
+      "translate": "advancement.goralki.rock_candy_geode.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "find": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structure": "goralki:rock_candy_geode"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

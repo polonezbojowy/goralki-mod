@@ -1,0 +1,8 @@
+{
+  "parent": "block/cube_bottom_top",
+  "textures": {
+    "top": "goralki:block/candy_workbench_top",
+    "side": "goralki:block/candy_workbench_side",
+    "bottom": "goralki:block/candy_planks"
+  }
+}

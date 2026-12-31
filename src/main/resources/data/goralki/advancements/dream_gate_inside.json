@@ -1,0 +1,36 @@
+{
+  "parent": "goralki:enter_dream",
+  "display": {
+    "icon": {
+      "item": "goralki:chocolate_bricks"
+    },
+    "title": {
+      "translate": "advancement.goralki.dream_gate_inside.title"
+    },
+    "description": {
+      "translate": "advancement.goralki.dream_gate_inside.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "find": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structure": "goralki:dream_gate_inside"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

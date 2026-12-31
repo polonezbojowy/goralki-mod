@@ -74,12 +74,6 @@ public final class DreamTravel {
         WaferGolem.bringAlong(p, golems);
         p.fallDistance = 0;
         p.displayClientMessage(Component.literal("You drift into the Dream..."), true);
-        BlockPos altar = arrivalAltar(dream);
-        if (altar != null) {
-            p.sendSystemMessage(Component.literal("The altar that wakes you up stands at "
-                    + altar.getX() + " " + altar.getY() + " " + altar.getZ() + ". You can also craft another one here.")
-                    .withStyle(net.minecraft.ChatFormatting.LIGHT_PURPLE));
-        }
         Addiction.award(p, "enter_dream");
         return true;
     }

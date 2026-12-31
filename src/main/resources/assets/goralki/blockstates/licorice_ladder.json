@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "goralki:block/licorice_ladder"
+    },
+    "facing=east": {
+      "model": "goralki:block/licorice_ladder",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "goralki:block/licorice_ladder",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "goralki:block/licorice_ladder",
+      "y": 270
+    }
+  }
+}

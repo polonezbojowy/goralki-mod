@@ -91,7 +91,8 @@ public class GoralkiClientEvents {
         if (name.matches("nougatite_(helmet|chestplate|leggings|boots)")) name = "nougatite_armor";
         String key = "tooltip.goralki.info." + name;
         if (!net.minecraft.client.resources.language.I18n.exists(key)) return;
+        boolean divine = e.getItemStack().is(GoralkiMod.SUPER.get());
         e.getToolTip().add(1, net.minecraft.network.chat.Component.translatable(key)
-                .withStyle(net.minecraft.ChatFormatting.GRAY, net.minecraft.ChatFormatting.ITALIC));
+                .withStyle(divine ? net.minecraft.ChatFormatting.DARK_PURPLE : net.minecraft.ChatFormatting.GRAY, net.minecraft.ChatFormatting.ITALIC));
     }
 }

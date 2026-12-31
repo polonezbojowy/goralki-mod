@@ -128,10 +128,10 @@ public final class Addiction {
 
         // Already addicted: eating resets the fake hunger and the grace timer
         if (d.getLong(ADD_END) > now) {
+            removeHunger(p, hungerLeft(d, now));
             d.putLong(REF, now);
             d.putInt(START_FOOD, -1);
             d.remove(NEXT_SYMPTOM);
-            p.removeEffect(MobEffects.HUNGER);
             return;
         }
         // Immune after detox
@@ -187,14 +187,40 @@ public final class Addiction {
         award(p, "clean");
     }
 
+    /** Anti-Detox: the immunity is over, Góralki are dangerous again. Returns false if there was no immunity. */
+    public static boolean antiDetox(ServerPlayer p) {
+        CompoundTag d = p.getPersistentData();
+        boolean immune = d.getLong(DETOX_END) > p.level().getGameTime();
+        d.remove(DETOX_END);
+        p.removeEffect(GoralkiMod.DETOXED.get());
+        p.displayClientMessage(Component.literal(immune ? "The craving is back. You are no longer immune."
+                : "Nothing happens. You were not immune anyway."), true);
+        if (immune) award(p, "relapse");
+        return immune;
+    }
+
     private static void endAddiction(ServerPlayer p) {
         CompoundTag d = p.getPersistentData();
+        long hungerLeft = hungerLeft(d, p.level().getGameTime());
         d.remove(ADD_END);
         d.remove(REF);
         d.remove(START_FOOD);
         d.remove(NEXT_SYMPTOM);
         p.removeEffect(GoralkiMod.ADDICTION.get());
-        p.removeEffect(MobEffects.HUNGER);
+        removeHunger(p, hungerLeft);
+    }
+
+    /** Takes away the hunger of the addiction, not the one from bad food (which has another duration). */
+    private static void removeHunger(ServerPlayer p, long left) {
+        MobEffectInstance hunger = p.getEffect(MobEffects.HUNGER);
+        if (left > 0 && hunger != null && Math.abs(hunger.getDuration() - left) <= 60) p.removeEffect(MobEffects.HUNGER);
+    }
+
+    /** Ticks left of the hunger effect that belongs to the fake hunger, or 0 if there is none now. */
+    private static long hungerLeft(CompoundTag d, long now) {
+        if (d.getLong(ADD_END) == 0) return 0;
+        long t = now - d.getLong(REF);
+        return t < graceTicks() ? 0 : Math.max(0, graceTicks() + hungerTicks() - t) + 40;
     }
 
     private static void crash(ServerPlayer p) {
@@ -296,7 +322,6 @@ public final class Addiction {
     public static void forceAddiction(ServerPlayer p) {
         p.getPersistentData().remove(DETOX_END);
         p.removeEffect(GoralkiMod.DETOXED.get());
-        p.removeEffect(MobEffects.HUNGER);
         startAddiction(p, p.level().getGameTime());
     }
 

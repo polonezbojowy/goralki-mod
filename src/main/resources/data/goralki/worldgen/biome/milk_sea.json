@@ -40,16 +40,29 @@
         "weight": 35,
         "minCount": 1,
         "maxCount": 2
+      },
+      {
+        "type": "goralki:marzipan_zombie",
+        "weight": 20,
+        "minCount": 1,
+        "maxCount": 3
       }
     ],
     "underground_water_creature": [],
-    "water_ambient": [],
+    "water_ambient": [
+      {
+        "type": "goralki:gummy_fish",
+        "weight": 20,
+        "minCount": 3,
+        "maxCount": 6
+      }
+    ],
     "water_creature": [
       {
-        "type": "minecraft:squid",
-        "maxCount": 4,
+        "type": "goralki:jelly_squid",
+        "weight": 8,
         "minCount": 1,
-        "weight": 10
+        "maxCount": 3
       }
     ]
   },
@@ -75,20 +88,16 @@
     [],
     [],
     [
+      "goralki:ore_coal",
+      "goralki:ore_iron",
+      "goralki:ore_iron_2",
+      "goralki:ore_gold",
+      "goralki:ore_redstone",
+      "goralki:ore_lapis",
+      "goralki:ore_diamond",
+      "goralki:ore_diamond_2",
       "goralki:ore_chocolate_dirt",
       "goralki:ore_caramel",
-      "minecraft:ore_coal_lower",
-      "minecraft:ore_iron_middle",
-      "minecraft:ore_iron_small",
-      "minecraft:ore_gold",
-      "minecraft:ore_gold_lower",
-      "minecraft:ore_redstone",
-      "minecraft:ore_redstone_lower",
-      "minecraft:ore_diamond",
-      "minecraft:ore_diamond_large",
-      "minecraft:ore_diamond_buried",
-      "minecraft:ore_lapis",
-      "minecraft:ore_lapis_buried",
       "goralki:ore_sugarite",
       "goralki:ore_cocoa",
       "goralki:ore_sugar_sand",
@@ -98,13 +107,15 @@
     ],
     [],
     [
-      "minecraft:spring_water"
+      "goralki:spring_milk"
     ],
     [
       "goralki:patch_cream_mushroom",
       "goralki:patch_sugar_flower",
-      "minecraft:patch_sugar_cane_desert"
+      "goralki:patch_candy_cane"
     ],
-    []
+    [
+      "goralki:sweeten"
+    ]
   ]
 }

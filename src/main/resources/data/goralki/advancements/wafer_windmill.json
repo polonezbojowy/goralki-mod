@@ -1,0 +1,36 @@
+{
+  "parent": "goralki:enter_dream",
+  "display": {
+    "icon": {
+      "item": "goralki:candy_planks"
+    },
+    "title": {
+      "translate": "advancement.goralki.wafer_windmill.title"
+    },
+    "description": {
+      "translate": "advancement.goralki.wafer_windmill.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "find": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structure": "goralki:wafer_windmill"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

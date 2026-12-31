@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "goralki:caramel_stone"
+    }
+  },
+  "result": {
+    "item": "goralki:caramel_bricks",
+    "count": 4
+  }
+}

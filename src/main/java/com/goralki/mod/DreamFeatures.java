@@ -9,7 +9,13 @@ import net.minecraft.server.level.WorldGenRegion;
 import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.levelgen.structure.Structure;
+import net.minecraft.core.SectionPos;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LiquidBlock;
+import net.minecraft.world.level.chunk.ChunkAccess;
+import net.minecraft.world.level.chunk.LevelChunkSection;
+import java.util.Map;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.Feature;
@@ -40,6 +46,51 @@ public final class DreamFeatures {
     public static final RegistryObject<Feature<?>> ICE_CREAM_CONE = feature("ice_cream_cone", DreamFeatures::iceCreamCone);
     public static final RegistryObject<Feature<?>> HONEY_SPIRE = feature("honey_spire", DreamFeatures::honeySpire);
     public static final RegistryObject<Feature<?>> CARAMEL_PUDDLE = feature("caramel_puddle", DreamFeatures::caramelPuddle);
+
+    /** Runs last in every biome: nothing vanilla stays in the terrain (e.g. the deep lava, which the game always adds). */
+    public static final RegistryObject<Feature<?>> SWEETEN = feature("sweeten", DreamFeatures::sweeten);
+
+    private static Map<Block, BlockState> sweet;
+
+    private static Map<Block, BlockState> sweetBlocks() {
+        if (sweet != null) return sweet;
+        Map<Block, BlockState> m = new java.util.IdentityHashMap<>();
+        BlockState wafer = DreamBlocks.WAFER_STONE.get().defaultBlockState(), dark = CandyBlocks.DARK_CHOCOLATE.get().defaultBlockState();
+        m.put(Blocks.LAVA, CandyBlocks.MOLTEN_CARAMEL.get().defaultBlockState());
+        m.put(Blocks.WATER, CandyBlocks.MILK_BLOCK.get().defaultBlockState());
+        m.put(Blocks.BEDROCK, CandyBlocks.JAWBREAKER.get().defaultBlockState());
+        m.put(Blocks.GRASS_BLOCK, CandyBlocks.SUGAR_GRASS_BLOCK.get().defaultBlockState());
+        m.put(Blocks.DIRT, DreamBlocks.CHOCOLATE_DIRT.get().defaultBlockState());
+        m.put(Blocks.GRASS, CandyBlocks.SUGAR_GRASS.get().defaultBlockState());
+        m.put(Blocks.SAND, DreamBlocks.SUGAR_SAND.get().defaultBlockState());
+        for (Block b : new Block[]{Blocks.STONE, Blocks.GRANITE, Blocks.DIORITE, Blocks.ANDESITE, Blocks.GRAVEL}) m.put(b, wafer);
+        for (Block b : new Block[]{Blocks.DEEPSLATE, Blocks.TUFF}) m.put(b, dark);
+        return sweet = m;
+    }
+
+    private static boolean sweeten(FeaturePlaceContext<NoneFeatureConfiguration> ctx) {
+        ChunkAccess chunk = ctx.level().getChunk(ctx.origin());
+        Map<Block, BlockState> blocks = sweetBlocks();
+        BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+        for (int i = 0; i < chunk.getSectionsCount(); i++) {
+            LevelChunkSection section = chunk.getSection(i);
+            if (section.hasOnlyAir() || !section.maybeHas(state -> blocks.containsKey(state.getBlock()))) continue;
+            int bottom = SectionPos.sectionToBlockCoord(chunk.getSectionYFromSectionIndex(i));
+            for (int y = 0; y < 16; y++) {
+                for (int z = 0; z < 16; z++) {
+                    for (int x = 0; x < 16; x++) {
+                        BlockState old = section.getBlockState(x, y, z);
+                        BlockState next = blocks.get(old.getBlock());
+                        if (next == null) continue;
+                        if (old.is(Blocks.WATER)) next = next.setValue(LiquidBlock.LEVEL, old.getValue(LiquidBlock.LEVEL));
+                        pos.set(chunk.getPos().getMinBlockX() + x, bottom + y, chunk.getPos().getMinBlockZ() + z);
+                        ctx.level().setBlock(pos, next, 2);
+                    }
+                }
+            }
+        }
+        return true;
+    }
 
     private static class Simple extends Feature<NoneFeatureConfiguration> {
         private final Function<FeaturePlaceContext<NoneFeatureConfiguration>, Boolean> placer;
@@ -72,7 +123,7 @@ public final class DreamFeatures {
 
     private static boolean isCaveStone(BlockState state) {
         return state.is(DreamBlocks.WAFER_STONE.get()) || state.is(DreamBlocks.CREAM_BLOCK.get())
-                || state.is(DreamBlocks.CARAMEL_STONE.get()) || state.is(DreamBlocks.BITTER_STONE.get()) || state.is(net.minecraft.world.level.block.Blocks.DEEPSLATE);
+                || state.is(DreamBlocks.CARAMEL_STONE.get()) || state.is(DreamBlocks.BITTER_STONE.get()) || state.is(CandyBlocks.DARK_CHOCOLATE.get());
     }
 
     private static boolean lollipop(FeaturePlaceContext<NoneFeatureConfiguration> ctx) {

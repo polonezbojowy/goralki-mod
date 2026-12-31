@@ -1,0 +1,6 @@
+{
+  "parent": "block/carpet",
+  "textures": {
+    "wool": "goralki:block/pink_marshmallow"
+  }
+}

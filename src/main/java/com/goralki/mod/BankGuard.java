@@ -66,7 +66,7 @@ public class BankGuard extends Monster {
     /** Closed doors do not stop the guards' path finding, see DoorNavigation. */
     @Override
     protected PathNavigation createNavigation(Level level) {
-        return new DoorNavigation(this, level);
+        return new DoorNavigation(this, level, true);
     }
 
     public void hunt(ServerPlayer player) {
@@ -95,7 +95,6 @@ public class BankGuard extends Monster {
             return;
         }
         if (getTarget() == null && canAttack(player) && player.canBeSeenAsEnemy()) setTarget(player);
-        if (getTarget() != null) DoorNavigation.openDoors(this);
     }
 
     private void leave() {

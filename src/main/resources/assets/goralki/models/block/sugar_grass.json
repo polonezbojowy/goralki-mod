@@ -1,0 +1,7 @@
+{
+  "parent": "block/tinted_cross",
+  "textures": {
+    "cross": "goralki:block/sugar_grass"
+  },
+  "render_type": "minecraft:cutout"
+}

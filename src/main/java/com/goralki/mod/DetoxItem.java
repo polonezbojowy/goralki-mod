@@ -34,11 +34,15 @@ public class DetoxItem extends Item {
         return ItemUtils.startUsingInstantly(level, player, hand);
     }
 
+    protected void drink(ServerPlayer player) {
+        Addiction.detox(player);
+        player.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 10 * 20, 0)); // nausea for 10 s
+    }
+
     @Override
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
         if (!level.isClientSide && entity instanceof ServerPlayer sp) {
-            Addiction.detox(sp);
-            sp.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 10 * 20, 0)); // nausea for 10 s
+            drink(sp);
         }
         if (entity instanceof Player player && !player.getAbilities().instabuild) {
             stack.shrink(1);

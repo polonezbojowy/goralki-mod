@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "goralki:block/sugar_grass_block"
+      },
+      {
+        "model": "goralki:block/sugar_grass_block",
+        "y": 90
+      },
+      {
+        "model": "goralki:block/sugar_grass_block",
+        "y": 180
+      },
+      {
+        "model": "goralki:block/sugar_grass_block",
+        "y": 270
+      }
+    ]
+  }
+}

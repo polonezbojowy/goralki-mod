@@ -1,0 +1,36 @@
+{
+  "parent": "goralki:jelly_village",
+  "display": {
+    "icon": {
+      "item": "goralki:vanilla_ice_cream"
+    },
+    "title": {
+      "translate": "advancement.goralki.ice_cream_castle.title"
+    },
+    "description": {
+      "translate": "advancement.goralki.ice_cream_castle.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "find": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structure": "goralki:ice_cream_castle"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

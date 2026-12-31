@@ -1,18 +1,8 @@
 package com.goralki.mod;
 
-import net.minecraft.ChatFormatting;
 import net.minecraft.advancements.Advancement;
-import net.minecraft.advancements.FrameType;
-import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.network.chat.Component;
-import net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket;
-import net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket;
-import net.minecraft.network.protocol.game.ClientboundSetTitlesAnimationPacket;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.level.block.BedBlock;
@@ -32,7 +22,7 @@ public final class EpicAdvancements {
     private EpicAdvancements() {}
 
     private static final String GOD = "goralki_god";
-    /** Thunder and a big title on the screen (all the other challenges get only sparks). */
+    /** These strike like thunder. */
     static final Set<String> LEGENDARY = Set.of(GOD, "thousand", "both_bosses", "five_hundred", "dream_biomes",
             "dream_architect", "baron_solo", "king_deathless", "bare_hands", "hopeless");
     /** Impossible to get alone, so they do not count for the last one. */
@@ -43,9 +33,7 @@ public final class EpicAdvancements {
         Advancement adv = e.getAdvancement();
         if (!adv.getId().getNamespace().equals(GoralkiMod.MODID) || adv.getDisplay() == null) return;
         if (!(e.getEntity() instanceof ServerPlayer player)) return;
-        if (adv.getDisplay().getFrame() == FrameType.CHALLENGE && GoralkiConfig.EPIC_ADVANCEMENTS.get()) {
-            celebrate(player, adv, LEGENDARY.contains(adv.getId().getPath()));
-        }
+        if (LEGENDARY.contains(adv.getId().getPath()) && GoralkiConfig.EPIC_ADVANCEMENTS.get()) thunder(player);
         checkCollections(player);
     }
 
@@ -75,24 +63,13 @@ public final class EpicAdvancements {
         Addiction.award(player, GOD);
     }
 
-    private static void celebrate(ServerPlayer player, Advancement adv, boolean legendary) {
-        ServerLevel level = player.serverLevel();
-        level.sendParticles(ParticleTypes.TOTEM_OF_UNDYING, player.getX(), player.getY(0.5D), player.getZ(),
-                legendary ? 150 : 60, 0.4, 0.8, 0.4, 0.5);
-        level.playSound(null, player.blockPosition(), SoundEvents.FIREWORK_ROCKET_TWINKLE, SoundSource.PLAYERS, 1.0F, 1.0F);
-        if (!legendary) return;
-        LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(level);
-        if (bolt != null) {
-            bolt.moveTo(player.position());
-            bolt.setVisualOnly(true); // no damage and no fire
-            level.addFreshEntity(bolt);
-        }
-        player.connection.send(new ClientboundSetTitlesAnimationPacket(10, 70, 20));
-        // the name goes below: in the big font a long one would not fit on the screen
-        player.connection.send(new ClientboundSetSubtitleTextPacket(
-                adv.getDisplay().getTitle().copy().withStyle(ChatFormatting.LIGHT_PURPLE)));
-        player.connection.send(new ClientboundSetTitleTextPacket(
-                Component.translatable("title.goralki.legendary").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD)));
+    /** A harmless lightning bolt for the legendary ones. */
+    private static void thunder(ServerPlayer player) {
+        LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(player.serverLevel());
+        if (bolt == null) return;
+        bolt.moveTo(player.position());
+        bolt.setVisualOnly(true); // no damage and no fire
+        player.serverLevel().addFreshEntity(bolt);
     }
 
     /** Beds explode in the Dream. Trying it is worth an advancement. */

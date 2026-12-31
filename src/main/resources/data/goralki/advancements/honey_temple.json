@@ -1,0 +1,36 @@
+{
+  "parent": "goralki:jelly_village",
+  "display": {
+    "icon": {
+      "item": "goralki:honeycomb_stone"
+    },
+    "title": {
+      "translate": "advancement.goralki.honey_temple.title"
+    },
+    "description": {
+      "translate": "advancement.goralki.honey_temple.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "find": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structure": "goralki:honey_temple"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

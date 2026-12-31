@@ -4,6 +4,12 @@
     "goralki:amber_ore",
     "goralki:frostmint_ore",
     "goralki:amber_block",
-    "goralki:frostmint_block"
+    "goralki:frostmint_block",
+    "goralki:wafer_gold_ore",
+    "goralki:dark_gold_ore",
+    "goralki:wafer_redstone_ore",
+    "goralki:dark_redstone_ore",
+    "goralki:wafer_diamond_ore",
+    "goralki:dark_diamond_ore"
   ]
 }

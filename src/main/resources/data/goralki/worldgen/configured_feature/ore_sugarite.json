@@ -42,8 +42,8 @@
       },
       {
         "target": {
-          "predicate_type": "minecraft:tag_match",
-          "tag": "minecraft:deepslate_ore_replaceables"
+          "predicate_type": "minecraft:block_match",
+          "block": "goralki:dark_chocolate"
         },
         "state": {
           "Name": "goralki:sugarite_ore"

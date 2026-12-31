@@ -1,0 +1,8 @@
+{
+  "parent": "block/orientable",
+  "textures": {
+    "front": "goralki:block/caramel_oven_front_lit",
+    "side": "goralki:block/caramel_oven_side",
+    "top": "goralki:block/caramel_oven_side"
+  }
+}

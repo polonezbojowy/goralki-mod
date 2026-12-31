@@ -1,0 +1,7 @@
+{
+  "parent": "block/cross",
+  "textures": {
+    "cross": "goralki:block/spun_sugar"
+  },
+  "render_type": "minecraft:cutout"
+}

@@ -4,6 +4,10 @@
     "goralki:cocoa_ore",
     "goralki:dream_altar",
     "goralki:sugarite_block",
-    "goralki:sugarite_ore"
+    "goralki:sugarite_ore",
+    "goralki:wafer_iron_ore",
+    "goralki:dark_iron_ore",
+    "goralki:wafer_lapis_ore",
+    "goralki:dark_lapis_ore"
   ]
 }

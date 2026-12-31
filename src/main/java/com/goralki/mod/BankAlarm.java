@@ -75,7 +75,7 @@ public class BankAlarm {
         SIRENS.add(new Siren(level, from.immutable(), level.getGameTime() + SIREN_TICKS));
         player.sendSystemMessage(Component.literal(message).withStyle(ChatFormatting.RED, ChatFormatting.BOLD));
 
-        if (level.getDifficulty() == Difficulty.PEACEFUL || player.isCreative()) return;
+        if (level.getDifficulty() == Difficulty.PEACEFUL) return;
         for (int i = 0; i < GoralkiConfig.BANK_GUARDS.get(); i++) spawnGuard(level, player);
     }
 

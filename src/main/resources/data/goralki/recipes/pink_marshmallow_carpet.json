@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "goralki:pink_marshmallow"
+    }
+  },
+  "result": {
+    "item": "goralki:pink_marshmallow_carpet",
+    "count": 3
+  }
+}

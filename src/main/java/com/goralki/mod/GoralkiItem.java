@@ -3,7 +3,6 @@ package com.goralki.mod;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
@@ -36,22 +35,6 @@ public class GoralkiItem extends Item {
         return super.finishUsingItem(stack, level, entity);
     }
 
-    /** Every flavor has its own bonus on top of that. */
-    private void flavorBonus(ServerPlayer player) {
-        if (this == GoralkiMod.CHOCOLATE.get()) {
-            player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 60 * 20, 0));
-        } else if (this == GoralkiMod.NUT.get()) {
-            player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 60 * 20, 0));
-        } else if (this == GoralkiMod.COCONUT.get()) {
-            player.addEffect(new MobEffectInstance(MobEffects.WATER_BREATHING, 180 * 20, 0));
-        } else if (this == GoralkiMod.MILK.get()) {
-            // milk takes away one bad effect, but it does not cure the addiction
-            player.getActiveEffects().stream().map(MobEffectInstance::getEffect)
-                    .filter(e -> e.getCategory() == MobEffectCategory.HARMFUL && e != GoralkiMod.ADDICTION.get())
-                    .findFirst().ifPresent(player::removeEffect);
-        }
-    }
-
     /** The taste bonus and the addiction. Explosive Góralki have neither. */
     protected void applyEffects(Level level, ServerPlayer player) {
         long now = level.getGameTime();
@@ -65,8 +48,6 @@ public class GoralkiItem extends Item {
             // Luck I for 1 minute, Regeneration I for 5 seconds
             player.addEffect(new MobEffectInstance(MobEffects.LUCK, 60 * 20, 0));
             player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 5 * 20, 0));
-
-            flavorBonus(player);
 
             // Sweet pink action bar text, visible only to the player who ate it
             player.displayClientMessage(

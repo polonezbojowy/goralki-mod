@@ -27,6 +27,14 @@
     {
       "structure": "goralki:caramel_foundry",
       "weight": 2
+    },
+    {
+      "structure": "goralki:gingerbread_cottage",
+      "weight": 4
+    },
+    {
+      "structure": "goralki:milkshake_well",
+      "weight": 3
     }
   ],
   "placement": {

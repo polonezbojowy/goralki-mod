@@ -1,6 +1,6 @@
 # Góralki
 
-A Minecraft **Forge 1.20.1** mod about wafers, addiction and a sweet dream dimension. Current version: **1.11.0**.
+A Minecraft **Forge 1.20.1** mod about wafers, addiction and a sweet dream dimension. Current version: **1.12.0**.
 
 | | |
 |---|---|
@@ -77,7 +77,7 @@ You need Java 17. The first build downloads Minecraft and Forge, so it takes a f
 ```
 ./gradlew build
 ```
-On Windows: `gradlew.bat build`. The mod is then in `build/libs/goralki-1.11.0.jar`. `./gradlew runClient` starts the game with the mod.
+On Windows: `gradlew.bat build`. The mod is then in `build/libs/goralki-1.12.0.jar`. `./gradlew runClient` starts the game with the mod.
 
 ## JEI and Jade
 Support for both is built in and optional. JEI shows the trades, the bosses with their drops and notes about items. Jade shows prices, owners, altars, golems and the growth of crops. To run the game with both: `./gradlew runClient -PwithMods`.
@@ -87,15 +87,15 @@ Support for both is built in and optional. JEI shows the trades, the bosses with
 
 ## The Dream (dimension)
 - **Entering:** craft a Dream Altar (obsidian in the corners, wafers on the sides, an emerald block in the middle), place it and right-click it with a Supercharged Góralki. Right-click the altar in the Dream to wake up in your bed (or at the world spawn). Admins: `/goralkimod dream` and `/goralkimod wake`.
-- **World:** Wafel Plains, Chocolate Forest, Milk Sea and Caramel Canyons. Sugarite and Cocoa Ore are in Wafer Stone; the vanilla ores are deeper, in deepslate.
+- **World:** Wafel Plains, Chocolate Forest, Milk Sea and Caramel Canyons. (and 9 more). Everything is made of blocks of the mod: also the coal, iron, gold, redstone, lapis and diamond ores, the bedrock and the water (milk).
 - **Supercharged Góralki:** the death timer is paused while you are in the Dream.
 - **Path:** Dream Gate ruins (overworld) -> Supercharged Góralki -> the Dream -> Sugarite gear -> Jelly Camp (map to the Baron) -> Golden Wrapper -> the Cathedral -> Baron Blade.
-- **Wafer Baron:** right-click the altar in the Cathedral with a Golden Wrapper. Phase 1: melee, thrown wafers and Jelly Blobs. Phase 2 (66%): charges, quakes and falling wafers. Phase 3 (33%): Sugar Bombers and a shield that falls when his servants are dead (or after 10 seconds). He never loses more than 25 health from one hit. If the arena stays empty for a minute he goes back to sleep and leaves the Golden Wrapper.
+- **Wafer Baron:** right-click the altar in the Cathedral with a Golden Wrapper. Phase 1: melee, thrown wafers and Jelly Blobs. Phase 2 (66%): charges, quakes and falling wafers. Phase 3 (33%): Sugar Bombers and a shield that falls when his servants are dead (or after 10 seconds). 600 health. A new boss throws everybody back and waits three seconds. He never loses more than 25 health from one hit. If the arena stays empty for a minute he goes back to sleep and leaves the Golden Wrapper.
 - **Finding things:** `/locate structure goralki:baron_cathedral`, `goralki:jelly_camp`, `goralki:dream_gate`.
 
 ## Góralki Laboratory (overworld)
-- A small white and red building on the surface with a ladder down to two floors of maze with 16 rooms (bedrooms, kitchen, canteen, library, garden, infirmary, Dream Room and more). Five people live there. The way down to the lower floor is in a corner of the upper one.
-- The test room in the middle of the lower floor has an iron door (use the button), a crafting table and a chest with the ingredients of one Supercharged Góralki: 4 netherite ingots, 2 wafers, 2 diamond blocks and a totem of undying.
+- A small white and red building on the surface with a ladder down to three floors of maze with 34 rooms. Nine people live there. A Dream Altar is hidden somewhere.
+- The test room in the middle of the second floor has an iron door (use the button), a crafting table and a chest with the ingredients of one Supercharged Góralki: 4 netherite ingots, 2 wafers, 2 diamond blocks and a totem of undying.
 - **Finding it:** buy a map from the dealer, or use `/goralkimod find lab` or `/locate structure goralki:goralki_lab`. New chunks only.
 
 ## Under the Dream
@@ -107,17 +107,18 @@ Support for both is built in and optional. JEI shows the trades, the bosses with
 
 ## Portal, guide and flavors
 - **Dream Portal:** a frame of Chocolate Bricks, inside 2x3 to 12x12 (corners optional). Right-click it with a Supercharged Góralek, then stand in it for 3 seconds. You wake up in the portal you came through.
-- **Góralki Guide:** given on the first join (`giveGuide` in the config), crafted from a book and a wrapper, or taken with `/goralkimod helpbook`. English only.
-- **Flavor bonus** (with the taste bonus, once in 10 minutes): milk removes one bad effect (not the addiction), chocolate Speed, nut Strength, coconut Water Breathing. Explosive Góralki have none.
+- **Góralki Guide:** `/goralkimod helpbook`, or crafted from a book and a wrapper. English only. All commands: `/help goralki`.
+- **Flavors:** all give the same taste bonus (Luck and Regeneration, once in 10 minutes). Explosive Góralki give none.
+- **Anti-Detox:** Detox, Fermented Spider Eye and sugar. Ends the immunity after a Detox.
 - In the Dream a Supercharged Góralek gives Resistance II instead of V.
 
 ## Friends, guards and music
 - **Inhabited laboratory:** guards (60 health) and a Captain (120 health) attack every player. Rich loot.
-- **Abandoned laboratory:** monsters and poor loot. `/locate structure goralki:abandoned_lab`.
+- **Abandoned laboratory:** monsters and poorer loot. `/locate structure goralki:abandoned_lab`.
 - **Wafer Golem:** give it a Góralek to tame it (about one in three). Empty hand: follow or guard (16 blocks). Wafers repair it.
 - **Jelly Village:** `/locate structure goralki:jelly_village` (in the Dream). Jelly Folk trade for Sugarite.
 - **Music discs:** waltz, boogie and march. The music was made for this mod.
-- **Supercharged Góralek:** 64 diamonds at the dealer, 1-10% in chests, 25-35% from bosses.
+- **Supercharged Góralek:** 1-10% in chests, 25-35% from bosses, or crafted (both laboratories have the ingredients).
 
 ## Ores and new places (1.9.0)
 | Ore | Where | What for |

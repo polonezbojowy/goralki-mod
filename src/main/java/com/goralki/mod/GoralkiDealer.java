@@ -68,7 +68,7 @@ public class GoralkiDealer extends AbstractVillager {
         for (int i = 0; i < 4; i++) sell(offers, 3, new ItemStack(GoralkiMod.goralekByIndex(i), 4), 12);
         sell(offers, 5, new ItemStack(GoralkiMod.EXPLOSIVE_MILK.get()), 4);
         sell(offers, 10, new ItemStack(GoralkiMod.DETOX.get()), 2);
-        offers.add(superOffer());
+        sell(offers, 8, new ItemStack(GoralkiMod.ANTI_DETOX.get()), 2);
         // the dealer also buys wrappers (never affected by the addiction)
         offers.add(new MerchantOffer(new ItemStack(GoralkiMod.WRAPPER.get(), 16), new ItemStack(Items.EMERALD), 12, 2, 0.0F));
         return offers;
@@ -78,17 +78,12 @@ public class GoralkiDealer extends AbstractVillager {
         offers.add(new MerchantOffer(new ItemStack(Items.EMERALD, emeralds), out, maxUses, 2, 0.0F));
     }
 
-    /** Extremely rare: a whole stack of diamonds, one a day. */
-    private static MerchantOffer superOffer() {
-        return new MerchantOffer(new ItemStack(Items.DIAMOND, 64), new ItemStack(GoralkiMod.SUPER.get()), 1, 10, 0.0F);
-    }
-
-    /** Dealers from older versions still sell it for 32 emeralds. */
-    private void updateOldPrices() {
+    /** Dealers from older versions still sell Supercharged Góralki. */
+    private void updateOldOffers() {
         MerchantOffers offers = getOffers();
         for (int i = 0; i < offers.size(); i++) {
-            MerchantOffer offer = offers.get(i);
-            if (offer.getResult().is(GoralkiMod.SUPER.get()) && !offer.getBaseCostA().is(Items.DIAMOND)) offers.set(i, superOffer());
+            if (!offers.get(i).getResult().is(GoralkiMod.SUPER.get())) continue;
+            offers.set(i, new MerchantOffer(new ItemStack(Items.EMERALD, 8), new ItemStack(GoralkiMod.ANTI_DETOX.get()), 2, 2, 0.0F));
         }
     }
 
@@ -128,7 +123,7 @@ public class GoralkiDealer extends AbstractVillager {
         }
         if (player instanceof ServerPlayer sp) {
             restock();
-            updateOldPrices();
+            updateOldOffers();
             addLaboratoryMap(sp.serverLevel());
             setPricesFor(sp);
             int level = Addiction.level(sp);

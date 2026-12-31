@@ -15,12 +15,6 @@
     "axolotls": [],
     "creature": [
       {
-        "type": "minecraft:bee",
-        "weight": 16,
-        "minCount": 2,
-        "maxCount": 4
-      },
-      {
         "type": "goralki:milk_cow",
         "weight": 8,
         "minCount": 2,
@@ -31,6 +25,18 @@
         "weight": 6,
         "minCount": 2,
         "maxCount": 3
+      },
+      {
+        "type": "goralki:caramel_bee",
+        "weight": 16,
+        "minCount": 2,
+        "maxCount": 4
+      },
+      {
+        "type": "goralki:cotton_sheep",
+        "weight": 6,
+        "minCount": 2,
+        "maxCount": 4
       }
     ],
     "misc": [],
@@ -58,6 +64,18 @@
         "weight": 35,
         "minCount": 1,
         "maxCount": 2
+      },
+      {
+        "type": "goralki:caramel_spider",
+        "weight": 50,
+        "minCount": 1,
+        "maxCount": 3
+      },
+      {
+        "type": "goralki:marzipan_zombie",
+        "weight": 30,
+        "minCount": 1,
+        "maxCount": 3
       }
     ],
     "underground_water_creature": [],
@@ -92,20 +110,16 @@
     [],
     [],
     [
+      "goralki:ore_coal",
+      "goralki:ore_iron",
+      "goralki:ore_iron_2",
+      "goralki:ore_gold",
+      "goralki:ore_redstone",
+      "goralki:ore_lapis",
+      "goralki:ore_diamond",
+      "goralki:ore_diamond_2",
       "goralki:ore_chocolate_dirt",
       "goralki:ore_caramel",
-      "minecraft:ore_coal_lower",
-      "minecraft:ore_iron_middle",
-      "minecraft:ore_iron_small",
-      "minecraft:ore_gold",
-      "minecraft:ore_gold_lower",
-      "minecraft:ore_redstone",
-      "minecraft:ore_redstone_lower",
-      "minecraft:ore_diamond",
-      "minecraft:ore_diamond_large",
-      "minecraft:ore_diamond_buried",
-      "minecraft:ore_lapis",
-      "minecraft:ore_lapis_buried",
       "goralki:ore_sugarite",
       "goralki:ore_cocoa",
       "goralki:ore_amber",
@@ -114,14 +128,16 @@
     ],
     [],
     [
-      "minecraft:spring_water"
+      "goralki:spring_milk"
     ],
     [
       "goralki:honey_spires",
       "goralki:biscuit_trees_wafel",
       "goralki:patch_sugar_flower",
-      "minecraft:patch_grass_plain"
+      "goralki:patch_sugar_grass"
     ],
-    []
+    [
+      "goralki:sweeten"
+    ]
   ]
 }

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "ingredient": [
+    {
+      "item": "goralki:wafer_gold_ore"
+    },
+    {
+      "item": "goralki:dark_gold_ore"
+    }
+  ],
+  "result": "minecraft:gold_ingot",
+  "experience": 1,
+  "cookingtime": 100
+}

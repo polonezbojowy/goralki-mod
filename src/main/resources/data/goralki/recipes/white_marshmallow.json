@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SMS"
+  ],
+  "key": {
+    "S": {
+      "item": "goralki:sugar_powder"
+    },
+    "M": {
+      "item": "goralki:cream_block"
+    }
+  },
+  "result": {
+    "item": "goralki:white_marshmallow",
+    "count": 2
+  }
+}

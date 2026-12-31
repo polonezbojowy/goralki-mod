@@ -1,0 +1,36 @@
+{
+  "parent": "goralki:sugar_mine",
+  "display": {
+    "icon": {
+      "item": "goralki:frostmint_block"
+    },
+    "title": {
+      "translate": "advancement.goralki.frozen_pantry.title"
+    },
+    "description": {
+      "translate": "advancement.goralki.frozen_pantry.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "find": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structure": "goralki:frozen_pantry"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

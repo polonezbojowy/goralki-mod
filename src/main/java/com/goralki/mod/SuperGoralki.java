@@ -29,6 +29,7 @@ public final class SuperGoralki {
         CompoundTag d = p.getPersistentData();
 
         if (d.getLong(END) > now) Addiction.award(p, "double_dose");
+        else Potions.rememberAll(p);
         long end = Math.max(now, d.getLong(END)) + DURATION; // eating more extends the time
         d.putLong(END, end);
         d.remove(LAST_SEC);
@@ -46,12 +47,16 @@ public final class SuperGoralki {
         // The time stands still in the Dream. Nobody may be immortal there forever, or the bosses could not hurt them.
         int strength = DreamTravel.isInDream(p) ? 1 : 4;
         MobEffectInstance old = p.getEffect(MobEffects.DAMAGE_RESISTANCE);
-        if (old != null && old.getAmplifier() != strength) p.removeEffect(MobEffects.DAMAGE_RESISTANCE);
+        if (old != null && old.getAmplifier() != strength) p.removeEffect(MobEffects.DAMAGE_RESISTANCE); // see Potions
         p.addEffect(new MobEffectInstance(MobEffects.SATURATION, t, 1, false, false, true));        // Saturation II
         p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, t, strength, false, false, true)); // Resistance V, II in the Dream
         p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, t, 1, false, false, true));    // Speed II
         p.addEffect(new MobEffectInstance(MobEffects.JUMP, t, 1, false, false, true));              // Jump Boost II
         p.addEffect(new MobEffectInstance(GoralkiMod.SUPERCHARGED.get(), t, 0, false, false, true));
+    }
+
+    public static boolean isActive(ServerPlayer p) {
+        return p.getPersistentData().getLong(END) > p.level().getGameTime();
     }
 
     /** Called every 10 ticks for every player (server side). */
@@ -127,10 +132,7 @@ public final class SuperGoralki {
         if (!active) return;
 
         p.removeEffect(GoralkiMod.SUPERCHARGED.get());
-        p.removeEffect(MobEffects.SATURATION);
-        p.removeEffect(MobEffects.DAMAGE_RESISTANCE);
-        p.removeEffect(MobEffects.MOVEMENT_SPEED);
-        p.removeEffect(MobEffects.JUMP);
+        Potions.restore(p);
         p.removeEffect(MobEffects.DARKNESS);
         p.sendSystemMessage(Component.literal("The dream fades. You feel like yourself again.")
                 .withStyle(ChatFormatting.AQUA, ChatFormatting.ITALIC));
@@ -140,7 +142,7 @@ public final class SuperGoralki {
 
     /** Copies the state to the new player object the game makes when returning from the End. */
     public static void copyAll(CompoundTag from, CompoundTag to) {
-        for (String key : new String[]{END, LAST_SEC, WARNED}) {
+        for (String key : new String[]{END, LAST_SEC, WARNED, Potions.KEY}) {
             if (from.contains(key)) to.put(key, from.get(key).copy());
         }
     }
@@ -148,6 +150,7 @@ public final class SuperGoralki {
     /** The dream is paused while the player is offline. */
     public static void shiftTimes(CompoundTag d, long offline) {
         if (d.contains(END)) d.putLong(END, d.getLong(END) + offline);
+        Potions.shiftTimes(d, offline);
     }
 
     public static void clear(CompoundTag d) {

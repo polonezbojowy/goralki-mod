@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "#S#",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "goralki:candy_planks"
+    },
+    "S": {
+      "item": "goralki:sugarite"
+    }
+  },
+  "result": {
+    "item": "goralki:candy_chest",
+    "count": 1
+  }
+}

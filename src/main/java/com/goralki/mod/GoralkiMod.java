@@ -155,6 +155,8 @@ public class GoralkiMod {
     // Supercharged Goralki (6 minutes of near-immortality, then death) and the Ultra Detox that cures it
     public static final RegistryObject<Item> SUPER = ITEMS.register("goralki_super",
             () -> new SuperGoralkiItem(new Item.Properties().stacksTo(16).food(food())));
+    public static final RegistryObject<Item> ANTI_DETOX = ITEMS.register("anti_detox",
+            () -> new AntiDetoxItem(new Item.Properties().stacksTo(16)));
     public static final RegistryObject<Item> ULTRA_DETOX = ITEMS.register("ultra_detox",
             () -> new UltraDetoxItem(new Item.Properties().stacksTo(16)));
 
@@ -261,6 +263,7 @@ public class GoralkiMod {
                         output.accept(COCONUT_ITEM.get());
                         output.accept(DETOX.get());
                         output.accept(ULTRA_DETOX.get());
+                        output.accept(ANTI_DETOX.get());
                         output.accept(SUPER.get());
                         output.accept(SLINGSHOT.get());
                         output.accept(EXPLOSIVE_MILK.get());
@@ -295,6 +298,7 @@ public class GoralkiMod {
 
         // the Dream: loading these classes registers their content
         DreamBlocks.init();
+        CandyBlocks.init();
         DreamItems.init();
         DreamMobs.init();
 
@@ -302,6 +306,7 @@ public class GoralkiMod {
         SOUNDS.register(bus);
         bus.addListener(GoralkiMod::setup);
         FlatStructure.TYPES.register(bus);
+        CandyBlocks.FLUIDS.register(bus);
         DreamFeatures.FEATURES.register(bus);
         ENTITIES.register(bus);
         ITEMS.register(bus);

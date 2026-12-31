@@ -1,0 +1,10 @@
+{
+  "type": "goralki:flat",
+  "biomes": "#goralki:has_structure/gingerbread_cottage",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_thin",
+  "start_pool": "goralki:gingerbread_cottage/start",
+  "radius": 8,
+  "max_height_difference": 2
+}
