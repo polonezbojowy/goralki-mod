@@ -128,5 +128,8 @@
         ]
       }
     }
+  },
+  "rewards": {
+    "experience": 500
   }
 }

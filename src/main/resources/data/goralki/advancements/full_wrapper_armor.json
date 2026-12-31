@@ -51,5 +51,8 @@
         ]
       }
     }
+  },
+  "rewards": {
+    "experience": 100
   }
 }

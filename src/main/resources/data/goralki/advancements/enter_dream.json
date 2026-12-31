@@ -1,5 +1,4 @@
 {
-  "parent": "goralki:supercharged",
   "display": {
     "icon": {
       "item": "goralki:dream_altar"
@@ -13,7 +12,8 @@
     "frame": "goal",
     "show_toast": true,
     "announce_to_chat": true,
-    "hidden": false
+    "hidden": false,
+    "background": "goralki:textures/block/chocolate_bricks.png"
   },
   "criteria": {
     "trigger": {

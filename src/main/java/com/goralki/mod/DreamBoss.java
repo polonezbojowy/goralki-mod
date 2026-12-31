@@ -199,6 +199,9 @@ public abstract class DreamBoss extends Monster implements DreamMob {
         for (UUID id : minions) {
             if (level.getEntity(id) instanceof Mob mob) mob.discard();
         }
+        if (source.getDirectEntity() instanceof ServerPlayer hero && hero.getMainHandItem().isEmpty()) {
+            Addiction.award(hero, "bare_hands");
+        }
         for (ServerPlayer p : level.getEntitiesOfClass(ServerPlayer.class, getBoundingBox().inflate(ARENA),
                 p -> p.isAlive() && !p.isSpectator())) {
             awardWinner(p, fighters.getOrDefault(p.getUUID(), deaths(p)) == deaths(p), fighters.size() <= 1);
@@ -223,6 +226,15 @@ public abstract class DreamBoss extends Monster implements DreamMob {
     public void setCustomName(Component name) {
         super.setCustomName(name);
         bar.setName(getDisplayName());
+    }
+
+    /** Switching to Peaceful ends the fight, but nobody loses the item that called the boss. */
+    @Override
+    public void checkDespawn() {
+        if (level().getDifficulty() == net.minecraft.world.Difficulty.PEACEFUL && isAlive()) {
+            spawnAtLocation(summonItem());
+            discard();
+        }
     }
 
     @Override

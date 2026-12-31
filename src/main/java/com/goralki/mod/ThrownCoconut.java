@@ -43,8 +43,14 @@ public class ThrownCoconut extends ThrowableItemProjectile {
         super.onHitEntity(result);
         if (level().isClientSide) return;
         Entity target = result.getEntity();
+        boolean alive = target.isAlive();
         target.hurt(damageSources().thrown(this, getOwner()), 6.0F); // 3 hearts
-        if (getOwner() instanceof ServerPlayer shooter) Addiction.award(shooter, "coconut_strike");
+        if (getOwner() instanceof ServerPlayer shooter) {
+            Addiction.award(shooter, "coconut_strike");
+            if (alive && target instanceof LivingEntity && !target.isAlive() && target != shooter) {
+                Addiction.award(shooter, "coconut_kill");
+            }
+        }
         if (target instanceof LivingEntity living) {
             living.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 3 * 20, 2)); // Slowness III, 3 s
         }

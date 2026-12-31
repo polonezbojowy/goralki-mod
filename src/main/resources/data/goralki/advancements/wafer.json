@@ -17,15 +17,9 @@
   },
   "criteria": {
     "get": {
-      "trigger": "minecraft:inventory_changed",
+      "trigger": "minecraft:recipe_crafted",
       "conditions": {
-        "items": [
-          {
-            "items": [
-              "goralki:wafer"
-            ]
-          }
-        ]
+        "recipe_id": "goralki:wafer"
       }
     }
   }

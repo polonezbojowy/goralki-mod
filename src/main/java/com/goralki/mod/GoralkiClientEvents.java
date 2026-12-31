@@ -81,4 +81,17 @@ public class GoralkiClientEvents {
             }
         }
     }
+
+    /** One line that tells what a special item does: tooltip.goralki.info.(item). */
+    @SubscribeEvent
+    public static void onTooltip(net.minecraftforge.event.entity.player.ItemTooltipEvent e) {
+        ResourceLocation id = net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(e.getItemStack().getItem());
+        if (id == null || !id.getNamespace().equals(GoralkiMod.MODID)) return;
+        String name = id.getPath();
+        if (name.matches("nougatite_(helmet|chestplate|leggings|boots)")) name = "nougatite_armor";
+        String key = "tooltip.goralki.info." + name;
+        if (!net.minecraft.client.resources.language.I18n.exists(key)) return;
+        e.getToolTip().add(1, net.minecraft.network.chat.Component.translatable(key)
+                .withStyle(net.minecraft.ChatFormatting.GRAY, net.minecraft.ChatFormatting.ITALIC));
+    }
 }

@@ -1,0 +1,26 @@
+{
+  "parent": "goralki:five_hundred",
+  "display": {
+    "icon": {
+      "item": "goralki:box_nut"
+    },
+    "title": {
+      "translate": "advancement.goralki.thousand.title"
+    },
+    "description": {
+      "translate": "advancement.goralki.thousand.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "experience": 500
+  }
+}

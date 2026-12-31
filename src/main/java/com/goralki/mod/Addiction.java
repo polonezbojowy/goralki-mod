@@ -122,8 +122,9 @@ public final class Addiction {
 
         int total = d.getInt(TOTAL) + 1;
         d.putInt(TOTAL, total);
-        if (total == 100) award(p, "hundred");
-        if (total == 500) award(p, "five_hundred");
+        if (total >= 100) award(p, "hundred");
+        if (total >= 500) award(p, "five_hundred");
+        if (total >= 1000) award(p, "thousand");
 
         // Already addicted: eating resets the fake hunger and the grace timer
         if (d.getLong(ADD_END) > now) {

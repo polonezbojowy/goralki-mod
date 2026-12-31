@@ -1,0 +1,26 @@
+{
+  "parent": "goralki:root",
+  "display": {
+    "icon": {
+      "item": "goralki:baron_crown"
+    },
+    "title": {
+      "translate": "advancement.goralki.goralki_god.title"
+    },
+    "description": {
+      "translate": "advancement.goralki.goralki_god.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "experience": 500
+  }
+}

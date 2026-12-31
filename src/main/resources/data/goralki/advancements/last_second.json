@@ -1,0 +1,26 @@
+{
+  "parent": "goralki:wake_up",
+  "display": {
+    "icon": {
+      "item": "minecraft:clock"
+    },
+    "title": {
+      "translate": "advancement.goralki.last_second.title"
+    },
+    "description": {
+      "translate": "advancement.goralki.last_second.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "experience": 100
+  }
+}

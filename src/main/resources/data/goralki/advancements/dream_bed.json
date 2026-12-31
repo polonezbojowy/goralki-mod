@@ -1,0 +1,23 @@
+{
+  "parent": "goralki:enter_dream",
+  "display": {
+    "icon": {
+      "item": "minecraft:pink_bed"
+    },
+    "title": {
+      "translate": "advancement.goralki.dream_bed.title"
+    },
+    "description": {
+      "translate": "advancement.goralki.dream_bed.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

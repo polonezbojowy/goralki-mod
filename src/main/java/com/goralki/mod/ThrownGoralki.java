@@ -40,10 +40,18 @@ public class ThrownGoralki extends ThrowableItemProjectile {
         super.onHit(result);
         if (level().isClientSide) return;
 
+        // servers without PvP: other players are safe, the Góralek just drops
+        if (result instanceof EntityHitResult hit && hit.getEntity() instanceof ServerPlayer target
+                && getOwner() instanceof ServerPlayer shooter && shooter != target && !shooter.canHarmPlayer(target)) {
+            spawnAtLocation(getItem().copy());
+            discard();
+            return;
+        }
+
         // Explosive Góralki explode on contact with anything
         if (getItem().getItem() instanceof ExplosiveGoralkiItem) {
-            if (result instanceof EntityHitResult eh && eh.getEntity() instanceof ServerPlayer
-                    && getOwner() instanceof ServerPlayer shooter) {
+            if (result instanceof EntityHitResult eh && eh.getEntity() instanceof ServerPlayer target
+                    && getOwner() instanceof ServerPlayer shooter && shooter != target) {
                 Addiction.award(shooter, "explosive_shot");
             }
             Vec3 at = result.getLocation();
@@ -68,7 +76,7 @@ public class ThrownGoralki extends ThrowableItemProjectile {
             }
         }
         if (!eaten && result instanceof EntityHitResult dodge
-                && dodge.getEntity() instanceof ServerPlayer dodger && dodger.isShiftKeyDown()) {
+                && dodge.getEntity() instanceof ServerPlayer dodger && dodger.isShiftKeyDown() && getOwner() != dodger) {
             Addiction.award(dodger, "sneak_dodge"); // crouching saved them
         }
         if (!eaten) {

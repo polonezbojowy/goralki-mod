@@ -11,8 +11,12 @@
   ],
   "placement": {
     "type": "minecraft:random_spread",
-    "spacing": 11,
-    "separation": 5,
-    "salt": 771230458
+    "spacing": 8,
+    "separation": 4,
+    "salt": 771230458,
+    "exclusion_zone": {
+      "other_set": "goralki:dream_buildings",
+      "chunk_count": 3
+    }
   }
 }

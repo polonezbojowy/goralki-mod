@@ -49,6 +49,7 @@ public class ExplosiveGoralkiItem extends GoralkiItem {
             player.setInvulnerable(wasInvulnerable);
 
             player.hurt(player.damageSources().explosion(null, null), 8.0F); // 4 hearts
+            if (!player.isAlive()) Addiction.award(player, "last_meal");
         }
         return result;
     }

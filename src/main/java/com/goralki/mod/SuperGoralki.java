@@ -28,6 +28,7 @@ public final class SuperGoralki {
         long now = p.level().getGameTime();
         CompoundTag d = p.getPersistentData();
 
+        if (d.getLong(END) > now) Addiction.award(p, "double_dose");
         long end = Math.max(now, d.getLong(END)) + DURATION; // eating more extends the time
         d.putLong(END, end);
         d.remove(LAST_SEC);
@@ -75,6 +76,7 @@ public final class SuperGoralki {
         // time is up: the dream ends
         if (now >= end) {
             clear(d);
+            Addiction.award(p, "dream_over");
             // same as /kill (ignores totems and invulnerability) but with its own death message
             DamageSource generic = p.damageSources().genericKill();
             DamageSource sanity = new DamageSource(generic.typeHolder()) {
@@ -119,7 +121,8 @@ public final class SuperGoralki {
     public static void cure(ServerPlayer p) {
         long now = p.level().getGameTime();
         CompoundTag d = p.getPersistentData();
-        boolean active = d.getLong(END) > now;
+        long remaining = d.getLong(END) - now;
+        boolean active = remaining > 0;
         clear(d);
         if (!active) return;
 
@@ -132,6 +135,7 @@ public final class SuperGoralki {
         p.sendSystemMessage(Component.literal("The dream fades. You feel like yourself again.")
                 .withStyle(ChatFormatting.AQUA, ChatFormatting.ITALIC));
         Addiction.award(p, "wake_up");
+        if (remaining <= 200) Addiction.award(p, "last_second");
     }
 
     /** Copies the state to the new player object the game makes when returning from the End. */

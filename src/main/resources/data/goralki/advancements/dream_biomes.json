@@ -224,5 +224,8 @@
         ]
       }
     }
+  },
+  "rewards": {
+    "experience": 500
   }
 }

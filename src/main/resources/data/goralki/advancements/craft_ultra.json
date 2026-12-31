@@ -10,23 +10,20 @@
     "description": {
       "translate": "advancement.goralki.craft_ultra.description"
     },
-    "frame": "goal",
+    "frame": "challenge",
     "show_toast": true,
     "announce_to_chat": true,
     "hidden": false
   },
   "criteria": {
     "get": {
-      "trigger": "minecraft:inventory_changed",
+      "trigger": "minecraft:recipe_crafted",
       "conditions": {
-        "items": [
-          {
-            "items": [
-              "goralki:ultra_detox"
-            ]
-          }
-        ]
+        "recipe_id": "goralki:ultra_detox"
       }
     }
+  },
+  "rewards": {
+    "experience": 100
   }
 }

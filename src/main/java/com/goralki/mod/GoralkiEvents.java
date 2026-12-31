@@ -43,14 +43,14 @@ public class GoralkiEvents {
     public static void onPlayerTick(TickEvent.PlayerTickEvent e) {
         if (e.phase != TickEvent.Phase.END || e.side != LogicalSide.SERVER) return;
         if (!(e.player instanceof ServerPlayer p)) return;
-        if (p.tickCount % 10 != 0) return;
+        if (p.tickCount % 10 != 0 || p.isSpectator()) return;
         Addiction.tick(p);
         SuperGoralki.tick(p);
         if (p.tickCount % 20 == 0) DreamItems.tickNougatite(p);
     }
 
     // The moment a player dies, every Góralki state ends (addiction, immunity, the supercharged dream)
-    @SubscribeEvent
+    @SubscribeEvent(priority = net.minecraftforge.eventbus.api.EventPriority.LOWEST) // other mods may still save the player
     public static void onDeath(LivingDeathEvent e) {
         if (e.getEntity() instanceof ServerPlayer p) {
             Addiction.clearOnDeath(p.getPersistentData());

@@ -10,7 +10,7 @@
     "description": {
       "translate": "advancement.goralki.forced_feeding.description"
     },
-    "frame": "goal",
+    "frame": "challenge",
     "show_toast": true,
     "announce_to_chat": true,
     "hidden": false
@@ -19,5 +19,8 @@
     "trigger": {
       "trigger": "minecraft:impossible"
     }
+  },
+  "rewards": {
+    "experience": 100
   }
 }

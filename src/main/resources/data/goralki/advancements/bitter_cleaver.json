@@ -17,16 +17,13 @@
   },
   "criteria": {
     "get": {
-      "trigger": "minecraft:inventory_changed",
+      "trigger": "minecraft:recipe_crafted",
       "conditions": {
-        "items": [
-          {
-            "items": [
-              "goralki:bitter_cleaver"
-            ]
-          }
-        ]
+        "recipe_id": "goralki:bitter_cleaver"
       }
     }
+  },
+  "rewards": {
+    "experience": 100
   }
 }

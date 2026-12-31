@@ -10,23 +10,20 @@
     "description": {
       "translate": "advancement.goralki.craft_super.description"
     },
-    "frame": "goal",
+    "frame": "challenge",
     "show_toast": true,
     "announce_to_chat": true,
     "hidden": false
   },
   "criteria": {
     "get": {
-      "trigger": "minecraft:inventory_changed",
+      "trigger": "minecraft:recipe_crafted",
       "conditions": {
-        "items": [
-          {
-            "items": [
-              "goralki:goralki_super"
-            ]
-          }
-        ]
+        "recipe_id": "goralki:goralki_super"
       }
     }
+  },
+  "rewards": {
+    "experience": 100
   }
 }

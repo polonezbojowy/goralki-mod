@@ -1,0 +1,26 @@
+{
+  "parent": "goralki:explosive_flavor",
+  "display": {
+    "icon": {
+      "item": "minecraft:tnt"
+    },
+    "title": {
+      "translate": "advancement.goralki.last_meal.title"
+    },
+    "description": {
+      "translate": "advancement.goralki.last_meal.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "experience": 100
+  }
+}

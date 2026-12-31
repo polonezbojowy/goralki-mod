@@ -19,5 +19,8 @@
       "trigger": "minecraft:impossible"
     }
   },
-  "parent": "goralki:hooked"
+  "parent": "goralki:hooked",
+  "rewards": {
+    "experience": 100
+  }
 }

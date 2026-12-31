@@ -17,16 +17,13 @@
   },
   "criteria": {
     "get": {
-      "trigger": "minecraft:inventory_changed",
+      "trigger": "minecraft:recipe_crafted",
       "conditions": {
-        "items": [
-          {
-            "items": [
-              "goralki:baron_blade"
-            ]
-          }
-        ]
+        "recipe_id": "goralki:baron_blade"
       }
     }
+  },
+  "rewards": {
+    "experience": 100
   }
 }

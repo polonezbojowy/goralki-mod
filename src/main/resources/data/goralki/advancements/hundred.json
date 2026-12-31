@@ -19,5 +19,8 @@
       "trigger": "minecraft:impossible"
     }
   },
-  "parent": "goralki:first_bite"
+  "parent": "goralki:first_bite",
+  "rewards": {
+    "experience": 100
+  }
 }

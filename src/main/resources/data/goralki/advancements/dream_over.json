@@ -1,0 +1,26 @@
+{
+  "parent": "goralki:supercharged",
+  "display": {
+    "icon": {
+      "item": "minecraft:wither_rose"
+    },
+    "title": {
+      "translate": "advancement.goralki.dream_over.title"
+    },
+    "description": {
+      "translate": "advancement.goralki.dream_over.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "experience": 100
+  }
+}

@@ -145,11 +145,15 @@ public final class DreamBlocks {
             () -> new Block(props(MapColor.COLOR_PINK).strength(0.3F).lightLevel(state -> 15).sound(SoundType.GLASS)));
 
     private static RegistryObject<Block> stairs(String name, RegistryObject<Block> base) {
-        return block(name, () -> new StairBlock(() -> base.get().defaultBlockState(), BlockBehaviour.Properties.copy(base.get())));
+        return block(name, () -> base.get() instanceof DreamWood.Planks
+                ? new DreamWood.Stairs(() -> base.get().defaultBlockState(), BlockBehaviour.Properties.copy(base.get()))
+                : new StairBlock(() -> base.get().defaultBlockState(), BlockBehaviour.Properties.copy(base.get())));
     }
 
     private static RegistryObject<Block> slab(String name, RegistryObject<Block> base) {
-        return block(name, () -> new SlabBlock(BlockBehaviour.Properties.copy(base.get())));
+        return block(name, () -> base.get() instanceof DreamWood.Planks
+                ? new DreamWood.Slab(BlockBehaviour.Properties.copy(base.get()))
+                : new SlabBlock(BlockBehaviour.Properties.copy(base.get())));
     }
 
     private static RegistryObject<Block> wall(String name, RegistryObject<Block> base) {
@@ -177,15 +181,15 @@ public final class DreamBlocks {
 
     // ---------- Trees (biscuit, chocolate, candy) ----------
     private static RegistryObject<Block> log(String name, MapColor color) {
-        return block(name, () -> new RotatedPillarBlock(props(color).strength(2.0F).sound(SoundType.WOOD)));
+        return block(name, () -> new DreamWood.Log(props(color).strength(2.0F).sound(SoundType.WOOD)));
     }
 
     private static RegistryObject<Block> planks(String name, MapColor color) {
-        return block(name, () -> new Block(props(color).strength(2.0F, 3.0F).sound(SoundType.WOOD)));
+        return block(name, () -> new DreamWood.Planks(props(color).strength(2.0F, 3.0F).sound(SoundType.WOOD)));
     }
 
     private static RegistryObject<Block> leaves(String name, MapColor color) {
-        return block(name, () -> new LeavesBlock(props(color).strength(0.2F).randomTicks().sound(SoundType.GRASS)
+        return block(name, () -> new DreamWood.Leaves(props(color).strength(0.2F).randomTicks().sound(SoundType.GRASS)
                 .noOcclusion().isValidSpawn((s, g, p, e) -> false).isSuffocating((s, g, p) -> false)
                 .isViewBlocking((s, g, p) -> false)));
     }

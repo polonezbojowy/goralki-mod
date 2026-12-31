@@ -1,0 +1,26 @@
+{
+  "parent": "goralki:baron_down",
+  "display": {
+    "icon": {
+      "item": "minecraft:rabbit_foot"
+    },
+    "title": {
+      "translate": "advancement.goralki.bare_hands.title"
+    },
+    "description": {
+      "translate": "advancement.goralki.bare_hands.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "experience": 500
+  }
+}

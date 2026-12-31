@@ -156,5 +156,8 @@
         ]
       }
     }
+  },
+  "rewards": {
+    "experience": 100
   }
 }

@@ -300,6 +300,7 @@ public class GoralkiMod {
 
         BLOCKS.register(bus);
         SOUNDS.register(bus);
+        bus.addListener(GoralkiMod::setup);
         FlatStructure.TYPES.register(bus);
         DreamFeatures.FEATURES.register(bus);
         ENTITIES.register(bus);
@@ -317,5 +318,23 @@ public class GoralkiMod {
     private static void registerAttributes(EntityAttributeCreationEvent e) {
         e.put(DEALER.get(), GoralkiDealer.createAttributes().build());
         e.put(BANK_GUARD.get(), BankGuard.createAttributes().build());
+    }
+
+    /** Plants can be composted, with the same chances as similar vanilla items. */
+    private static void setup(net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent e) {
+        e.enqueueWork(() -> {
+            var compost = net.minecraft.world.level.block.ComposterBlock.COMPOSTABLES;
+            for (Block block : ForgeRegistries.BLOCKS) {
+                if (!MODID.equals(ForgeRegistries.BLOCKS.getKey(block).getNamespace())) continue;
+                if (block instanceof net.minecraft.world.level.block.LeavesBlock
+                        || block instanceof net.minecraft.world.level.block.SaplingBlock) compost.put(block, 0.3F);
+            }
+            compost.put(COCONUT_SEEDS.get(), 0.3F);
+            compost.put(HAZELNUT.get(), 0.3F);
+            compost.put(DreamBlocks.SUGAR_FLOWER.get(), 0.65F);
+            compost.put(DreamBlocks.CREAM_MUSHROOM.get(), 0.65F);
+            compost.put(COCONUT_ITEM.get(), 0.65F);
+            compost.put(WAFER.get(), 0.65F);
+        });
     }
 }

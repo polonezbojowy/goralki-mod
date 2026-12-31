@@ -29,6 +29,7 @@ public class GoralkiConfig {
     public static final ForgeConfigSpec.IntValue DEALER_MARKUP;
     public static final ForgeConfigSpec.BooleanValue DREAM_ENABLED;
     public static final ForgeConfigSpec.BooleanValue GIVE_GUIDE;
+    public static final ForgeConfigSpec.BooleanValue EPIC_ADVANCEMENTS;
     public static final ForgeConfigSpec.IntValue BOSS_HEALTH;
     public static final ForgeConfigSpec.IntValue BOSS_DAMAGE;
     public static final ForgeConfigSpec.IntValue KING_HEALTH;
@@ -92,6 +93,8 @@ public class GoralkiConfig {
         b.push("world");
         GIVE_GUIDE = b.comment("Every player gets a Goralki Guide when they join for the first time")
                 .define("giveGuide", true);
+        EPIC_ADVANCEMENTS = b.comment("Sparks for challenge advancements, thunder (harmless) and a title for the legendary ones")
+                .define("epicAdvancements", true);
         VENDING_PRICE = b.comment("Emeralds per Goralki in the vending machine")
                 .defineInRange("vendingMachineEmeralds", 1, 1, 64);
         LOOT_ENABLED = b.comment("Add Goralki to village houses, dungeons, mineshafts and treasure chests")
