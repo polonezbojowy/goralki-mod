@@ -1,6 +1,6 @@
 # Góralki
 
-A Minecraft **Forge 1.20.1** mod about wafers, addiction and a sweet dream dimension. Current version: **1.10.0**.
+A Minecraft **Forge 1.20.1** mod about wafers, addiction and a sweet dream dimension. Current version: **1.10.1**.
 
 | | |
 |---|---|
@@ -78,7 +78,7 @@ You need Java 17. The first build downloads Minecraft and Forge, so it takes a f
 ```
 ./gradlew build
 ```
-On Windows: `gradlew.bat build`. The mod is then in `build/libs/goralki-1.10.0.jar`. `./gradlew runClient` starts the game with the mod.
+On Windows: `gradlew.bat build`. The mod is then in `build/libs/goralki-1.10.1.jar`. `./gradlew runClient` starts the game with the mod.
 
 ## Jade (optional)
 Jade support is shipped separately so the normal build does not need Jade.
