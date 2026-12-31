@@ -122,8 +122,13 @@ public class JellyFolk extends AbstractVillager {
 
     @Override
     protected void updateTrades() {
-        MerchantOffers offers = getOffers();
-        switch (job()) {
+        getOffers().addAll(offers(job()));
+    }
+
+    /** What the people of this job trade (without the maps of the traveller). */
+    static MerchantOffers offers(int job) {
+        MerchantOffers offers = new MerchantOffers();
+        switch (job) {
             case 0 -> {
                 buy(offers, Items.WHEAT, 20);
                 buy(offers, Items.COCOA_BEANS, 24);
@@ -160,6 +165,7 @@ public class JellyFolk extends AbstractVillager {
                 sell(offers, 24, DreamItems.DISC_WALTZ.get(), 1, 1);
             }
         }
+        return offers;
     }
 
     /** The traveller knows the way. Only when a player asks: the offers are also made while the world is generated. */

@@ -59,13 +59,19 @@ public class GoralkiDealer extends AbstractVillager {
 
     @Override
     protected void updateTrades() {
-        MerchantOffers offers = getOffers();
+        getOffers().addAll(offers());
+    }
+
+    /** Everything but the map to the laboratory. */
+    static MerchantOffers offers() {
+        MerchantOffers offers = new MerchantOffers();
         for (int i = 0; i < 4; i++) sell(offers, 3, new ItemStack(GoralkiMod.goralekByIndex(i), 4), 12);
         sell(offers, 5, new ItemStack(GoralkiMod.EXPLOSIVE_MILK.get()), 4);
         sell(offers, 10, new ItemStack(GoralkiMod.DETOX.get()), 2);
         offers.add(superOffer());
         // the dealer also buys wrappers (never affected by the addiction)
         offers.add(new MerchantOffer(new ItemStack(GoralkiMod.WRAPPER.get(), 16), new ItemStack(Items.EMERALD), 12, 2, 0.0F));
+        return offers;
     }
 
     private static void sell(MerchantOffers offers, int emeralds, ItemStack out, int maxUses) {

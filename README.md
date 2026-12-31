@@ -1,6 +1,6 @@
 # Góralki
 
-A Minecraft **Forge 1.20.1** mod about wafers, addiction and a sweet dream dimension. Current version: **1.10.2**.
+A Minecraft **Forge 1.20.1** mod about wafers, addiction and a sweet dream dimension. Current version: **1.11.0**.
 
 | | |
 |---|---|
@@ -65,7 +65,6 @@ Paper  Wafer  Paper
 - **Symptoms:** craving messages (action bar), heartbeat sounds and nausea while the fake hunger runs.
 - **Advancements:** a "Góralki" tab and a tab of the Dream, [82 advancements](docs/ADVANCEMENTS.md) together.
 - **Config:** `config/goralki-common.toml` (thresholds, durations, crash damage, vending price, loot on/off).
-- **JEI:** all recipes are standard crafting recipes, so JEI shows them with no extra integration.
 
 ## Commands
 `/goralkimod help | info | status` (everyone)
@@ -78,11 +77,10 @@ You need Java 17. The first build downloads Minecraft and Forge, so it takes a f
 ```
 ./gradlew build
 ```
-On Windows: `gradlew.bat build`. The mod is then in `build/libs/goralki-1.10.2.jar`. `./gradlew runClient` starts the game with the mod.
+On Windows: `gradlew.bat build`. The mod is then in `build/libs/goralki-1.11.0.jar`. `./gradlew runClient` starts the game with the mod.
 
-## Jade (optional)
-Jade support is shipped separately so the normal build does not need Jade.
-See `optional-jade/README.txt` for the 3 steps to enable it (vending machine shows its flavor, crops use Jade's growth display).
+## JEI and Jade
+Support for both is built in and optional. JEI shows the trades, the bosses with their drops and notes about items. Jade shows prices, owners, altars, golems and the growth of crops. To run the game with both: `./gradlew runClient -PwithMods`.
 
 ## Structures
 - **Góralki Bank:** generates in plains (and sunflower plains), a bit rarer than villages. The vault chest holds emeralds, Góralki and a chance of diamonds, gold, a Detox or a Supercharged Góralki, but opening it sets off the alarm and calls the guards. A dealer trades behind the counter (addicted players pay more). Find it with `/locate structure goralki:bank`.

@@ -152,6 +152,28 @@ public class ShopMachineBlockEntity extends BlockEntity implements MenuProvider 
         }
     }
 
+    /** What the clients were told last. */
+    private String synced = "";
+
+    @Override
+    public void setChanged() {
+        super.setChanged();
+        if (level == null || level.isClientSide || loading) return;
+        String now = quote();
+        if (now.equals(synced)) return;
+        synced = now;
+        level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 2);
+    }
+
+    /** For clients: the item on offer as the server told it. */
+    ItemStack shownOffer() {
+        return selected;
+    }
+
+    int price() {
+        return price;
+    }
+
     private String quote() {
         return offer().save(new CompoundTag()) + " @ " + price;
     }
@@ -252,11 +274,14 @@ public class ShopMachineBlockEntity extends BlockEntity implements MenuProvider 
         selected = ItemStack.of(tag.getCompound("Selected"));
     }
 
-    // Clients only learn who owns the machine (needed for the break protection), not what is inside.
+    // Clients learn who owns the machine (needed for the break protection) and what it offers, not what is inside.
     @Override
     public CompoundTag getUpdateTag() {
         CompoundTag tag = new CompoundTag();
         saveOwner(tag);
+        tag.putInt("Price", price);
+        ItemStack offer = offer();
+        if (!offer.isEmpty()) tag.put("Selected", offer.save(new CompoundTag()));
         return tag;
     }
 

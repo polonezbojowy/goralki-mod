@@ -80,6 +80,14 @@ public class WaferGolem extends IronGolem {
         return owner != null && owner.equals(entity.getUUID());
     }
 
+    UUID ownerId() {
+        return owner;
+    }
+
+    boolean isGuarding() {
+        return guarding != null;
+    }
+
     public boolean isFollowing(LivingEntity entity) {
         return isOwnedBy(entity) && guarding == null;
     }

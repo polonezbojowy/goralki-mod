@@ -4,7 +4,7 @@ license="All rights reserved"
 
 [[mods]]
 modId="goralki"
-version="1.10.2"
+version="1.11.0"
 displayName="Góralki"
 logoFile="logo.png"
 description='''Adds Góralki wafers in four flavors (milk, chocolate, nut, coconut) with a food addiction mechanic: eat too many and you get hooked, with fake hunger and a crash - unless you craft a detox.'''
@@ -20,5 +20,19 @@ side="BOTH"
 modId="minecraft"
 mandatory=true
 versionRange="[1.20.1,1.21)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.goralki]]
+modId="jei"
+mandatory=false
+versionRange="[15.2,)"
+ordering="NONE"
+side="CLIENT"
+
+[[dependencies.goralki]]
+modId="jade"
+mandatory=false
+versionRange="[11.0,)"
 ordering="NONE"
 side="BOTH"
