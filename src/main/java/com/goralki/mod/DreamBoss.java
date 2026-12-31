@@ -98,8 +98,10 @@ public abstract class DreamBoss extends Monster implements DreamMob {
 
     /** Sets the strength: config values, +25% health for every extra player in the arena. */
     public void startFight(ServerLevel level, BlockPos altar) {
-        int players = Math.max(1, level.getEntitiesOfClass(ServerPlayer.class, getBoundingBox().inflate(ARENA),
-                p -> !p.isCreative() && !p.isSpectator()).size());
+        List<ServerPlayer> near = level.getEntitiesOfClass(ServerPlayer.class, getBoundingBox().inflate(ARENA),
+                p -> !p.isCreative() && !p.isSpectator());
+        near.forEach(this::remember);
+        int players = Math.max(1, near.size());
         double health = Math.min(1024.0D, baseHealth() * (1.0D + 0.25D * (players - 1)));
         getAttribute(Attributes.MAX_HEALTH).setBaseValue(health);
         getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(baseDamage() * power());
@@ -135,7 +137,7 @@ public abstract class DreamBoss extends Monster implements DreamMob {
     private boolean checkArena(ServerLevel level) {
         List<ServerPlayer> near = level.getEntitiesOfClass(ServerPlayer.class, getBoundingBox().inflate(ARENA),
                 p -> p.isAlive() && !p.isSpectator());
-        for (ServerPlayer p : near) fighters.putIfAbsent(p.getUUID(), deaths(p));
+        near.forEach(this::remember);
         aloneTicks = near.isEmpty() ? aloneTicks + 20 : 0;
         if (aloneTicks < GIVE_UP_TICKS) return true;
         // the summoning item comes back, so that the players can try again
@@ -143,6 +145,10 @@ public abstract class DreamBoss extends Monster implements DreamMob {
         level.sendParticles(ParticleTypes.POOF, getX(), getY(0.5D), getZ(), 40, 0.8, 1.2, 0.8, 0.05);
         discard();
         return false;
+    }
+
+    private void remember(ServerPlayer p) {
+        fighters.putIfAbsent(p.getUUID(), deaths(p));
     }
 
     private static int deaths(ServerPlayer p) {
@@ -179,6 +185,8 @@ public abstract class DreamBoss extends Monster implements DreamMob {
     public boolean hurt(DamageSource source, float amount) {
         if (source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return super.hurt(source, amount); // e.g. /kill
         if (source.getEntity() instanceof DreamMob || source.is(DamageTypes.FALLING_BLOCK)) return false;
+        // helping from far away (e.g. with a bow) counts as fighting too
+        if (source.getEntity() instanceof ServerPlayer helper) remember(helper);
         return super.hurt(source, Math.min(amount, MAX_HIT));
     }
 
