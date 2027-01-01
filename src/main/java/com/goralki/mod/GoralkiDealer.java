@@ -78,11 +78,13 @@ public class GoralkiDealer extends AbstractVillager {
         offers.add(new MerchantOffer(new ItemStack(Items.EMERALD, emeralds), out, maxUses, 2, 0.0F));
     }
 
-    /** Dealers from older versions still sell Supercharged Góralki. */
+    /** Dealers from older versions still sell Supercharged Góralki and cheap maps. */
     private void updateOldOffers() {
         MerchantOffers offers = getOffers();
         for (int i = 0; i < offers.size(); i++) {
-            if (!offers.get(i).getResult().is(GoralkiMod.SUPER.get())) continue;
+            ItemStack result = offers.get(i).getResult();
+            if (result.is(Items.FILLED_MAP) && offers.get(i).getBaseCostA().getCount() < 32) offers.set(i, mapOffer(result)); // used to cost 8
+            if (!result.is(GoralkiMod.SUPER.get())) continue;
             offers.set(i, new MerchantOffer(new ItemStack(Items.EMERALD, 8), new ItemStack(GoralkiMod.ANTI_DETOX.get()), 2, 2, 0.0F));
         }
     }
@@ -93,7 +95,11 @@ public class GoralkiDealer extends AbstractVillager {
         mapAdded = true;
         ItemStack map = DreamMaps.create(level, blockPosition(), "on_lab_maps", "filled_map.goralki.lab");
         if (map.isEmpty()) return;
-        getOffers().add(new MerchantOffer(new ItemStack(Items.EMERALD, 8), new ItemStack(Items.COMPASS), map, 4, 2, 0.0F));
+        getOffers().add(mapOffer(map));
+    }
+
+    private static MerchantOffer mapOffer(ItemStack map) {
+        return new MerchantOffer(new ItemStack(Items.EMERALD, 32), new ItemStack(Items.COMPASS), map, 4, 2, 0.0F);
     }
 
     /** Raises emerald prices for addicted customers: +50% (configurable) per addiction level. */

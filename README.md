@@ -1,6 +1,6 @@
 # Góralki
 
-A Minecraft **Forge 1.20.1** mod about wafers, addiction and a sweet dream dimension. Current version: **1.12.2**.
+A Minecraft **Forge 1.20.1** mod about wafers, addiction and a sweet dream dimension. Current version: **1.12.3**.
 
 | | |
 |---|---|
@@ -77,13 +77,13 @@ You need Java 17. The first build downloads Minecraft and Forge, so it takes a f
 ```
 ./gradlew build
 ```
-On Windows: `gradlew.bat build`. The mod is then in `build/libs/goralki-1.12.2.jar`. `./gradlew runClient` starts the game with the mod.
+On Windows: `gradlew.bat build`. The mod is then in `build/libs/goralki-1.12.3.jar`. `./gradlew runClient` starts the game with the mod.
 
 ## JEI and Jade
 Support for both is built in and optional. JEI shows the trades, the bosses with their drops and notes about items. Jade shows prices, owners, altars, golems and the growth of crops. To run the game with both: `./gradlew runClient -PwithMods`.
 
 ## Structures
-- **Góralki Bank:** generates in plains (and sunflower plains), a bit rarer than villages. The vault chest holds emeralds, Góralki and a chance of diamonds, gold, a Detox or a Supercharged Góralki, but opening it sets off the alarm and calls the guards. A dealer trades behind the counter (addicted players pay more). Find it with `/locate structure goralki:bank`.
+- **Góralki Bank:** generates in plains (and sunflower plains), a bit rarer than villages. The vault chest holds emeralds, Góralki and a chance of diamonds, gold, a Detox or a Supercharged Góralki, but entering the vault, opening the chest or taking a Góralki box sets off the alarm and calls the guards. A dealer trades behind the counter (addicted players pay more). Find it with `/locate structure goralki:bank`.
 
 ## The Dream (dimension)
 - **Entering:** craft a Dream Altar (obsidian in the corners, wafers on the sides, an emerald block in the middle), place it and right-click it with a Supercharged Góralki. Right-click the altar in the Dream to wake up in your bed (or at the world spawn). Admins: `/goralkimod dream` and `/goralkimod wake`.
@@ -96,7 +96,7 @@ Support for both is built in and optional. JEI shows the trades, the bosses with
 ## Góralki Laboratory (overworld)
 - A small white and red building on the surface with a ladder down to three floors of maze with 34 rooms. Nine people live there. A Dream Altar is hidden somewhere.
 - The test room in the middle of the second floor has an iron door (use the button), a crafting table and a chest with the ingredients of one Supercharged Góralki: 4 netherite ingots, 2 wafers, 2 diamond blocks and a totem of undying.
-- **Finding it:** buy a map from the dealer, or use `/goralkimod find lab` or `/locate structure goralki:goralki_lab`. New chunks only.
+- **Finding it:** buy a map from the dealer (32 emeralds and a compass), or use `/goralkimod find lab` or `/locate structure goralki:goralki_lab`. New chunks only.
 
 ## Under the Dream
 - **Biomes:** Cotton Candy Grove, Jelly Marsh (surface), Cream Caverns, Bitter Depths (caves).

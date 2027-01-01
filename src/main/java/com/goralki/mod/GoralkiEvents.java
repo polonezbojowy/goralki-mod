@@ -46,6 +46,7 @@ public class GoralkiEvents {
         if (p.tickCount % 10 != 0 || p.isSpectator()) return;
         Addiction.tick(p);
         SuperGoralki.tick(p);
+        BankAlarm.tick(p);
         if (p.tickCount % 20 == 0) DreamItems.tickNougatite(p);
     }
 

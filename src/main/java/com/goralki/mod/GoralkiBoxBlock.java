@@ -43,6 +43,7 @@ public class GoralkiBoxBlock extends Block {
         }
         if (level instanceof ServerLevel server && player instanceof ServerPlayer sp) {
             level.removeBlock(pos, false);
+            BankAlarm.boxTaken(sp, pos);
             open(server, pos, sp);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);

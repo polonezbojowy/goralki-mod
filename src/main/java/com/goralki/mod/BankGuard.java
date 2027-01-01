@@ -69,6 +69,10 @@ public class BankGuard extends Monster {
         return new DoorNavigation(this, level, true);
     }
 
+    boolean isHunting(Player player) {
+        return player.getUUID().equals(robber);
+    }
+
     public void hunt(ServerPlayer player) {
         robber = player.getUUID();
         duty = DUTY_TICKS;

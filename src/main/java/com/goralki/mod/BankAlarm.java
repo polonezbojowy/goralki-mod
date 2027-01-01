@@ -2,6 +2,15 @@ package com.goralki.mod;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece;
+import net.minecraft.world.level.levelgen.structure.Structure;
+import net.minecraft.world.level.levelgen.structure.StructurePiece;
+import net.minecraft.world.level.levelgen.structure.StructureStart;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -29,10 +38,14 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/** Opening (or breaking) an unlooted Góralki Bank chest sets off the alarm and calls the guards. Once per chest. */
+/**
+ * What sets off the alarm of a Góralki Bank and calls the guards: entering the vault, opening or breaking the unlooted
+ * chest, opening or breaking a Góralki box that stands in the bank, and hurting the dealer.
+ */
 @Mod.EventBusSubscriber(modid = GoralkiMod.MODID)
 public class BankAlarm {
     private static final String BANK_LOOT = GoralkiMod.MODID + ":chests/bank";
+    private static final TagKey<Structure> BANK = TagKey.create(Registries.STRUCTURE, new ResourceLocation(GoralkiMod.MODID, "bank"));
     private static final int SIREN_TICKS = 200; // 10 seconds
 
     private record Siren(ServerLevel level, BlockPos pos, long end) {}
@@ -51,9 +64,55 @@ public class BankAlarm {
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onBreak(BlockEvent.BreakEvent e) {
-        if (e.getPlayer() instanceof ServerPlayer player && isUnlootedBankChest(player.serverLevel(), e.getPos())) {
-            trigger(player, e.getPos());
+        if (!(e.getPlayer() instanceof ServerPlayer player)) return;
+        if (isUnlootedBankChest(player.serverLevel(), e.getPos())) trigger(player, e.getPos());
+        else if (e.getState().getBlock() instanceof GoralkiBoxBlock) boxTaken(player, e.getPos());
+    }
+
+    private static final String IN_VAULT = "goralki_in_vault";
+    // the inside of the vault in the building plan (bank.nbt); the height does not matter
+    private static final BlockPos VAULT_FROM = new BlockPos(1, 0, 1);
+    private static final BlockPos VAULT_TO = new BlockPos(3, 0, 4);
+
+    /** The bank at this place, or null. */
+    private static StructurePiece bankAt(ServerLevel level, BlockPos pos) {
+        if (!level.structureManager().hasAnyStructureAt(pos)) return null;
+        StructureStart start = level.structureManager().getStructureWithPieceAt(pos, BANK);
+        if (!start.isValid()) return null;
+        return start.getPieces().stream().filter(piece -> piece.getBoundingBox().isInside(pos)).findFirst().orElse(null);
+    }
+
+    static boolean isInVault(ServerLevel level, BlockPos pos) {
+        if (!(bankAt(level, pos) instanceof PoolElementStructurePiece bank) || level.canSeeSky(pos)) return false; // not on the roof
+        BlockPos a = StructureTemplate.transform(VAULT_FROM, Mirror.NONE, bank.getRotation(), BlockPos.ZERO).offset(bank.getPosition());
+        BlockPos b = StructureTemplate.transform(VAULT_TO, Mirror.NONE, bank.getRotation(), BlockPos.ZERO).offset(bank.getPosition());
+        return pos.getX() >= Math.min(a.getX(), b.getX()) && pos.getX() <= Math.max(a.getX(), b.getX())
+                && pos.getZ() >= Math.min(a.getZ(), b.getZ()) && pos.getZ() <= Math.max(a.getZ(), b.getZ());
+    }
+
+    /** Called every 10 ticks for every player: one alarm every time somebody enters the vault. */
+    static void tick(ServerPlayer player) {
+        boolean inside = isInVault(player.serverLevel(), player.blockPosition());
+        boolean before = player.getPersistentData().getBoolean(IN_VAULT);
+        if (inside == before) return;
+        if (!inside) {
+            player.getPersistentData().remove(IN_VAULT);
+            return;
         }
+        player.getPersistentData().putBoolean(IN_VAULT, true);
+        callUnlessHunted(player, player.blockPosition(), "ALARM! Somebody is in the vault!");
+    }
+
+    /** A box was opened or broken. Only the ones in a bank have an alarm. */
+    static void boxTaken(ServerPlayer player, BlockPos pos) {
+        if (bankAt(player.serverLevel(), pos) != null) callUnlessHunted(player, pos, "ALARM! Hands off our Góralki!");
+    }
+
+    /** No new guards as long as others are still after this player. */
+    private static void callUnlessHunted(ServerPlayer player, BlockPos from, String message) {
+        boolean hunted = !player.serverLevel().getEntitiesOfClass(BankGuard.class, player.getBoundingBox().inflate(48.0D),
+                guard -> guard.isAlive() && guard.isHunting(player)).isEmpty();
+        if (!hunted) callGuards(player, from, message);
     }
 
     static boolean isUnlootedBankChest(ServerLevel level, BlockPos pos) {
@@ -64,7 +123,7 @@ public class BankAlarm {
 
     static void trigger(ServerPlayer player, BlockPos chest) {
         if (!GoralkiConfig.BANK_ALARM.get()) return;
-        callGuards(player, chest, "ALARM! The bank guards are coming for you!");
+        callUnlessHunted(player, chest, "ALARM! The bank guards are coming for you!");
         Addiction.award(player, "bank_heist");
     }
 
