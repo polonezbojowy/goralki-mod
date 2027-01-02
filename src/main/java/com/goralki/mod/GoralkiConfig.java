@@ -68,7 +68,7 @@ public class GoralkiConfig {
         b.pop();
 
         b.push("bank");
-        BANK_ALARM = b.comment("Opening an unlooted bank chest sets off the alarm")
+        BANK_ALARM = b.comment("Entering the vault of a bank, opening its chest or boxes or hurting the dealer sets off the alarm")
                 .define("bankAlarm", true);
         BANK_GUARDS = b.comment("How many guards the alarm calls")
                 .defineInRange("bankGuards", 3, 0, 16);

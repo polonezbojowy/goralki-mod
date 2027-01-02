@@ -9,6 +9,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.pathfinder.BlockPathTypes;
+import net.minecraft.world.level.pathfinder.Path;
 import net.minecraft.world.level.pathfinder.PathFinder;
 import net.minecraft.world.level.pathfinder.WalkNodeEvaluator;
 import net.minecraft.world.phys.AABB;
@@ -50,11 +51,12 @@ public class DoorNavigation extends GroundPathNavigation {
     @Override
     public void tick() {
         super.tick();
-        if (path != null && !path.isDone()) {
+        Path way = path; // opening a door is a block update, and that can make the game forget the path
+        if (way != null && !way.isDone()) {
             // the door the guard stands in, the next one on the way and the one after it
             open(mob.blockPosition());
-            for (int i = path.getNextNodeIndex(); i < Math.min(path.getNodeCount(), path.getNextNodeIndex() + 2); i++) {
-                BlockPos node = path.getNodePos(i);
+            for (int i = way.getNextNodeIndex(); i < Math.min(way.getNodeCount(), way.getNextNodeIndex() + 2); i++) {
+                BlockPos node = way.getNodePos(i);
                 if (node.closerToCenterThan(mob.position(), 2.5D)) open(node);
             }
         }
@@ -78,6 +80,17 @@ public class DoorNavigation extends GroundPathNavigation {
             if (path.getNodePos(i).equals(door)) return true;
         }
         return false;
+    }
+
+    /** The guard goes away: no door stays open. */
+    void closeAll() {
+        for (BlockPos pos : opened) {
+            BlockState state = level.getBlockState(pos);
+            if (isOurDoor(state) && state.getValue(DoorBlock.OPEN)) {
+                ((DoorBlock) state.getBlock()).setOpen(mob, level, state, pos, false);
+            }
+        }
+        opened.clear();
     }
 
     private void closeBehind() {

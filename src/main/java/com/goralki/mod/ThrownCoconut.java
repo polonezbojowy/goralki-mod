@@ -43,6 +43,9 @@ public class ThrownCoconut extends ThrowableItemProjectile {
         super.onHitEntity(result);
         if (level().isClientSide) return;
         Entity target = result.getEntity();
+        // servers without PvP: no damage, so no slowness and no advancement either
+        if (target instanceof ServerPlayer victim && getOwner() instanceof ServerPlayer shooter && shooter != victim
+                && !shooter.canHarmPlayer(victim)) return;
         boolean alive = target.isAlive();
         target.hurt(damageSources().thrown(this, getOwner()), 6.0F); // 3 hearts
         if (getOwner() instanceof ServerPlayer shooter) {

@@ -44,7 +44,7 @@ public class BankGuard extends Monster {
                 .add(Attributes.ARMOR, 6.0D)
                 .add(Attributes.ATTACK_DAMAGE, 5.0D)
                 .add(Attributes.MOVEMENT_SPEED, 0.3D)
-                .add(Attributes.FOLLOW_RANGE, 48.0D);
+                .add(Attributes.FOLLOW_RANGE, 80.0D) /* the way around the counter is long: up to 60 blocks */;
     }
 
     @Override
@@ -66,7 +66,9 @@ public class BankGuard extends Monster {
     /** Closed doors do not stop the guards' path finding, see DoorNavigation. */
     @Override
     protected PathNavigation createNavigation(Level level) {
-        return new DoorNavigation(this, level, true);
+        DoorNavigation navigation = new DoorNavigation(this, level, true);
+        navigation.setMaxVisitedNodesMultiplier(0.5F); // the long follow range must not make every search slow
+        return navigation;
     }
 
     boolean isHunting(Player player) {
@@ -102,6 +104,7 @@ public class BankGuard extends Monster {
     }
 
     private void leave() {
+        if (getNavigation() instanceof DoorNavigation doors) doors.closeAll();
         if (level() instanceof ServerLevel server) {
             server.sendParticles(ParticleTypes.POOF, getX(), getY(0.5D), getZ(), 12, 0.3, 0.5, 0.3, 0.02);
         }

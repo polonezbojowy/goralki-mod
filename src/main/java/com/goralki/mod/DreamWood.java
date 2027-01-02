@@ -40,6 +40,12 @@ final class DreamWood {
         @Override public int getFireSpreadSpeed(BlockState s, BlockGetter g, BlockPos pos, Direction d) { return 5; }
     }
 
+    static class Fence extends net.minecraft.world.level.block.FenceBlock {
+        Fence(Properties p) { super(p.ignitedByLava()); }
+        @Override public int getFlammability(BlockState s, BlockGetter g, BlockPos pos, Direction d) { return 20; }
+        @Override public int getFireSpreadSpeed(BlockState s, BlockGetter g, BlockPos pos, Direction d) { return 5; }
+    }
+
     static class Leaves extends LeavesBlock {
         Leaves(Properties p) { super(p.ignitedByLava()); }
         @Override public int getFlammability(BlockState s, BlockGetter g, BlockPos pos, Direction d) { return 60; }

@@ -40,13 +40,17 @@ public final class Potions {
     private static void remember(ServerPlayer p, MobEffectInstance potion) {
         CompoundTag data = p.getPersistentData();
         ListTag list = data.getList(KEY, Tag.TAG_COMPOUND);
+        long end = potion.isInfiniteDuration() ? -1 : p.level().getGameTime() + potion.getDuration();
+        // a beacon refreshes its effects all the time: forget what the new one covers anyway
+        list.removeIf(t -> t instanceof CompoundTag old && old.getInt("Effect") == MobEffect.getId(potion.getEffect())
+                && old.getInt("Strength") <= potion.getAmplifier() && (end == -1 || old.getLong("End") != -1 && old.getLong("End") <= end));
         CompoundTag tag = new CompoundTag();
         tag.putInt("Effect", MobEffect.getId(potion.getEffect()));
         tag.putInt("Strength", potion.getAmplifier());
-        tag.putLong("End", potion.isInfiniteDuration() ? -1 : p.level().getGameTime() + potion.getDuration());
+        tag.putLong("End", end);
         tag.putBoolean("Ambient", potion.isAmbient());
         tag.putBoolean("Icon", potion.showIcon());
-        if (list.size() >= 32) list.remove(0); // a beacon refreshes its effects all the time
+        if (list.size() >= 32) list.remove(0);
         list.add(tag);
         data.put(KEY, list);
     }
@@ -57,6 +61,14 @@ public final class Potions {
         MobEffectInstance added = e.getEffectInstance();
         if (e.getEntity() instanceof ServerPlayer p && added.isVisible() && effects().contains(added.getEffect())
                 && SuperGoralki.isActive(p)) remember(p, added);
+    }
+
+    /** Milk also washes the potions away: the Ultra Detox must not bring them back. */
+    @SubscribeEvent
+    public static void onDrink(net.minecraftforge.event.entity.living.LivingEntityUseItemEvent.Finish e) {
+        if (e.getEntity() instanceof ServerPlayer p && e.getItem().is(net.minecraft.world.item.Items.MILK_BUCKET)) {
+            p.getPersistentData().remove(KEY);
+        }
     }
 
     /** The supercharge is over: only what is left of the potions stays. */

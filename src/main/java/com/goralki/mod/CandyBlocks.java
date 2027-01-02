@@ -148,9 +148,9 @@ public final class CandyBlocks {
     public static final RegistryObject<Block> CANDY_DOOR = door("candy_door", MapColor.COLOR_PINK, BlockSetType.CHERRY);
     public static final RegistryObject<Block> LICORICE_DOOR = door("licorice_door", MapColor.COLOR_BLACK, BlockSetType.DARK_OAK);
     public static final RegistryObject<Block> BISCUIT_FENCE = block("biscuit_fence",
-            () -> new FenceBlock(props(MapColor.SAND).forceSolidOn().strength(2.0F, 3.0F).sound(SoundType.WOOD)));
+            () -> new DreamWood.Fence(props(MapColor.SAND).forceSolidOn().strength(2.0F, 3.0F).sound(SoundType.WOOD)));
     public static final RegistryObject<Block> CANDY_FENCE = block("candy_fence",
-            () -> new FenceBlock(props(MapColor.COLOR_PINK).forceSolidOn().strength(2.0F, 3.0F).sound(SoundType.WOOD)));
+            () -> new DreamWood.Fence(props(MapColor.COLOR_PINK).forceSolidOn().strength(2.0F, 3.0F).sound(SoundType.WOOD)));
 
     // ---------- furniture that works ----------
     public static final RegistryObject<Block> CANDY_CHEST = block("candy_chest",

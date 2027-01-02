@@ -4,7 +4,7 @@ license="All rights reserved"
 
 [[mods]]
 modId="goralki"
-version="1.12.3"
+version="1.12.4"
 displayName="Góralki"
 logoFile="logo.png"
 description='''Adds Góralki wafers in four flavors (milk, chocolate, nut, coconut) with a food addiction mechanic: eat too many and you get hooked, with fake hunger and a crash - unless you craft a detox.'''

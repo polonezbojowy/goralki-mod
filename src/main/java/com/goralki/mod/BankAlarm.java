@@ -5,7 +5,10 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructurePiece;
@@ -36,6 +39,7 @@ import net.minecraftforge.fml.common.Mod;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.List;
 
 /**
@@ -138,31 +142,47 @@ public class BankAlarm {
         for (int i = 0; i < GoralkiConfig.BANK_GUARDS.get(); i++) spawnGuard(level, player);
     }
 
+    /** Nothing solid between the head of a guard on this place and the head of the robber. */
+    private static boolean sees(ServerLevel level, BankGuard guard, BlockPos pos, ServerPlayer player) {
+        return level.clip(new ClipContext(Vec3.atBottomCenterOf(pos).add(0, guard.getEyeHeight(), 0), player.getEyePosition(),
+                ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, guard)).getType() == HitResult.Type.MISS;
+    }
+
     private static void spawnGuard(ServerLevel level, ServerPlayer player) {
         BankGuard guard = GoralkiMod.BANK_GUARD.get().create(level);
         if (guard == null) return;
-        RandomSource r = level.random;
-        BlockPos fallback = null;
-        BlockPos chosen = null;
-        // every place around the robber in random order, so that a small room is never missed
+        // every free place around the robber in random order, so that a small room is never missed
         List<BlockPos> places = new ArrayList<>();
         for (BlockPos pos : BlockPos.betweenClosed(player.blockPosition().offset(-6, -3, -6),
-                player.blockPosition().offset(6, 2, 6))) places.add(pos.immutable());
-        Collections.shuffle(places, new java.util.Random(r.nextLong()));
-        int paths = 0;
-        for (BlockPos pos : places) {
-            if (chosen != null || paths >= 40) break;
+                player.blockPosition().offset(6, 2, 6))) {
             if (pos.distSqr(player.blockPosition()) < 4) continue;
             if (!level.getBlockState(pos.below()).isFaceSturdy(level, pos.below(), net.minecraft.core.Direction.UP)) continue;
-            guard.moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, r.nextFloat() * 360F, 0F);
-            if (!level.noCollision(guard)) continue;
-            paths++;
+            if (level.noCollision(guard.getDimensions(guard.getPose()).makeBoundingBox(Vec3.atBottomCenterOf(pos)))) places.add(pos.immutable());
+        }
+        Collections.shuffle(places, new java.util.Random(level.random.nextLong()));
+        BlockPos chosen = null;
+        double best = Double.MAX_VALUE;
+        for (int i = 0; i < Math.min(places.size(), 20); i++) { // looking for paths takes time
+            if (i == 2) { // hard to reach, e.g. on a shelf: go on with the places that see the robber
+                places.subList(i, places.size()).sort(Comparator.comparing(pos -> !sees(level, guard, pos, player)));
+            }
+            BlockPos pos = places.get(i);
+            guard.moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, level.random.nextFloat() * 360F, 0F);
             guard.setOnGround(true); // needed to be able to look for a path
             Path path = guard.getNavigation().createPath(player, 1);
-            if (path != null && path.canReach()) chosen = pos;
-            else fallback = pos;
+            if (path != null && path.canReach()) {
+                chosen = pos;
+                break;
+            }
+            // as close as possible, and not behind a wall
+            BlockPos end = path == null || path.getEndNode() == null ? pos : path.getEndNode().asBlockPos();
+            double score = end.distSqr(player.blockPosition()) + (sees(level, guard, end, player) ? 0.0D : 1000.0D);
+            if (score < best) {
+                best = score;
+                chosen = pos;
+            }
+            if (i >= 2 && best < 12.0D) break; // next to the robber: good enough
         }
-        if (chosen == null) chosen = fallback; // cut off from the robber
         if (chosen == null) return;
         guard.getNavigation().stop();
         guard.moveTo(chosen.getX() + 0.5, chosen.getY(), chosen.getZ() + 0.5, guard.getYRot(), 0F);
