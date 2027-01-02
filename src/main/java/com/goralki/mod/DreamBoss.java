@@ -101,8 +101,8 @@ public abstract class DreamBoss extends Monster implements DreamMob {
 
     /** Sets the strength: config values, +25% health for every extra player in the arena. */
     public void startFight(ServerLevel level, BlockPos altar) {
-        List<ServerPlayer> near = level.getEntitiesOfClass(ServerPlayer.class, getBoundingBox().inflate(ARENA),
-                p -> !p.isCreative() && !p.isSpectator());
+        List<ServerPlayer> near = level.getPlayers(
+                p -> !p.isCreative() && !p.isSpectator() && p.getBoundingBox().intersects(getBoundingBox().inflate(ARENA)));
         near.forEach(this::remember);
         int players = Math.max(1, near.size());
         double health = Math.min(1024.0D, baseHealth() * (1.0D + 0.25D * (players - 1)));
@@ -177,8 +177,7 @@ public abstract class DreamBoss extends Monster implements DreamMob {
 
     /** Remembers who is fighting. Returns false if the boss gave up because the arena is empty. */
     private boolean checkArena(ServerLevel level) {
-        List<ServerPlayer> near = level.getEntitiesOfClass(ServerPlayer.class, getBoundingBox().inflate(ARENA),
-                p -> p.isAlive() && !p.isSpectator());
+        List<ServerPlayer> near = inTheFight(level);
         near.forEach(this::remember);
         aloneTicks = near.isEmpty() ? aloneTicks + 20 : 0;
         if (aloneTicks < GIVE_UP_TICKS) return true;
@@ -187,6 +186,13 @@ public abstract class DreamBoss extends Monster implements DreamMob {
         level.sendParticles(ParticleTypes.POOF, getX(), getY(0.5D), getZ(), 40, 0.8, 1.2, 0.8, 0.05);
         discard();
         return false;
+    }
+
+    /** Everybody around, and those who have fought also from the other corner of the arena (the vault is 43 blocks wide). */
+    private List<ServerPlayer> inTheFight(ServerLevel level) {
+        // the list of players, not a search in the chunks: on a busy server a chunk may not be ready for that yet
+        return level.getPlayers(p -> p.isAlive() && !p.isSpectator() && p.getBoundingBox().intersects(
+                getBoundingBox().inflate(fighters.containsKey(p.getUUID()) ? ARENA * 2 : ARENA)));
     }
 
     private void remember(ServerPlayer p) {
@@ -257,8 +263,7 @@ public abstract class DreamBoss extends Monster implements DreamMob {
         if (source.getDirectEntity() instanceof ServerPlayer hero && hero.getMainHandItem().isEmpty()) {
             Addiction.award(hero, "bare_hands");
         }
-        for (ServerPlayer p : level.getEntitiesOfClass(ServerPlayer.class, getBoundingBox().inflate(ARENA),
-                p -> p.isAlive() && !p.isSpectator())) {
+        for (ServerPlayer p : inTheFight(level)) {
             awardWinner(p, fighters.getOrDefault(p.getUUID(), deaths(p)) == deaths(p), fighters.size() <= 1);
         }
     }
