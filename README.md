@@ -1,6 +1,6 @@
 # Góralki
 
-A Minecraft **Forge 1.20.1** mod about wafers, addiction and a sweet dream dimension. Current version: **1.12.6**.
+A Minecraft **Forge 1.20.1** mod about wafers, addiction and a sweet dream dimension. Current version: **1.12.7**.
 
 | | |
 |---|---|
@@ -77,13 +77,13 @@ You need Java 17. The first build downloads Minecraft and Forge, so it takes a f
 ```
 ./gradlew build
 ```
-On Windows: `gradlew.bat build`. The mod is then in `build/libs/goralki-1.12.6.jar`. `./gradlew runClient` starts the game with the mod.
+On Windows: `gradlew.bat build`. The mod is then in `build/libs/goralki-1.12.7.jar`. `./gradlew runClient` starts the game with the mod.
 
 ## JEI and Jade
 Support for both is built in and optional. JEI shows the trades, the bosses with their drops and notes about items. Jade shows prices, owners, altars, golems and the growth of crops. To run the game with both: `./gradlew runClient -PwithMods`.
 
 ## Structures
-- **Góralki Bank:** generates in plains (and sunflower plains), a bit rarer than villages. The vault chest holds emeralds, Góralki and a chance of diamonds, gold, a Detox or a Supercharged Góralki, but entering the vault, opening the chest or taking a Góralki box sets off the alarm and calls the guards. A dealer trades behind the counter (addicted players pay more). Find it with `/locate structure goralki:bank`.
+- **Góralki Bank:** generates in plains (and sunflower plains), a bit rarer than villages. The vault chest holds emeralds, Góralki and a chance of diamonds, gold, a Detox or a Supercharged Góralki, but entering the vault and everything you touch in it sets off the alarm and calls more guards, until the vault is empty. Players killed by the guards keep their items. A dealer trades behind the counter (addicted players pay more). Find it with `/locate structure goralki:bank`.
 
 ## The Dream (dimension)
 - **Entering:** craft a Dream Altar (obsidian in the corners, wafers on the sides, an emerald block in the middle), place it and right-click it with a Supercharged Góralki. Right-click the altar in the Dream to wake up in your bed (or at the world spawn). Admins: `/goralkimod dream` and `/goralkimod wake`.

@@ -103,7 +103,7 @@ public class BankGuard extends Monster {
         if (getTarget() == null && canAttack(player) && player.canBeSeenAsEnemy()) setTarget(player);
     }
 
-    private void leave() {
+    void leave() {
         if (getNavigation() instanceof DoorNavigation doors) doors.closeAll();
         if (level() instanceof ServerLevel server) {
             server.sendParticles(ParticleTypes.POOF, getX(), getY(0.5D), getZ(), 12, 0.3, 0.5, 0.3, 0.02);
