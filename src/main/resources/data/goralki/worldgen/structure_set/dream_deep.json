@@ -29,6 +29,11 @@
     "exclusion_zone": {
       "other_set": "goralki:dream_buildings",
       "chunk_count": 3
-    }
+    },
+    "locate_offset": [
+      8,
+      0,
+      8
+    ]
   }
 }

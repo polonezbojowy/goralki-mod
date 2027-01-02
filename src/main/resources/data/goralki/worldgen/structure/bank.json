@@ -6,5 +6,9 @@
   "terrain_adaptation": "beard_thin",
   "start_pool": "goralki:bank/start",
   "radius": 14,
-  "max_height_difference": 3
+  "max_height_difference": 3,
+  "avoid": [
+    "goralki:goralki_lab",
+    "goralki:dream_gate"
+  ]
 }

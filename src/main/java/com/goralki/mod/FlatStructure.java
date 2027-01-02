@@ -27,7 +27,8 @@ public class FlatStructure extends Structure {
             Codec.intRange(-64, 64).optionalFieldOf("start_y", 0).forGetter(s -> s.startY),
             Codec.intRange(1, 48).fieldOf("radius").forGetter(s -> s.radius),
             Codec.intRange(0, 64).fieldOf("max_height_difference").forGetter(s -> s.maxDifference),
-            Codec.floatRange(0.0F, 1.0F).optionalFieldOf("chance", 1.0F).forGetter(s -> s.chance)
+            Codec.floatRange(0.0F, 1.0F).optionalFieldOf("chance", 1.0F).forGetter(s -> s.chance),
+            net.minecraft.resources.ResourceKey.codec(Registries.STRUCTURE_SET).listOf().optionalFieldOf("avoid", java.util.List.of()).forGetter(s -> s.avoid)
     ).apply(i, FlatStructure::new));
 
     public static final RegistryObject<StructureType<FlatStructure>> TYPE = TYPES.register("flat", () -> () -> CODEC);
@@ -39,14 +40,18 @@ public class FlatStructure extends Structure {
     private final int radius;
     private final int maxDifference;
     private final float chance; // part of the suitable places that really get the building
+    private final java.util.List<net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.structure.StructureSet>> avoid; // never close to these
+    private static final int AVOID_CHUNKS = 3;
 
-    public FlatStructure(StructureSettings settings, Holder<StructureTemplatePool> pool, int startY, int radius, int maxDifference, float chance) {
+    public FlatStructure(StructureSettings settings, Holder<StructureTemplatePool> pool, int startY, int radius, int maxDifference, float chance,
+                         java.util.List<net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.structure.StructureSet>> avoid) {
         super(settings);
         this.pool = pool;
         this.startY = startY;
         this.radius = radius;
         this.maxDifference = maxDifference;
         this.chance = chance;
+        this.avoid = avoid;
     }
 
     @Override
@@ -61,7 +66,7 @@ public class FlatStructure extends Structure {
         // the ground (which is slow to find out) is not needed.
         var biome = ctx.biomeSource().getNoiseBiome(QuartPos.fromBlock(x), QuartPos.fromBlock(SKY),
                 QuartPos.fromBlock(z), ctx.randomState().sampler());
-        if (!ctx.validBiome().test(biome) || !isFlat(ctx, new BlockPos(x, 0, z))) return Optional.empty();
+        if (!ctx.validBiome().test(biome) || isNearOthers(ctx) || !isFlat(ctx, new BlockPos(x, 0, z))) return Optional.empty();
         Optional<GenerationStub> first = place(ctx, new BlockPos(x, startY, z));
         if (first.isEmpty()) return first;
         BlockPos middle = first.get().position();
@@ -70,12 +75,30 @@ public class FlatStructure extends Structure {
                 .map(stub -> new GenerationStub(new BlockPos(x, SKY, z), stub.generator()));
     }
 
+    /** The "exclusion_zone" of the game knows only one other set, and bigger buildings need more. */
+    private boolean isNearOthers(GenerationContext ctx) {
+        for (var key : avoid) {
+            var set = ctx.registryAccess().registryOrThrow(Registries.STRUCTURE_SET).get(key);
+            if (set == null || !(set.placement() instanceof net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement grid)) continue;
+            for (int dx = -1; dx <= 1; dx++) {
+                for (int dz = -1; dz <= 1; dz++) {
+                    var other = grid.getPotentialStructureChunk(ctx.seed(), ctx.chunkPos().x + dx * grid.spacing(), ctx.chunkPos().z + dz * grid.spacing());
+                    if (other.getChessboardDistance(ctx.chunkPos()) <= AVOID_CHUNKS) return true;
+                }
+            }
+        }
+        return false;
+    }
+
     private Optional<GenerationStub> place(GenerationContext ctx, BlockPos corner) {
+        return place(ctx, pool, corner, Optional.of(Heightmap.Types.WORLD_SURFACE_WG));
+    }
+
+    static Optional<GenerationStub> place(GenerationContext ctx, Holder<StructureTemplatePool> pool, BlockPos corner, Optional<Heightmap.Types> ground) {
         // a new context has a fresh random, so that both calls rotate the building in the same way
         GenerationContext fresh = new GenerationContext(ctx.registryAccess(), ctx.chunkGenerator(), ctx.biomeSource(),
                 ctx.randomState(), ctx.structureTemplateManager(), ctx.seed(), ctx.chunkPos(), ctx.heightAccessor(), ctx.validBiome());
-        return JigsawPlacement.addPieces(fresh, pool, Optional.empty(), 1, corner, false,
-                Optional.of(Heightmap.Types.WORLD_SURFACE_WG), 80);
+        return JigsawPlacement.addPieces(fresh, pool, Optional.empty(), 1, corner, false, ground, 80);
     }
 
     /** Checks 25 points around the middle of the building. */

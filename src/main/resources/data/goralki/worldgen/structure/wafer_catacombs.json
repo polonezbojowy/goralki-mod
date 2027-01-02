@@ -1,20 +1,10 @@
 {
-  "type": "minecraft:jigsaw",
+  "type": "goralki:deep",
   "biomes": "#goralki:has_structure/wafer_catacombs",
   "step": "surface_structures",
   "spawn_overrides": {},
   "terrain_adaptation": "none",
   "start_pool": "goralki:wafer_catacombs/start",
-  "size": 1,
-  "start_height": {
-    "type": "minecraft:uniform",
-    "min_inclusive": {
-      "absolute": -14
-    },
-    "max_inclusive": {
-      "absolute": 28
-    }
-  },
-  "max_distance_from_center": 80,
-  "use_expansion_hack": false
+  "min_y": -14,
+  "max_y": 28
 }

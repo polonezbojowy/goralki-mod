@@ -305,6 +305,7 @@ public class GoralkiMod {
         BLOCKS.register(bus);
         SOUNDS.register(bus);
         bus.addListener(GoralkiMod::setup);
+        DeepStructure.init();
         FlatStructure.TYPES.register(bus);
         CandyBlocks.FLUIDS.register(bus);
         DreamFeatures.FEATURES.register(bus);
